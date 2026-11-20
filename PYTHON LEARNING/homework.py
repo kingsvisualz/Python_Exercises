@@ -1,0 +1,68 @@
+# Exercise_A: "Random variables"
+# Exercise_A = "\nname = 'Alison' \nage = 16 \ngpa = 3.5\nis_student = True"
+# print("The first exercise is", Exercise_A,"\n")
+
+
+# Exercise B: "Rectangle Area Calculator"
+# length = input("Enter the length")
+# width = input("Enter the width")
+# Area = float(length) * float(width)
+# print(f"The area of the shape of length, {length}cm and width, {width}cm is:", float(Area),"cm².")
+
+
+# Exercise C: "Shopping Cart Program"
+# item = input("What do you want to buy?")
+# quantity = int(input("How many do you want to buy"))
+# price = float(input("We've made the prices custom JUST FOR TODAY. Enter your desired price:"))
+# Total = price * quantity * 2
+# print(f"You have bought {quantity} {item} at ${price * 2} each.")
+# print(f"Your grand total is: {Total}")
+
+
+# Exercise D: "Madlibs Game"
+# subject1 = input("Enter a highschool subject: eg: Math")
+# adjective1 = input("Enter an adjective that of difficulty: eg: Difficult")
+# adjective2 = input("Enter an emotion: eg: Favorite")
+# subject2 = input("Enter another highschool subject: eg: Math")
+# boolean = input("Enter either ""can or cannot"": ")
+
+# print(f"One of my favourite subjects in high school was {subject1.lower()}. At first it was {adjective1.lower()} for me but I eventually got the hang of it. One of my {adjective2.lower()} memories was created by that subject. But now I like another subject called {subject2.lower()}. Although it {boolean.lower()} replace {subject1.lower()} I still enjoy both.")
+
+
+# Exercise E: "Calculate the area and circumference of a circle"
+import math
+# r = float(input("Enter the radius of the circle: "))
+# pi = math.pi
+# area = round(pi * r**2,2)
+# circumference = round(2 * pi * r,2)
+
+# print(f"The area is {area}cm².")
+# print(f"The circumference is {circumference}cm.")
+
+# Exercise E ii: "Calculate the length of a side of a right angled triangle"
+
+a = ((input("Enter the value of side A: If unknown, enter 'unknown'.")))
+b = ((input("Enter the value of side B: If unknown, enter 'unknown'.")))
+c = ((input("Enter the value of side C: If unknown, enter 'unknown'.")))
+
+
+if a != "unknown":
+    a = float(a)
+
+if b != "unknown":
+    b = float(b)
+
+if c != "unknown":
+    c = float(c)
+
+if c == "unknown":
+    length_of_c = math.sqrt(pow(a,2) + pow(b,2))
+    print(f"The length of side C is {length_of_c}cm.")
+
+if a == "unknown":
+    length_of_a = math.sqrt(pow(c,2) - pow(b,2))
+    print(f"The length of side A is {length_of_a}cm.")
+
+if b == "unknown":
+    length_of_b = math.sqrt(pow(c,2) - pow(a,2))
+    print(f"The length of side B is {length_of_b}cm.")
