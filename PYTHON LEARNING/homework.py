@@ -3,11 +3,13 @@
 # print("The first exercise is", Exercise_A,"\n")
 
 
+
 # Exercise B: "Rectangle Area Calculator"
 # length = input("Enter the length")
 # width = input("Enter the width")
 # Area = float(length) * float(width)
 # print(f"The area of the shape of length, {length}cm and width, {width}cm is:", float(Area),"cm².")
+
 
 
 # Exercise C: "Shopping Cart Program"
@@ -17,6 +19,7 @@
 # Total = price * quantity * 2
 # print(f"You have bought {quantity} {item} at ${price * 2} each.")
 # print(f"Your grand total is: {Total}")
+
 
 
 # Exercise D: "Madlibs Game"
@@ -29,8 +32,9 @@
 # print(f"One of my favourite subjects in high school was {subject1.lower()}. At first it was {adjective1.lower()} for me but I eventually got the hang of it. One of my {adjective2.lower()} memories was created by that subject. But now I like another subject called {subject2.lower()}. Although it {boolean.lower()} replace {subject1.lower()} I still enjoy both.")
 
 
+
 # Exercise E: "Calculate the area and circumference of a circle"
-import math
+# import math
 # r = float(input("Enter the radius of the circle: "))
 # pi = math.pi
 # area = round(pi * r**2,2)
@@ -40,29 +44,79 @@ import math
 # print(f"The circumference is {circumference}cm.")
 
 # Exercise E ii: "Calculate the length of a side of a right angled triangle"
+# a = ((input("Enter the value of side A: If unknown, enter 'unknown'.")))
+# b = ((input("Enter the value of side B: If unknown, enter 'unknown'.")))
+# c = ((input("Enter the value of side C: If unknown, enter 'unknown'.")))
 
-a = ((input("Enter the value of side A: If unknown, enter 'unknown'.")))
-b = ((input("Enter the value of side B: If unknown, enter 'unknown'.")))
-c = ((input("Enter the value of side C: If unknown, enter 'unknown'.")))
+# if a != "unknown":
+#     a = float(a)
+
+# if b != "unknown":
+#     b = float(b)
+
+# if c != "unknown":
+#     c = float(c)
+
+# if c == "unknown":
+#     length_of_c = math.sqrt(pow(a,2) + pow(b,2))
+#     print(f"The length of side C is {length_of_c}cm.")
+
+# if a == "unknown":
+#     length_of_a = math.sqrt(pow(c,2) - pow(b,2))
+#     print(f"The length of side A is {length_of_a}cm.")
+
+# if b == "unknown":
+#     length_of_b = math.sqrt(pow(c,2) - pow(a,2))
+#     print(f"The length of side B is {length_of_b}cm.")
+
+#Online if statement project
+# online_query = (input("Are you online? (Y/N)"))
+
+# if online_query == "Y":
+#     print("The user is online.")
+# else:
+#     print("The user is offline.")
 
 
-if a != "unknown":
-    a = float(a)
 
-if b != "unknown":
-    b = float(b)
+# Exercise F: "Python Calculator"
 
-if c != "unknown":
-    c = float(c)
+# num_1 = float(input("Enter the First number: "))
+# operator = input("Enter the operator, (+,-,*,/): ")
+# num_2 = float(input("Enter the Second number: "))
 
-if c == "unknown":
-    length_of_c = math.sqrt(pow(a,2) + pow(b,2))
-    print(f"The length of side C is {length_of_c}cm.")
 
-if a == "unknown":
-    length_of_a = math.sqrt(pow(c,2) - pow(b,2))
-    print(f"The length of side A is {length_of_a}cm.")
+# if operator == "+":
+#     result = round(num_1 + num_2,2)
+#     operation = "sum"
+#     process = "and"
+# elif operator == "-":
+#     result = round(num_1 - num_2,2)
+#     operation = "difference"
+#     process = "from"
+# elif operator == "*":
+#     result = round(num_1 * num_2,2)
+#     operation = "product"
+#     process = "and"
+# elif operator == "/":
+#     result = round(num_1 / num_2,2)
+#     operation = "quotient"
+#     process = "by"
+# else:
+#     result = "Choose a valid operator (+,-,*,/) and value for your numbers!!"
 
-if b == "unknown":
-    length_of_b = math.sqrt(pow(c,2) - pow(a,2))
-    print(f"The length of side B is {length_of_b}cm.")
+# print(result)
+
+
+#Exercise G: "Weight converter Program"
+#Convert kilograms to pounds or pounds to kilograms.
+
+unit = input("Enter what unit of weight you want to convert from: (Kg for Kilogram / Ibs for pounds)")
+measurement = float(input("Enter the weight value you would like to convert."))
+
+if unit == "Kg":
+    result = round(measurement * 2.20462262,2)
+    print(f"{measurement}kg to pounds is {result}Ibs.")
+else:
+    result = round(measurement * 0.45359237,2)
+    print(f"{measurement}ibs to kilograms is {result}kg.")

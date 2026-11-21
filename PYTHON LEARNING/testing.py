@@ -135,18 +135,3 @@
 # print("\n\n===========================================\n")
 # print("        THANK YOU FOR USING OUR APP\n")
 # print("===========================================\n\n")
-
-# online_query = (input("Are you online? (Y/N)"))
-
-# if online_query == "Y":
-#     print("The user is online.")
-# else:
-#     print("The user is offline.")
-
-online_query = (input("Are you online? (Y/N)"))
-if online_query == "Y":
-    print("Online")
-elif online_query == "N":
-    print("Offline")
-else:
-    print("Answer Y or N")
