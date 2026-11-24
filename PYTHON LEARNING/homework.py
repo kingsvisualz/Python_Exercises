@@ -111,12 +111,16 @@
 #Exercise G: "Weight converter Program"
 #Convert kilograms to pounds or pounds to kilograms.
 
-unit = input("Enter what unit of weight you want to convert from: (Kg for Kilogram / Ibs for pounds)")
-measurement = float(input("Enter the weight value you would like to convert."))
+# unit = input("Enter what unit of weight you want to convert from: (Kg for Kilogram / Ibs for pounds)")
+# measurement = float(input("Enter the weight value you would like to convert."))
 
-if unit == "Kg":
-    result = round(measurement * 2.20462262,2)
-    print(f"{measurement}kg to pounds is {result}Ibs.")
-else:
-    result = round(measurement * 0.45359237,2)
-    print(f"{measurement}ibs to kilograms is {result}kg.")
+# if unit == "Kg":
+#     result = round(measurement * 2.20462262,2)
+#     print(f"{measurement}kg to pounds is {result}Ibs.")
+# else:
+#     result = round(measurement * 0.45359237,2)
+#     print(f"{measurement}ibs to kilograms is {result}kg.")
+
+
+# Exercise H: "Weather Unit converter"
+#Convert from Celsius to farenheit and vice versa.

@@ -5,21 +5,12 @@
 #         Plus essential rules, examples and common pitfalls
 # ============================================================
 
-# This file is both a study note and a collection of examples.
-# The explanations are printed in the terminal.
-# Code examples inside the notes are text for learning;
-# uncomment or copy them into a separate file to run them.
 
 print("""
 ============================================================
                     PYTHON STUDY NOTES
 ============================================================
-A beginner-friendly reference with explanations and examples.
 """)
-
-# ------------------------------------------------------------
-# 1. VARIABLES AND DATA TYPES
-# ------------------------------------------------------------
 
 print("""
 ------------------------------------------------------------
@@ -35,7 +26,9 @@ different kinds of data.
 
 Python has many built-in data types. The common built-in
 types are grouped into the categories below.
+""")
 
+print("""
 ============================================================
 A. NUMERIC TYPES
 ============================================================
@@ -47,36 +40,46 @@ There are THREE numeric data types: int, float and complex.
    They can be positive, negative or zero.
 
    Examples:
-""")
+   age = 16
+   games_played = 10
+   temperature_change = -3
 
-age = 16
-games_played = 10
-temperature_change = -3
+   print(f"Age: {age}")
+   print(f"Games played: {games_played}")
+   print(f"Temperature change: {temperature_change}")
+   print("Data type of age:", type(age))
 
-print(f"   Age: {age}")
-print(f"   Games played: {games_played}")
-print(f"   Temperature change: {temperature_change}")
-print("   Data type of age:", type(age))
+   Output:
+   Age: 16
+   Games played: 10
+   Temperature change: -3
+   Data type of age: <class 'int'>
 
-print("""
+
 2. FLOATS (float)
    Floats are numbers that contain a decimal point.
    They are commonly used for measurements, prices and
    values that can have a fractional part.
 
    Examples:
-""")
 
-price = 10.99
-temperature = 25.5
-average_score = 82.75
+   price = 10.99
+   temperature = 25.5
+   average_score = 82.75
 
-print(f"   Item price: ${price}")
-print(f"   Temperature: {temperature}°C")
-print(f"   Average score: {average_score}")
-print("   Data type of price:", type(price))
+   print(f"Item price: ${price}")
+   print(f"Temperature: {temperature}°C")
+   print(f"Average score: {average_score}")
+   print("Data type of price:", type(price))
 
-print("""
+   Output:
+
+   Item price: $10.99
+   Temperature: 25.5°C
+   Average score: 82.75
+   Data type of price: <class 'float'>
+
+
 3. COMPLEX NUMBERS (complex)
    A complex number has two parts:
    - Real part: the ordinary number.
@@ -84,27 +87,39 @@ print("""
      unit, which Python represents using the letter j.
 
    Examples:
-""")
 
-number_a = 5 + 3j
-number_b = 2 - 4j
+   number_a = 5 + 3j
+   number_b = 2 - 4j
 
-print("   First complex number:", number_a)
-print("   Second complex number:", number_b)
-print("   Real part:", number_a.real)
-print("   Imaginary part:", number_a.imag)
-print("   Sum:", number_a + number_b)
-print("   Data type:", type(number_a))
+   print("First complex number:", number_a)
+   print("Second complex number:", number_b)
+   print("Real part:", number_a.real)
+   print("Imaginary part:", number_a.imag)
+   print("Sum:", number_a + number_b)
+   print("Data type:", type(number_a))
 
-print("""
+   Output:
+
+   First complex number: (5+3j)
+   Second complex number: (2-4j)
+   Real part: 5.0
+   Imaginary part: 3.0
+   Sum: (7-1j)
+   Data type: <class 'complex'>
+
+     
+   
    IMPORTANT:
    Python uses j instead of i to represent the imaginary
    unit. You do not need to study complex-number mathematics
    deeply yet, but you should recognise this data type.
+""")
 
+print("""
 ============================================================
 B. TEXT TYPE
 ============================================================
+
 
 4. STRINGS (str)
    A string is a sequence of characters enclosed in single
@@ -114,24 +129,31 @@ B. TEXT TYPE
    A string can contain letters, numbers, spaces and symbols.
 
    Examples:
-""")
 
-first_name = "Alison"
-email = "alisonc234.com"
-message = "Python is interesting!"
+   first_name = "Alison"
+   email = "alisonc234.com"
+   message = "Python is interesting!"
 
-print(f"   Hello, {first_name}.")
-print(f"   Your email is {email}.")
-print(f"   Message: {message}")
-print("   Data type of first_name:", type(first_name))
+   print(f"Hello, {first_name}.")
+   print(f"Your email is {email}.")
+   print(f"Message: {message}")
+   print("Data type of first_name:", type(first_name))
 
-print("""
+   Output:
+
+   Hello, Alison.
+   Your email is alisonc234.com.
+   Message: Python is interesting!
+   Data type of first_name: <class 'str'>
+
    IMPORTANT:
    A string can contain digits, but that does not make it
    a number. For example, "16" is a string, while 16 is an
    integer. Convert a numeric string before doing arithmetic
    with it.
+""")
 
+print("""
 ============================================================
 C. BOOLEAN TYPE
 ============================================================
