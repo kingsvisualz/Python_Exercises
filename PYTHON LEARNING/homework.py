@@ -124,3 +124,63 @@
 
 # Exercise H: "Weather Unit converter"
 #Convert from Celsius to farenheit and vice versa.
+import math
+
+# unit_of_temperature = input("What unit woud like to convert to? (C for celsius or F for fahreinheit)")
+# weather_value = float(input("Enter the temperature value: "))
+
+# if unit_of_temperature.upper() == "C":
+#     new_unit_value = (weather_value * 1.8) + 32
+#     new_unit = "°F"
+#     print(f"{weather_value}°{unit_of_temperature.upper()} = {math.ceil(new_unit_value)}{new_unit}")
+# elif unit_of_temperature.upper() == "F":
+#     new_unit_value = (weather_value - 32) / 1.8
+#     new_unit = "°C"
+#     print(f"{weather_value}°{unit_of_temperature.upper()} = {math.ceil(new_unit_value)}{new_unit}")
+# else:
+#     print("Choose a valid temperature unit: (C/F)")
+
+
+
+
+
+unit_of_temperature = input("What unit woud like to convert from? ('C' for celsius or 'F' for fahreinheit or 'K' for kelvin)")
+weather_value = float(input("Enter the temperature value: "))
+
+if unit_of_temperature.upper() == "K":
+    desired_unit = input("Enter the unit you want to convert to ('C' for celsius or 'F' for fahreinheit)")
+
+elif unit_of_temperature.upper() == "C":
+    desired_unit = input("Enter the unit you want to convert to ('F' for fahreinheit or 'K' for kelvin)")
+
+elif unit_of_temperature.upper() == "F":
+    desired_unit = input("Enter the unit you want to convert to ('C' for celsius or 'K' for kelvin)")
+
+
+
+if unit_of_temperature == "K" and desired_unit.upper() == "C":
+    new_unit_value = int(weather_value - 273.15)
+    new_unit = "°C"
+
+    if unit_of_temperature == "K" and desired_unit.upper() == "F":
+        new_unit_value = int((weather_value - 273.15) * (9/5) + 32)
+        new_unit = "°F"
+
+if unit_of_temperature == "C" and desired_unit.upper() == "K":
+    new_unit_value = int(weather_value + 273.15)
+    new_unit = "K"
+
+    if unit_of_temperature == "C" and desired_unit.upper() == "F":
+        new_unit_value = int((weather_value * 1.8) + 32)
+        new_unit = "°F"
+
+if unit_of_temperature == "F" and desired_unit.upper() == "C":
+    new_unit_value = int((weather_value - 32) * (5/9))
+    new_unit = "C"
+
+    if unit_of_temperature == "F" and desired_unit.upper() == "K":
+        new_unit_value = int(((weather_value - 32) * (5/9)) + 273.5)
+        new_unit = "K"
+
+
+print(f"{weather_value}°{unit_of_temperature.upper()} = {new_unit_value}{new_unit}")

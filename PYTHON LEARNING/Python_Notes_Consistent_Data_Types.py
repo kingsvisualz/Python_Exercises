@@ -1,8 +1,5 @@
 # ============================================================
-# PYTHON NOTES
-# Topics: Variables, Data Types, Typecasting, Input,
-#         Operators, Math Functions and If Statements
-#         Plus essential rules, examples and common pitfalls
+#Topics: Variables, Data Types, Typecasting, Input, Operators, Math Functions and If Statements Plus essential rules, examples and common pitfalls
 # ============================================================
 
 
@@ -157,9 +154,7 @@ print("""
 ============================================================
 C. BOOLEAN TYPE
 ============================================================
-""")
 
-print("""
 5. BOOLEANS (bool)
    A Boolean has only two possible values: True or False.
    Booleans are useful when a program needs to make decisions.
@@ -212,27 +207,24 @@ here: list, tuple and range.
    Lists use square brackets [ ].
 
    Example:
-""")
 
-print("""
-    student_names = ["Alison", "David", "Mariam", "David"]
+   student_names = ["Alison", "David", "Mariam", "David"]
 
-    print("Students:", student_names)
-    print("First student:", student_names[0])
-    print("Number of students:", len(student_names))
-    student_names[1] = "Daniel"
-    print("After changing the second name:", student_names)
-    print("Data type:", type(student_names))
+   print("Students:", student_names)
+   print("First student:", student_names[0])
+   print("Number of students:", len(student_names))
+   student_names[1] = "Daniel"
+   print("After changing the second name:", student_names)
+   print("Data type:", type(student_names))
 
-    Output:
-    Students: ['Alison', 'David', 'Mariam', 'David']
-    First student: Alison
-    Number of students: 4
-    After changing the second name: ['Alison', 'Daniel', 'Mariam', 'David']
-    Data type: <class 'list'>
-""")
+   Output:
+   Students: ['Alison', 'David', 'Mariam', 'David']
+   First student: Alison
+   Number of students: 4
+   After changing the second name: ['Alison', 'Daniel', 'Mariam', 'David']
+   Data type: <class 'list'>
 
-print("""
+   
    IMPORTANT:
    Python starts counting positions at 0, not 1.
    Therefore, student_names[0] accesses the first item.
@@ -247,24 +239,21 @@ print("""
    Tuples use parentheses ( ).
 
    Example:
-""")
 
-print("""
-    screen_resolution = (1920, 1080)
+   screen_resolution = (1920, 1080)
 
-    print("Screen resolution:", screen_resolution)
-    print("Width:", screen_resolution[0])
-    print("Height:", screen_resolution[1])
-    print("Data type:", type(screen_resolution))
+   print("Screen resolution:", screen_resolution)
+   print("Width:", screen_resolution[0])
+   print("Height:", screen_resolution[1])
+   print("Data type:", type(screen_resolution))
 
-    Output:
-    Screen resolution: (1920, 1080)
-    Width: 1920
-    Height: 1080
-    Data type: <class 'tuple'>
-""")
+   Output:
+   Screen resolution: (1920, 1080)
+   Width: 1920
+   Height: 1080
+   Data type: <class 'tuple'>
 
-print("""
+   
    IMPORTANT:
    A tuple is useful when a group of values should stay
    unchanged, such as a fixed screen resolution or a set
@@ -276,22 +265,19 @@ print("""
    especially when repeating actions with loops.
 
    Example:
-""")
 
-print("""
-    number_sequence = range(1, 6)
+   number_sequence = range(1, 6)
 
-    print("Range object:", number_sequence)
-    print("Numbers in the range:", list(number_sequence))
-    print("Data type:", type(number_sequence))
+   print("Range object:", number_sequence)
+   print("Numbers in the range:", list(number_sequence))
+   print("Data type:", type(number_sequence))
 
-    Output:
-    Range object: range(1, 6)
-    Numbers in the range: [1, 2, 3, 4, 5]
-    Data type: <class 'range'>
-""")
+   Output:
+   Range object: range(1, 6)
+   Numbers in the range: [1, 2, 3, 4, 5]
+   Data type: <class 'range'>
 
-print("""
+   
    The range(1, 6) example represents 1, 2, 3, 4 and 5.
    The ending number (6) is NOT included.
 
@@ -300,7 +286,9 @@ print("""
    It represents the sequence efficiently. You can convert
    it to a list with list() when you want to display all
    its values together.
+""")
 
+print("""
 ============================================================
 E. MAPPING TYPE
 ============================================================
@@ -313,37 +301,36 @@ E. MAPPING TYPE
    each key and its value.
 
    Example:
-""")
 
-print("""
     student = {
         "name": "Alison",
         "age": 16,
         "is_student": True
-    }
+   }
 
-    print("Student details:", student)
-    print("Student name:", student["name"])
-    print("Student age:", student["age"])
-    student["age"] = 17
-    print("Age after updating:", student["age"])
-    print("Data type:", type(student))
+   print("Student details:", student)
+   print("Student name:", student["name"])
+   print("Student age:", student["age"])
+   student["age"] = 17
+   print("Age after updating:", student["age"])
+   print("Data type:", type(student))
 
-    Output:
-    Student details: {'name': 'Alison', 'age': 16, 'is_student': True}
-    Student name: Alison
-    Student age: 16
-    Age after updating: 17
-    Data type: <class 'dict'>
-""")
+   Output:
+   Student details: {'name': 'Alison', 'age': 16, 'is_student': True}
+   Student name: Alison
+   Student age: 16
+   Age after updating: 17
+   Data type: <class 'dict'>
 
-print("""
+   
    IMPORTANT:
    - Dictionary keys must be unique.
    - Values can be changed, added or removed.
    - A dictionary is useful when each piece of information
      has a label, such as a student's name, age and score.
+""")
 
+print("""
 ============================================================
 F. SET TYPES
 ============================================================
@@ -356,59 +343,55 @@ F. SET TYPES
     Sets use curly brackets { }.
 
     Example:
+
+   colours = {"red", "blue", "green", "red"}
+
+   print("Colours:", colours)
+   print("Number of unique colours:", len(colours))
+   colours.add("yellow")
+   print("After adding yellow:", colours)
+   print("Data type:", type(colours))
+
+   Output (the order may differ):
+   Colours: {'red', 'blue', 'green'}
+   Number of unique colours: 3
+   After adding yellow: {'red', 'blue', 'green', 'yellow'}
+   Data type: <class 'set'>
+
+   
+   IMPORTANT:
+   The order in which a set displays its items is not
+   guaranteed. Do not use positions such as colours[0]
+   to access a set item.
+
+   To create an empty set, use set(), NOT {}.
+   Empty curly brackets {} create an empty dictionary.
+
+11.FROZEN SETS (frozenset)
+   A frozenset is similar to a set because it stores unique
+   items. However, a frozenset cannot be changed after it
+   has been created. It is an immutable set.
+
+   Example:
+
+   fixed_permissions = frozenset(["read", "write", "share"])
+
+   print("Permissions:", fixed_permissions)
+   print("Contains read:", "read" in fixed_permissions)
+   print("Data type:", type(fixed_permissions))
+
+   Output (the order may differ):
+   Permissions: frozenset({'read', 'write', 'share'})
+   Contains read: True
+   Data type: <class 'frozenset'>
+
+   
+   IMPORTANT:
+   Unlike a normal set, you cannot add or remove items from
+   a frozenset after creating it.
 """)
 
 print("""
-    colours = {"red", "blue", "green", "red"}
-
-    print("Colours:", colours)
-    print("Number of unique colours:", len(colours))
-    colours.add("yellow")
-    print("After adding yellow:", colours)
-    print("Data type:", type(colours))
-
-    Output (the order may differ):
-    Colours: {'red', 'blue', 'green'}
-    Number of unique colours: 3
-    After adding yellow: {'red', 'blue', 'green', 'yellow'}
-    Data type: <class 'set'>
-""")
-
-print("""
-    IMPORTANT:
-    The order in which a set displays its items is not
-    guaranteed. Do not use positions such as colours[0]
-    to access a set item.
-
-    To create an empty set, use set(), NOT {}.
-    Empty curly brackets {} create an empty dictionary.
-
-11. FROZEN SETS (frozenset)
-    A frozenset is similar to a set because it stores unique
-    items. However, a frozenset cannot be changed after it
-    has been created. It is an immutable set.
-
-    Example:
-""")
-
-print("""
-    fixed_permissions = frozenset(["read", "write", "share"])
-
-    print("Permissions:", fixed_permissions)
-    print("Contains read:", "read" in fixed_permissions)
-    print("Data type:", type(fixed_permissions))
-
-    Output (the order may differ):
-    Permissions: frozenset({'read', 'write', 'share'})
-    Contains read: True
-    Data type: <class 'frozenset'>
-""")
-
-print("""
-    IMPORTANT:
-    Unlike a normal set, you cannot add or remove items from
-    a frozenset after creating it.
-
 ============================================================
 G. BINARY TYPES
 ============================================================
@@ -424,9 +407,7 @@ and other data that is not ordinary text.
     A bytes literal usually begins with b before the quotes.
 
     Example:
-""")
 
-print("""
     image_data = b"ABC"
 
     print("Bytes value:", image_data)
@@ -437,22 +418,18 @@ print("""
     Bytes value: b'ABC'
     First byte: 65
     Data type: <class 'bytes'>
-""")
 
-print("""
-    IMPORTANT:
-    Each item in bytes is a number from 0 to 255.
-    For example, the first byte in b"ABC" is 65, which is
-    the numeric code for the letter A in ASCII.
+
+   IMPORTANT:
+   Each item in bytes is a number from 0 to 255.
+   For example, the first byte in b"ABC" is 65, which is
+   the numeric code for the letter A in ASCII.
 
 13. BYTEARRAY (bytearray)
-    bytearray is similar to bytes, but it can be changed
-    after it is created. In other words, it is mutable.
+    bytearray is similar to bytes, but it can be changed after it is created. In other words, it is mutable.
 
     Example:
-""")
 
-print("""
     editable_data = bytearray(b"hello")
 
     print("Before changing:", editable_data)
@@ -464,21 +441,14 @@ print("""
     Before changing: bytearray(b'hello')
     After changing: bytearray(b'Hello')
     Data type: <class 'bytearray'>
-""")
-
-print("""
-    The number 72 represents the letter H in ASCII, so the
-    first letter changes from h to H.
+   
+    NOTE: The number 72 represents the letter H in ASCII, so the first letter changes from h to H.
 
 14. MEMORYVIEW (memoryview)
-    A memoryview gives you a view of data stored in another
-    bytes-like object. It lets you access or work with the
-    original data without making another full copy.
+    A memoryview gives you a view of data stored in another bytes-like object. It lets you access or work with the original data without making another full copy.
 
     Example:
-""")
 
-print("""
     original_data = bytearray(b"hello")
     data_view = memoryview(original_data)
 
@@ -493,15 +463,13 @@ print("""
     First byte through memoryview: 104
     Original data after editing through the view: bytearray(b'Hello')
     Data type: <class 'memoryview'>
+
+   
+    IMPORTANT:
+    A memoryview is more advanced than the other types in this section. For now, understand that it provides access to the data of another object rather than being a normal text string or a separate list of values.
 """)
 
 print("""
-    IMPORTANT:
-    A memoryview is more advanced than the other types in
-    this section. For now, understand that it provides access
-    to the data of another object rather than being a normal
-    text string or a separate list of values.
-
 ============================================================
 H. NONE TYPE
 ============================================================
@@ -511,9 +479,7 @@ H. NONE TYPE
     from 0, False and an empty string ("").
 
     Example:
-""")
 
-print("""
     book = None
 
     print("Value of book:", book)
@@ -522,46 +488,46 @@ print("""
     Output:
     Value of book: None
     Data type of book: <class 'NoneType'>
-""")
+
+   
+    None is useful when a variable has not been given a meaningful value yet, or when a function has no result to return.
+
+    """)
 
 print("""
-    None is useful when a variable has not been given a
-    meaningful value yet, or when a function has no result
-    to return.
-
 ============================================================
 SUMMARY: THE 15 BUILT-IN DATA TYPES
 ============================================================
 
-NUMERIC:
+NUMERIC DATA TYPES:
    1. int
    2. float
    3. complex
 
-TEXT:
+TEXT DATA TYPE:
    4. str
 
-BOOLEAN:
+BOOLEAN DATA TYPE:
    5. bool
 
-SEQUENCE:
+SEQUENCE DATA TYPES:
    6. list
    7. tuple
    8. range
 
-MAPPING:
+MAPPING DATA TYPES:
    9. dict
 
-SET:
+SET DATA TYPES:
    10. set
    11. frozenset
 
-BINARY:
+BINARY DATA TYPES:
    12. bytes
    13. bytearray
    14. memoryview
 
-NONE:
+NONE DATA TYPE:
    15. NoneType
 
 IMPORTANT:
@@ -575,8 +541,7 @@ IMPORTANT:
 
    Examples:
    Mutable: list, dict, set and bytearray.
-   Immutable: int, float, complex, str, tuple, range,
-              frozenset, bytes and NoneType.
+   Immutable: int, float, complex, str, tuple, range, frozenset, bytes and NoneType.
 
    Python is case-sensitive. For example, age, Age and AGE
    are three different variable names.
@@ -586,10 +551,6 @@ IMPORTANT:
    the meaning matters. Names cannot begin with a number.
 
 """)
-
-# ------------------------------------------------------------
-# 2. TYPECASTING
-# ------------------------------------------------------------
 
 print("""
 ------------------------------------------------------------
@@ -606,7 +567,6 @@ Common conversion functions:
    bool()  - converts a value to a Boolean
 
 Example:
-""")
 
 name = "Alison"
 age = 16
@@ -618,18 +578,39 @@ print("   Type of age:", type(age))
 print("   Type of gpa:", type(gpa))
 print("   Type of is_student:", type(is_student))
 
+
+Output
+   Type of name: <class 'str'>
+   Type of age: <class 'int'>
+   Type of gpa: <class 'float'>
+   Type of is_student: <class 'bool'>
+
+Example:
 age = float(age)
 name_as_boolean = bool(name)
 
-print("\n   After converting age to float:")
-print("   Value:", age)
-print("   Type:", type(age))
+print("  After converting age to float:")
+print("  Value:", age)
+print("  Type:", type(age))
 
-print("\n   After converting a non-empty name to bool:")
-print("   Value:", name_as_boolean)
-print("   Type:", type(name_as_boolean))
+Output:
+   After converting age to float:
+   Value: 16.0
+   Type: <class 'float'>
 
-print("""
+Example:
+
+print("  After converting a non-empty name to bool:")
+print("  Value:", name_as_boolean)
+print("  Type:", type(name_as_boolean))
+
+Output:
+
+   After converting a non-empty name to bool:
+   Value: True
+   Type: <class 'bool'>
+
+
 IMPORTANT:
    - bool("Alison") is True because the string is not empty.
    - bool("") is False because the string is empty.
@@ -642,10 +623,6 @@ int("hello") causes a ValueError because "hello" is not
 a valid integer.
 
 """)
-
-# ------------------------------------------------------------
-# 3. USER INPUT
-# ------------------------------------------------------------
 
 print("""
 ------------------------------------------------------------
@@ -688,10 +665,6 @@ would raise a TypeError.
 
 """)
 
-# ------------------------------------------------------------
-# 4. ARITHMETIC AND ASSIGNMENT OPERATORS
-# ------------------------------------------------------------
-
 print("""
 ------------------------------------------------------------
 4. ARITHMETIC AND ASSIGNMENT OPERATORS
@@ -704,9 +677,9 @@ Operator    Meaning                  Example
    -        Subtraction              5 - 2 = 3
    *        Multiplication           5 * 2 = 10
    /        Division                 5 / 2 = 2.5
-   //       Floor division            5 // 2 = 2
-   **       Exponentiation            5 ** 2 = 25
-   %        Modulo (remainder)        5 % 2 = 1
+   //       Floor division           5 // 2 = 2
+   **       Exponentiation           5 ** 2 = 25
+   %        Modulo (remainder)       5 % 2 = 1
 
 MODULO (%):
    Modulo gives the remainder after division.
@@ -751,13 +724,9 @@ ASSIGNMENT OPERATORS
 IMPORTANT:
    = assigns a value.
    == compares two values to check whether they are equal.
-   They are not interchangeable.
+   They are not interchangeable like " and '.
 
 """)
-
-# ------------------------------------------------------------
-# 5. BUILT-IN MATHEMATICAL FUNCTIONS
-# ------------------------------------------------------------
 
 print("""
 ------------------------------------------------------------
@@ -816,15 +785,9 @@ Let:
    Output: -5
 
 NOTE:
-   round() does not always behave like the school rule of
-   rounding every .5 upward. Python uses a method called
-   rounding to even for exact halfway cases.
+   round() does not always behave like the school rule of rounding every .5 upward. Python uses a method called rounding to even for exact halfway cases.
 
 """)
-
-# ------------------------------------------------------------
-# 6. THE MATH MODULE
-# ------------------------------------------------------------
 
 print("""
 ------------------------------------------------------------
@@ -874,10 +837,6 @@ NOTE:
    not degrees. math.radians() converts degrees to radians.
 
 """)
-
-# ------------------------------------------------------------
-# 7. IF, ELIF AND ELSE STATEMENTS
-# ------------------------------------------------------------
 
 print("""
 ------------------------------------------------------------
@@ -959,10 +918,6 @@ IMPORTANT: COMPARISON OPERATORS
 
 """)
 
-# ------------------------------------------------------------
-# 8. LOGICAL OPERATORS - ADDED
-# ------------------------------------------------------------
-
 print("""
 ------------------------------------------------------------
 8. LOGICAL OPERATORS  [ADDED - IMPORTANT]
@@ -1006,10 +961,6 @@ to check more than one requirement.
 
 """)
 
-# ------------------------------------------------------------
-# 9. NESTED IF STATEMENTS - ADDED
-# ------------------------------------------------------------
-
 print("""
 ------------------------------------------------------------
 9. NESTED IF STATEMENTS  [ADDED - IMPORTANT]
@@ -1038,19 +989,13 @@ which block of code a statement belongs to.
 
 """)
 
-
-# ------------------------------------------------------------
-# 10. EXTRA RULES FOR VARIABLES AND NAMES - ADDED
-# ------------------------------------------------------------
-
 print("""
 ------------------------------------------------------------
 10. EXTRA RULES FOR VARIABLES AND NAMES  [ADDED]
 ------------------------------------------------------------
 
 1. PYTHON IS DYNAMICALLY TYPED.
-   You do not have to declare a variable's data type first.
-   Python determines the type from the value assigned to it.
+   You do not have to declare a variable's data type first. Python determines the type from the value assigned to it.
 
    Example:
    item = 25
@@ -1059,8 +1004,7 @@ print("""
    item = "Twenty-five"
    print(type(item))       # str
 
-   The same variable name can refer to values of different
-   types at different points in a program.
+   The same variable name can refer to values of different types at different points in a program.
 
 2. A VARIABLE IS CREATED WHEN YOU ASSIGN A VALUE TO IT.
 
@@ -1084,10 +1028,6 @@ print("""
    TAX_RATE = 0.075
 
 """)
-
-# ------------------------------------------------------------
-# 11. EXTRA STRING RULES AND OPERATIONS - ADDED
-# ------------------------------------------------------------
 
 print("""
 ------------------------------------------------------------
@@ -1146,17 +1086,17 @@ print("""
    word[-1] gives "N" (the last character)
 
 5. SLICING
-   Slicing obtains part of a string.
+   Slicing obtains/deletes part of a string.
 
    word = "PYTHON"
-   word[0:3] gives "PYT"
+   word = word[0:3] gives "PYT"
 
    The starting position is included, but the ending
    position is excluded.
 
-   word[:3] means from the beginning up to position 3.
-   word[2:] means from position 2 to the end.
-   word[::2] means every second character.
+   word = word[:3] means from the beginning up to position 3. ie: PYT
+   word = word[2:] means from position 2 to the end. ie: THON
+   word = word[::2] means every second character. ie: PTO
 
 6. USEFUL STRING FUNCTIONS AND METHODS
 
@@ -1166,7 +1106,7 @@ print("""
    word.strip()    - removes spaces at the beginning/end
    word.replace("P", "J") - replaces matching text
    word.split()    - splits a string into a list of parts
-
+   word.title()    - changes to Title Case
    Example:
    name = "  alison  "
    print(name.strip().title())
@@ -1205,10 +1145,6 @@ print("""
 
 """)
 
-# ------------------------------------------------------------
-# 12. EXTRA TYPECASTING AND BOOLEAN RULES - ADDED
-# ------------------------------------------------------------
-
 print("""
 ------------------------------------------------------------
 12. EXTRA TYPECASTING AND BOOLEAN RULES  [ADDED]
@@ -1222,10 +1158,8 @@ print("""
    int("hello")    raises ValueError
    int(3 + 2j)     raises TypeError
 
-   ValueError means the value has the right general kind
-   for the operation, but its contents are invalid.
-   TypeError means the operation or conversion is not
-   supported for that type of object.
+   ValueError means the value has the right general kind for the operation, but its contents are invalid.
+   TypeError means the operation or conversion is not supported for that type of object.
 
 2. CONVERTING A FLOAT TO AN INTEGER.
    int() removes the decimal part; it does not round.
@@ -1234,8 +1168,7 @@ print("""
    int(-7.9)  gives -7
 
 3. TRUTHY AND FALSY VALUES.
-   Python can evaluate some non-Boolean values as True or
-   False when they are used as conditions.
+   Python can evaluate some non-Boolean values as True or False when they are used as conditions.
 
    Common falsy values include:
    - False
@@ -1247,8 +1180,7 @@ print("""
    - {} (empty dictionary)
    - set() (empty set)
 
-   Most other values are truthy, including non-empty
-   strings and non-empty collections.
+   Most other values are truthy, including non-empty strings and non-empty collections.
 
    Example:
    username = ""
@@ -1266,10 +1198,6 @@ print("""
    string. bool("") is False because it is empty.
 
 """)
-
-# ------------------------------------------------------------
-# 13. EXTRA INPUT RULES - ADDED
-# ------------------------------------------------------------
 
 print("""
 ------------------------------------------------------------
@@ -1304,10 +1232,6 @@ print("""
    a value and presses Enter.
 
 """)
-
-# ------------------------------------------------------------
-# 14. EXTRA ARITHMETIC AND ASSIGNMENT RULES - ADDED
-# ------------------------------------------------------------
 
 print("""
 ------------------------------------------------------------
@@ -1350,20 +1274,17 @@ print("""
    4.0
 
 3. FLOOR DIVISION (//).
-   Floor division rounds the result DOWN to the nearest
-   whole number, rather than simply removing the decimal.
+   Floor division rounds the result DOWN to the nearest whole number, rather than simply removing the decimal.
 
    Example:
    print(7 // 2)       # 3
    print(-7 // 2)      # -4
 
    IMPORTANT:
-   With negative numbers, floor division moves down
-   towards negative infinity. This is why -7 // 2 is -4.
+   With negative numbers, floor division moves down towards negative infinity. This is why -7 // 2 is -4.
 
 4. DIVISION BY ZERO.
-   Dividing with /, // or % by zero raises a
-   ZeroDivisionError.
+   Dividing with /, //, or %, by zero raises a ZeroDivisionError.
 
 5. MODULO AND EVEN/ODD NUMBERS.
    number % 2 == 0 means the number is even.
@@ -1394,10 +1315,6 @@ print("""
 
 """)
 
-# ------------------------------------------------------------
-# 15. EXTRA MATH FUNCTION RULES - ADDED
-# ------------------------------------------------------------
-
 print("""
 ------------------------------------------------------------
 15. EXTRA MATH FUNCTION RULES  [ADDED]
@@ -1410,7 +1327,7 @@ print("""
    round(3.14159, 2) gives 3.14
    round(3.14159) gives 3
 
-   Python uses rounding to even for exact halfway cases.
+   Python 'uses rounding to even number' for exact halfway cases.
    For example, round(2.5) gives 2 and round(3.5) gives 4.
 
 2. abs(number)
@@ -1429,7 +1346,7 @@ print("""
    These can accept several values or one iterable.
 
    max(4, 9, 2) gives 9
-   min([4, 9, 2]) gives 2
+   min(4, 9, 2) gives 2
 
 5. MATH MODULE FUNCTIONS.
    math.sqrt(25) gives 5.0
@@ -1457,10 +1374,6 @@ print("""
 
 """)
 
-# ------------------------------------------------------------
-# 16. EXTRA CONDITIONAL STATEMENT RULES - ADDED
-# ------------------------------------------------------------
-
 print("""
 ------------------------------------------------------------
 16. EXTRA CONDITIONAL STATEMENT RULES  [ADDED]
@@ -1482,20 +1395,17 @@ print("""
    Incorrect indentation can cause an IndentationError
    or make code belong to the wrong block.
 
-3. elif MEANS "ELSE IF".
+3. 'elif' MEANS "ELSE IF".
    It checks another condition only if the earlier if/elif
    conditions were False.
 
-4. else DOES NOT HAVE A CONDITION.
+4. 'else' DOES NOT HAVE A CONDITION.
    It catches all cases not handled by the earlier branches.
    It must come after the if and any elif branches.
 
 5. ONLY ONE BRANCH OF AN if/elif/else CHAIN RUNS.
-   Python checks from top to bottom and stops at the first
-   condition that is True.
-
-   Separate if statements are different: more than one
-   separate if block can run.
+   Python checks from top to bottom and stops at the first condition that is True.
+   Separate if statements are different: more than one separate if block can run.
 
    Example:
    score = 85
@@ -1524,7 +1434,7 @@ print("""
 
    Example:
    if (age >= 16 and has_ticket) or is_guest:
-       print("Entry allowed.")
+      print("Entry allowed.")
 
 8. SHORT-CIRCUIT EVALUATION.
    With and, Python stops checking as soon as it finds False.
@@ -1532,8 +1442,7 @@ print("""
    It does this because the final result is already known.
 
 9. MEMBERSHIP CONDITIONS.
-   in checks whether an item exists inside a sequence or
-   collection. not in checks whether it does not exist.
+   'in' checks whether an item exists inside a sequence or collection. not 'in' checks whether it does not exist.
 
    Example:
    allowed_names = ["Alison", "David"]
@@ -1543,8 +1452,7 @@ print("""
 
 10. NESTED CONDITIONS.
     An if statement can be placed inside another if statement.
-    The inner condition is reached only when execution enters
-    the outer block.
+    The inner condition is reached only when execution enters the outer block.
 
 11. A CONDITION DOES NOT HAVE TO BE WRITTEN AS == True.
     These are equivalent:
@@ -1554,34 +1462,15 @@ print("""
     if is_student == True:
         print("Student")
 
-    The first form is usually cleaner when the variable
-    already contains a Boolean value.
+    The first form is usually cleaner when the variable already contains a Boolean value.
 
 12. AVOID UNREACHABLE BRANCHES.
-    In an if/elif chain, a condition can become unreachable
-    if an earlier condition already catches every value it
-    could match. Put conditions in a sensible order.
+    In an if/elif chain, a condition can become unreachable if an earlier condition already catches every value it could match. Put conditions in a sensible order.
 
 """)
-
-# ------------------------------------------------------------
-# END OF CURRENT NOTES
-# ------------------------------------------------------------
 
 print("""
 ============================================================
                     END OF CURRENT NOTES
 ============================================================
-
-NEXT TOPICS TO STUDY:
-   - while loops
-   - for loops
-   - strings and string methods
-   - lists, tuples, dictionaries and sets
-   - functions
-   - exception handling
-
-Keep practising by writing small programs without copying
-the examples. Understanding how and why the code works is
-more important than memorising it.
 """)
