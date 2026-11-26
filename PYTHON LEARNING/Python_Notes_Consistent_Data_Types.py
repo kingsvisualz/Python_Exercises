@@ -14,15 +14,12 @@ print("""
 1. VARIABLES AND DATA TYPES
 ------------------------------------------------------------
 
-A variable is a name that refers to a value. You can use the
-variable's name to access and work with that value.
+A variable is a name that refers to a value. You can use the variable's name to access and work with that value.
 
 A data type tells Python what kind of value is being used.
-For example, text, whole numbers and lists of values are
-different kinds of data.
+For example, text, whole numbers and lists of values are different kinds of data.
 
-Python has many built-in data types. The common built-in
-types are grouped into the categories below.
+Python has many built-in data types. The common built-in types are grouped into the categories below.
 """)
 
 print("""
@@ -116,9 +113,7 @@ B. TEXT TYPE
 
 
 4. STRINGS (str)
-   A string is a sequence of characters enclosed in single
-   quotes (' ') or double quotes (" "). Strings are mainly
-   used to represent text.
+   A string is a sequence of characters enclosed in single quotes (' ') or double quotes (" "). Strings are mainly used to represent text.
 
    A string can contain letters, numbers, spaces and symbols.
 
@@ -141,9 +136,7 @@ B. TEXT TYPE
    Data type of first_name: <class 'str'>
 
    IMPORTANT:
-   A string can contain digits, but that does not make it
-   a number. For example, "16" is a string, while 16 is an
-   integer. Convert a numeric string before doing arithmetic
+   A string can contain digits, but that does not make it a number. For example, "16" is a string, while 16 is an integer. Convert a numeric string before doing arithmetic
    with it.
 """)
 
@@ -192,13 +185,10 @@ D. SEQUENCE TYPES
 ============================================================
 
 A sequence stores multiple items in a particular order.
-Python has three built-in sequence types commonly grouped
-here: list, tuple and range.
+Python has three built-in sequence types commonly grouped here: list, tuple and range.
 
 6. LISTS (list)
-   A list stores multiple items in one variable. Lists are
-   ordered, allow duplicate values and can be changed after
-   they are created. This ability to be changed is called
+   A list stores multiple items in one variable. Lists are ordered, allow duplicate values and can be changed after they are created. This ability to be changed is called
    MUTABILITY.
 
    Lists use square brackets [ ].
@@ -225,13 +215,11 @@ here: list, tuple and range.
    IMPORTANT:
    Python starts counting positions at 0, not 1.
    Therefore, student_names[0] accesses the first item.
-   Lists can be edited, and they can contain different data
-   types, although related items are often grouped together.
+   Lists can be edited, and they can contain different data types, although related items are often grouped together.
 
 7. TUPLES (tuple)
    A tuple also stores multiple items in an ordered sequence.
-   Unlike a list, a tuple cannot be changed after it is
-   created. This is called IMMUTABILITY.
+   Unlike a list, a tuple cannot be changed after it is created. This is called IMMUTABILITY.
 
    Tuples use parentheses ( ).
 
@@ -252,14 +240,11 @@ here: list, tuple and range.
 
    
    IMPORTANT:
-   A tuple is useful when a group of values should stay
-   unchanged, such as a fixed screen resolution or a set
-   of coordinates.
+   A tuple is useful when a group of values should stay unchanged, such as a fixed screen resolution or a set of coordinates.
 
 8. RANGES (range)
    A range represents a sequence of whole numbers.
-   It is commonly used when you need a sequence of numbers,
-   especially when repeating actions with loops.
+   It is commonly used when you need a sequence of numbers, especially when repeating actions with loops.
 
    Example:
 
@@ -280,9 +265,7 @@ here: list, tuple and range.
 
    IMPORTANT:
    range() does not normally store every number as a list.
-   It represents the sequence efficiently. You can convert
-   it to a list with list() when you want to display all
-   its values together.
+   It represents the sequence efficiently. You can convert it to a list with list() when you want to display all its values together.
 """)
 
 print("""
@@ -294,8 +277,7 @@ E. MAPPING TYPE
    A dictionary stores information in KEY-VALUE pairs.
    Each key is used to access its corresponding value.
 
-   Dictionaries use curly brackets { } with a colon between
-   each key and its value.
+   Dictionaries use curly brackets { } with a colon between each key and its value.
 
    Example:
 
@@ -333,9 +315,7 @@ F. SET TYPES
 ============================================================
 
 10. SETS (set)
-    A set stores unique items. It does not keep items in a
-    fixed positional order, and it automatically removes
-    duplicate values.
+    A set stores unique items. It does not keep items in a fixed positional order, and it automatically removes duplicate values.
 
     Sets use curly brackets { }.
 
@@ -357,17 +337,13 @@ F. SET TYPES
 
    
    IMPORTANT:
-   The order in which a set displays its items is not
-   guaranteed. Do not use positions such as colours[0]
-   to access a set item.
+   The order in which a set displays its items is not guaranteed. Do not use positions such as colours[0] to access a set item.
 
    To create an empty set, use set(), NOT {}.
    Empty curly brackets {} create an empty dictionary.
 
 11.FROZEN SETS (frozenset)
-   A frozenset is similar to a set because it stores unique
-   items. However, a frozenset cannot be changed after it
-   has been created. It is an immutable set.
+   A frozenset is similar to a set because it stores unique items. However, a frozenset cannot be changed after it has been created. It is an immutable set.
 
    Example:
 
@@ -384,8 +360,7 @@ F. SET TYPES
 
    
    IMPORTANT:
-   Unlike a normal set, you cannot add or remove items from
-   a frozenset after creating it.
+   Unlike a normal set, you cannot add or remove items from a frozenset after creating it.
 """)
 
 print("""
@@ -393,13 +368,10 @@ print("""
 G. BINARY TYPES
 ============================================================
 
-Binary data is data represented as bytes. It is commonly
-used when working with files, images, audio, networking
-and other data that is not ordinary text.
+Binary data is data represented as bytes. It is commonly used when working with files, images, audio, networking and other data that is not ordinary text.
 
 12. BYTES (bytes)
-    bytes stores a sequence of byte values. A bytes object
-    cannot be changed after it is created, so it is immutable.
+    bytes stores a sequence of byte values. A bytes object cannot be changed after it is created, so it is immutable.
 
     A bytes literal usually begins with b before the quotes.
 
@@ -419,8 +391,7 @@ and other data that is not ordinary text.
 
    IMPORTANT:
    Each item in bytes is a number from 0 to 255.
-   For example, the first byte in b"ABC" is 65, which is
-   the numeric code for the letter A in ASCII.
+   For example, the first byte in b"ABC" is 65, which is the numeric code for the letter A in ASCII.
 
 13. BYTEARRAY (bytearray)
     bytearray is similar to bytes, but it can be changed after it is created. In other words, it is mutable.
@@ -528,9 +499,7 @@ NONE DATA TYPE:
    15. NoneType
 
 IMPORTANT:
-   These are 15 commonly listed built-in data types grouped
-   into categories. Python also has other built-in types and
-   allows programmers to create their own types using classes.
+   These are 15 commonly listed built-in data types grouped into categories. Python also has other built-in types and allows programmers to create their own types using classes.
 
    A useful distinction:
    - Mutable means an object can be changed after creation.
@@ -540,12 +509,9 @@ IMPORTANT:
    Mutable: list, dict, set and bytearray.
    Immutable: int, float, complex, str, tuple, range, frozenset, bytes and NoneType.
 
-   Python is case-sensitive. For example, age, Age and AGE
-   are three different variable names.
+   Python is case-sensitive. For example, age, Age and AGE are three different variable names.
 
-   Variable names should be descriptive. Use names such as
-   student_score rather than unclear names such as x, when
-   the meaning matters. Names cannot begin with a number.
+   Variable names should be descriptive. Use names such as student_score rather than unclear names such as x, when the meaning matters. Names cannot begin with a number.
 
 """)
 
@@ -554,8 +520,7 @@ print("""
 2. TYPECASTING
 ------------------------------------------------------------
 
-Typecasting is the process of converting a value from one
-data type to another.
+Typecasting is the process of converting a value from one data type to another.
 
 Common conversion functions:
    int()   - converts a compatible value to an integer
@@ -635,8 +600,7 @@ Example code:
    print(f"Good day, {name}. Welcome to {location}!")
 
 F-STRINGS:
-   An f-string allows you to place variables or expressions
-   inside a string by putting f before the opening quote.
+   An f-string allows you to place variables or expressions inside a string by putting f before the opening quote.
    Write the variable or expression inside curly brackets.
 
 Example:
@@ -645,8 +609,7 @@ Example:
 
 IMPORTANT:
    input() always returns a string, even when the user
-   enters digits. Convert the input when you need to use
-   it as a number.
+   enters digits. Convert the input when you need to use it as a number.
 
 Example code:
    years = input("Enter your age: ")
@@ -656,9 +619,7 @@ Example code:
    print(type(years))       # int
    print(years + 2)
 
-The last line adds 2 to the age because years is now an
-integer. If you tried to add 2 before converting it, Python
-would raise a TypeError.
+The last line adds 2 to the age because years is now an integer. If you tried to add 2 before converting it, Python would raise a TypeError.
 
 """)
 
@@ -730,8 +691,7 @@ print("""
 5. BUILT-IN MATHEMATICAL FUNCTIONS
 ------------------------------------------------------------
 
-These are built-in Python functions. You can use them without
-importing the math module.
+These are built-in Python functions. You can use them without importing the math module.
 
 Let:
    x = 2.8
@@ -791,8 +751,7 @@ print("""
 6. IMPORTED MATHEMATICAL FUNCTIONS
 ------------------------------------------------------------
 
-Python's math module provides additional mathematical
-constants and functions.
+Python's math module provides additional mathematical constants and functions.
 
 To use it, import the module before using its contents.
 
@@ -809,16 +768,7 @@ IMPORTANT:
 
 Useful math module members:
 
-   math.pi       - the value of pi
-   math.e        - Euler's number
-   math.sqrt(x)  - square root of x
-   math.ceil(x)  - rounds x upward to an integer
-   math.floor(x) - rounds x downward to an integer
-   math.radians(x) - converts degrees to radians
-   math.degrees(x) - converts radians to degrees
-   math.sin(x)   - sine of x (x is in radians)
-   math.cos(x)   - cosine of x (x is in radians)
-   math.tan(x)   - tangent of x (x is in radians)
+   math.pi       - the value of pi math.e        - Euler's number math.sqrt(x)  - square root of x math.ceil(x)  - rounds x upward to an integer math.floor(x) - rounds x downward to an integer math.radians(x) - converts degrees to radians math.degrees(x) - converts radians to degrees math.sin(x)   - sine of x (x is in radians) math.cos(x)   - cosine of x (x is in radians) math.tan(x)   - tangent of x (x is in radians)
 
 Example code:
    import math
@@ -830,8 +780,7 @@ Output:
    0.5
 
 NOTE:
-   Trigonometric functions in the math module use radians,
-   not degrees. math.radians() converts degrees to radians.
+   Trigonometric functions in the math module use radians, not degrees. math.radians() converts degrees to radians.
 
 """)
 
@@ -840,9 +789,7 @@ print("""
 7. CONDITIONAL STATEMENTS: if, elif AND else
 ------------------------------------------------------------
 
-An if statement executes a block of code only when its
-condition is True. If the condition is False, Python skips
-that block.
+An if statement executes a block of code only when its condition is True. If the condition is False, Python skips that block.
 
 BASIC STRUCTURE:
 
@@ -856,8 +803,7 @@ BASIC STRUCTURE:
    else:
        # code runs if none of the conditions above is True
 
-The elif and else parts are optional. You can use more than
-one elif in the same conditional structure.
+The elif and else parts are optional. You can use more than one elif in the same conditional structure.
 
 1. IF STATEMENT ONLY
 
@@ -894,13 +840,10 @@ one elif in the same conditional structure.
        print("You are below 2 metres tall.")
 
 IMPORTANT: ORDER MATTERS.
-   Python checks conditions from top to bottom. Once it finds
-   a True condition, it runs that block and skips the remaining
+   Python checks conditions from top to bottom. Once it finds a True condition, it runs that block and skips the remaining
    elif and else branches.
 
-   Therefore, put more specific or higher-threshold conditions
-   before broader conditions when the broader condition could
-   also be True.
+   Therefore, put more specific or higher-threshold conditions before broader conditions when the broader condition could also be True.
 
 IMPORTANT: COMPARISON OPERATORS
 
@@ -917,45 +860,132 @@ IMPORTANT: COMPARISON OPERATORS
 
 print("""
 ------------------------------------------------------------
-8. LOGICAL OPERATORS  [ADDED - IMPORTANT]
+8. LOGICAL OPERATORS
 ------------------------------------------------------------
 
-Logical operators allow you to combine conditions or reverse
-the result of a condition.
+Logical operators allow you to combine multiple conditions in a single statement or reverse the result of a condition.
 
-1. and
-   True only when BOTH conditions are True.
+Python has THREE logical operators:
+    1. and
+    2. or
+    3. not
 
-   Example:
-   age = 16
-   has_ticket = True
 
-   if age >= 16 and has_ticket:
-       print("Entry allowed.")
+1. THE 'or' OPERATOR
 
-2. or
-   True when AT LEAST ONE of the conditions is True.
+   The 'or' operator allows you to check multiple conditions.
+   If AT LEAST ONE condition is True, the entire statement evaluates to True.
 
-   Example:
-   is_weekend = True
-   is_holiday = False
-
-   if is_weekend or is_holiday:
-       print("There is no school today.")
-
-3. not
-   Reverses a Boolean value: True becomes False, and False
-   becomes True.
+   The entire statement is only False when ALL conditions are False.
 
    Example:
-   is_raining = False
 
-   if not is_raining:
+   temp = 10
+   sunny = True
+
+   if 26 <= temp <= 50 or sunny:
+       print("You can go outside!")
+   else:
+       print("You can't go outside.")
+
+   Output:
+   You can go outside!
+
+   NOTE:
+   Even though the temperature is only 10°C, the statement still evaluates to True because sunny is True.
+
+   Python only needs ONE of the conditions to be True.
+
+
+2. THE 'and' OPERATOR
+
+   The 'and' operator allows you to combine two or more conditions.
+
+   ALL conditions must be True for the entire statement to evaluate to True.
+
+   If even ONE condition is False, the entire statement evaluates to False.
+
+   Example 1:
+
+   temp = 25
+   sunny = True
+
+   if temp >= 50 and sunny:
+       print("The weather is too hot.")
+   else:
        print("You can go outside.")
 
-These operators are especially useful when a program needs
-to check more than one requirement.
+   Output:
+   You can go outside.
 
+   NOTE:
+   Although sunny is True, temp >= 50 is False.
+   Since BOTH conditions must be True, the entire statement evaluates to False.
+   
+
+   Example 2:
+
+   temp = 15
+   cold = False
+
+   if temp <= 15 and cold:
+       print("The weather is cold.")
+   else:
+       print("You can go outside.")
+
+   Output:
+   You can go outside.
+
+   NOTE:
+   temp <= 15 is True, but cold is False.
+   Since one condition is False, the entire statement evaluates to False.
+
+
+3. THE 'not' OPERATOR
+
+   The 'not' operator reverses the Boolean result of a condition.
+
+   If a condition is True, 'not' makes it False.
+   If a condition is False, 'not' makes it True.
+
+   Example:
+
+   temp = 15
+   cold = False
+
+   if temp <= 15 and not cold:
+       print("The weather is cold.")
+   else:
+       print("You can go outside.")
+
+   Output:
+   The weather is cold.
+
+   NOTE:
+   cold is False, but 'not cold' reverses it to True.
+
+   Therefore:
+       temp <= 15  = True
+       cold        = False
+       not cold    = True
+
+   The final condition becomes:
+
+       True and True = True
+
+   This is why the first print statement executes.
+
+
+IMPORTANT: SUMMARY OF LOGICAL OPERATORS
+
+   and:
+       True only when ALL conditions are True.
+
+   or:
+       True when AT LEAST ONE condition is True.
+
+   not:
+       Reverses True to False and False to True.
 """)
 
 print("""
@@ -963,8 +993,7 @@ print("""
 9. NESTED IF STATEMENTS  [ADDED - IMPORTANT]
 ------------------------------------------------------------
 
-A nested if statement is an if statement placed inside
-another if statement.
+A nested if statement is an if statement placed inside another if statement.
 
 Example:
    is_student = True
@@ -978,11 +1007,9 @@ Example:
    else:
        print("This entrance is for students.")
 
-The inner if statement is checked only if the outer if
-condition is True.
+The inner if statement is checked only if the outer if condition is True.
 
-Remember to use correct indentation. Indentation determines
-which block of code a statement belongs to.
+Remember to use correct indentation. Indentation determines which block of code a statement belongs to.
 
 """)
 
@@ -1018,8 +1045,7 @@ print("""
 4. Use descriptive names so your code is easier to understand.
 
 5. PYTHON DOES NOT ENFORCE CONSTANTS.
-   By convention, names written in CAPITAL_LETTERS represent
-   values that programmers intend not to change.
+   By convention, names written in CAPITAL_LETTERS represent values that programmers intend not to change.
 
    Example:
    TAX_RATE = 0.075
@@ -1032,8 +1058,7 @@ print("""
 ------------------------------------------------------------
 
 1. STRINGS ARE IMMUTABLE.
-   Once a string is created, you cannot change one of its
-   characters directly. You can create a new string instead.
+   Once a string is created, you cannot change one of its characters directly. You can create a new string instead.
 
    Example:
    word = "Python"
@@ -1078,9 +1103,7 @@ print("""
    Python starts counting from 0.
 
    word = "PYTHON"
-   word[0] gives "P"
-   word[1] gives "Y"
-   word[-1] gives "N" (the last character)
+   word[0] gives "P" word[1] gives "Y" word[-1] gives "N" (the last character)
 
 5. SLICING
    Slicing obtains/deletes part of a string.
@@ -1088,8 +1111,7 @@ print("""
    word = "PYTHON"
    word = word[0:3] gives "PYT"
 
-   The starting position is included, but the ending
-   position is excluded.
+   The starting position is included, but the ending position is excluded.
 
    word = word[:3] means from the beginning up to position 3. ie: PYT
    word = word[2:] means from position 2 to the end. ie: THON
@@ -1098,12 +1120,7 @@ print("""
 6. USEFUL STRING FUNCTIONS AND METHODS
 
    len(word)       - number of characters in the string
-   word.upper()    - returns an uppercase version
-   word.lower()    - returns a lowercase version
-   word.strip()    - removes spaces at the beginning/end
-   word.replace("P", "J") - replaces matching text
-   word.split()    - splits a string into a list of parts
-   word.title()    - changes to Title Case
+   word.upper()    - returns an uppercase version word.lower()    - returns a lowercase version word.strip()    - removes spaces at the beginning/end word.replace("P", "J") - replaces matching text word.split()    - splits a string into a list of parts word.title()    - changes to Title Case
    Example:
    name = "  alison  "
    print(name.strip().title())
@@ -1116,8 +1133,7 @@ print("""
    they do not modify the original string.
 
 7. ESCAPE SEQUENCES
-   Escape sequences represent special characters inside
-   strings. They begin with a backslash.
+   Escape sequences represent special characters inside strings. They begin with a backslash.
 
    \\n   - starts a new line
    \\t   - adds a tab space
@@ -1133,9 +1149,7 @@ print("""
    World
 
 8. MULTI-LINE STRINGS
-   Three matching single or double quote marks allow a
-   string to span multiple lines. They are useful for the
-   formatted explanations in these notes.
+   Three matching single or double quote marks allow a string to span multiple lines. They are useful for the formatted explanations in these notes.
 
    Example:
    print("This is line one.\\nThis is line two.")
@@ -1187,8 +1201,7 @@ print("""
    else:
        print("The username is empty.")
 
-   This is a useful way to check whether a string or
-   collection contains something.
+   This is a useful way to check whether a string or collection contains something.
 
 4. bool() DOES NOT CHECK WHETHER TEXT IS TRUE.
    bool("False") is True because "False" is a non-empty
@@ -1218,15 +1231,12 @@ print("""
    This combines input() and int() in one line.
 
 4. INVALID INPUT CAN CAUSE AN ERROR.
-   If the program expects an integer and the user enters
-   text such as "hello", int() raises a ValueError.
+   If the program expects an integer and the user enters text such as "hello", int() raises a ValueError.
 
-   A later topic called exception handling (try/except)
-   teaches how to handle such errors safely.
+   A later topic called exception handling (try/except) teaches how to handle such errors safely.
 
 5. input() WAITS FOR THE USER.
-   The program pauses at input() until the user enters
-   a value and presses Enter.
+   The program pauses at input() until the user enters a value and presses Enter.
 
 """)
 
@@ -1236,9 +1246,7 @@ print("""
 ------------------------------------------------------------
 
 1. OPERATOR PRECEDENCE.
-   Python follows an order when an expression contains
-   multiple operators. Parentheses can make the intended
-   order clear.
+   Python follows an order when an expression contains multiple operators. Parentheses can make the intended order clear.
 
    A simplified order is:
    - Parentheses: ( )
@@ -1307,8 +1315,7 @@ print("""
    Output:
    30
 
-   The first line adds 5 to points (15). The next line
-   multiplies the updated value by 2 (30).
+   The first line adds 5 to points (15). The next line multiplies the updated value by 2 (30).
 
 """)
 
@@ -1318,8 +1325,7 @@ print("""
 ------------------------------------------------------------
 
 1. round(number, digits)
-   The second argument is optional. It tells Python how
-   many decimal places to keep.
+   The second argument is optional. It tells Python how many decimal places to keep.
 
    round(3.14159, 2) gives 3.14
    round(3.14159) gives 3
@@ -1346,9 +1352,7 @@ print("""
    min(4, 9, 2) gives 2
 
 5. MATH MODULE FUNCTIONS.
-   math.sqrt(25) gives 5.0
-   math.ceil(4.2) gives 5
-   math.floor(4.8) gives 4
+   math.sqrt(25) gives 5.0 math.ceil(4.2) gives 5 math.floor(4.8) gives 4
 
    ceil() moves towards the next greater integer.
    floor() moves down towards the next lower integer.
@@ -1365,9 +1369,7 @@ print("""
    0.5
 
 7. SOME INPUTS ARE OUTSIDE A FUNCTION'S DOMAIN.
-   For example, math.sqrt(-1) raises a ValueError in the
-   real-number math module. Complex square roots require
-   a different approach, such as the cmath module.
+   For example, math.sqrt(-1) raises a ValueError in the real-number math module. Complex square roots require a different approach, such as the cmath module.
 
 """)
 
@@ -1385,16 +1387,12 @@ print("""
    Leaving out the colon causes a SyntaxError.
 
 2. INDENTATION IS REQUIRED.
-   The statements belonging to an if, elif or else block
-   must be indented consistently. Four spaces is the
-   standard convention.
+   The statements belonging to an if, elif or else block must be indented consistently. Four spaces is the standard convention.
 
-   Incorrect indentation can cause an IndentationError
-   or make code belong to the wrong block.
+   Incorrect indentation can cause an IndentationError or make code belong to the wrong block.
 
 3. 'elif' MEANS "ELSE IF".
-   It checks another condition only if the earlier if/elif
-   conditions were False.
+   It checks another condition only if the earlier if/elif conditions were False.
 
 4. 'else' DOES NOT HAVE A CONDITION.
    It catches all cases not handled by the earlier branches.
