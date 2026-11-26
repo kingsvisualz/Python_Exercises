@@ -2,7 +2,6 @@
 #Topics: Variables, Data Types, Typecasting, Input, Operators, Math Functions and If Statements Plus essential rules, examples and common pitfalls
 # ============================================================
 
-
 print("""
 ============================================================
                     PYTHON STUDY NOTES
