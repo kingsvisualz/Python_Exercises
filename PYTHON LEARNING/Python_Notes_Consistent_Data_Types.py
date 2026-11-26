@@ -55,8 +55,7 @@ There are THREE numeric data types: int, float and complex.
 
 2. FLOATS (float)
    Floats are numbers that contain a decimal point.
-   They are commonly used for measurements, prices and
-   values that can have a fractional part.
+   They are commonly used for measurements, prices and values that can have a fractional part.
 
    Examples:
 
@@ -107,9 +106,7 @@ There are THREE numeric data types: int, float and complex.
      
    
    IMPORTANT:
-   Python uses j instead of i to represent the imaginary
-   unit. You do not need to study complex-number mathematics
-   deeply yet, but you should recognise this data type.
+   Python uses j instead of i to represent the imaginary unit.
 """)
 
 print("""
