@@ -125,6 +125,8 @@
 # Exercise H: "Weather Unit converter"
 #Convert from Celsius to farenheit and vice versa.
 import math
+import sys
+# Version A: Too simple
 
 # unit_of_temperature = input("What unit woud like to convert to? (C for celsius or F for fahreinheit)")
 # weather_value = float(input("Enter the temperature value: "))
@@ -140,53 +142,148 @@ import math
 # else:
 #     print("Choose a valid temperature unit: (C/F)")
 
+# Version B: Minor errors and hardcore limitations
 
+# unit_of_temperature = input("What unit woud like to convert from? ('C' for celsius or 'F' for fahreinheit or 'K' for kelvin)")
 
-unit_of_temperature = input("What unit woud like to convert from? ('C' for celsius or 'F' for fahreinheit or 'K' for kelvin)")
+# if unit_of_temperature.upper() == "K":
+#     desired_unit = input("Enter the unit you want to convert to ('C' for celsius or 'F' for fahreinheit)")
 
-if unit_of_temperature.upper() == "K":
-    desired_unit = input("Enter the unit you want to convert to ('C' for celsius or 'F' for fahreinheit)")
+# elif unit_of_temperature.upper() == "C":
+#     desired_unit = input("Enter the unit you want to convert to ('F' for fahreinheit or 'K' for kelvin)")
 
-elif unit_of_temperature.upper() == "C":
-    desired_unit = input("Enter the unit you want to convert to ('F' for fahreinheit or 'K' for kelvin)")
+# elif unit_of_temperature.upper() == "F":
+#     desired_unit = input("Enter the unit you want to convert to ('C' for celsius or 'K' for kelvin)")
 
-elif unit_of_temperature.upper() == "F":
-    desired_unit = input("Enter the unit you want to convert to ('C' for celsius or 'K' for kelvin)")
+# if desired_unit.upper() not in ["C", "F", "K"] or unit_of_temperature.upper() not in ["C", "F", "K"]:
+#     print("Error: Invalid unit!, Enter a unit and try again.")
 
-if desired_unit.upper() not in ["C", "F", "K"] or unit_of_temperature.upper() not in ["C", "F", "K"]:
-    print("Error: Invalid unit!, Enter a unit and try again.")
+# weather_value = float(input("Enter the temperature value: "))
 
-weather_value = float(input("Enter the temperature value: "))
+# if unit_of_temperature.upper() == "K" and desired_unit.upper() == "C":
+#     new_unit_value = float(weather_value - 273.15)
+#     new_unit = "C"
+#     print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
 
+# elif unit_of_temperature.upper() == "K" and desired_unit.upper() == "F":
+#     new_unit_value = float((weather_value - 273.15) * (9/5) + 32)
+#     new_unit = "F"
+#     print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
 
-if unit_of_temperature.upper() == "K" and desired_unit.upper() == "C":
-    new_unit_value = float(weather_value - 273.15)
-    new_unit = "C"
-    print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
+# elif unit_of_temperature.upper() == "C" and desired_unit.upper() == "K":
+#     new_unit_value = float(weather_value + 273.15)
+#     new_unit = "K"
+#     print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
 
-elif unit_of_temperature.upper() == "K" and desired_unit.upper() == "F":
-    new_unit_value = float((weather_value - 273.15) * (9/5) + 32)
-    new_unit = "F"
-    print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
+# elif unit_of_temperature.upper() == "C" and desired_unit.upper() == "F":
+#     new_unit_value = float((weather_value * 1.8) + 32)
+#     new_unit = "F"
+#     print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
 
-elif unit_of_temperature.upper() == "C" and desired_unit.upper() == "K":
-    new_unit_value = float(weather_value + 273.15)
-    new_unit = "K"
-    print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
+# elif unit_of_temperature.upper() == "F" and desired_unit.upper() == "C":
+#     new_unit_value = float((weather_value - 32) * (5/9))
+#     new_unit = "C"
+#     print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
 
-elif unit_of_temperature.upper() == "C" and desired_unit.upper() == "F":
-    new_unit_value = float((weather_value * 1.8) + 32)
-    new_unit = "F"
-    print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
+# elif unit_of_temperature.upper() == "F" and desired_unit.upper() == "K":
+#     new_unit_value = float(((weather_value - 32) * (5/9)) + 273.15)
+#     new_unit = "K"
+#     print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
+# else:
+#     print("Check your value")
 
-elif unit_of_temperature.upper() == "F" and desired_unit.upper() == "C":
-    new_unit_value = float((weather_value - 32) * (5/9))
-    new_unit = "C"
-    print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
+# Version C: Perfected Version
 
-elif unit_of_temperature.upper() == "F" and desired_unit.upper() == "K":
-    new_unit_value = float(((weather_value - 32) * (5/9)) + 273.15)
-    new_unit = "K"
-    print(f"{weather_value}°{unit_of_temperature.upper()} = {round(new_unit_value,1)}°{new_unit}")
+initial_temperature = (input("Enter the temperature value you want to convert. "))
+
+if initial_temperature.strip() == "":
+    print("Error insert a temperature value.")
+    sys.exit()
+
+elif initial_temperature == ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"]:
+    print("Error: Enter numbers only")
+    sys.exit()
 else:
-    print("Check your value")
+    initial_temperature = float(initial_temperature)
+
+
+initial_unit = input("Enter the unit your current temperature is in ('C'/'F'/'K'). ")
+
+if initial_unit.upper() not in ["C", "F", "K"]:
+    print("Error, insert the unit of your temperature value. ('C'/'F'/'K')")
+    sys.exit()
+
+if initial_unit.upper() == "C":
+    final_unit = input("Enter the unit you would like to convert to ('F'/'K') ")
+elif initial_unit.upper() == "F":
+    final_unit = input("Enter the unit you would like to convert to ('C'/'K') ")
+else:
+    final_unit = input("Enter the unit you would like to convert to ('C'/'F') ")
+
+if final_unit.upper() not in ["C", "F", "K"]:
+    print("Error, insert a unit you would like to convert to. ('C'/'F'/'K')")
+    sys.exit()
+
+if initial_unit.upper() == final_unit.upper():
+    print("Can't convert to the same unit")
+    sys.exit()
+
+if initial_unit.upper() == "C" and initial_temperature < -273.15 or initial_unit.upper() == "K" and initial_temperature < 0 or initial_unit.upper() == "F" and initial_temperature < -459.67:
+    print("Error: Lowest value of temp reached. Try a higher value.")
+    sys.exit()
+
+
+if initial_unit.upper() == "C" and final_unit.upper() == ("F"):
+    final_temperature = ((initial_temperature * 1.8) + 32)
+    formula = f"""                            Formular
+               ({initial_temperature}°{initial_unit.upper()} * 1.8) + 32) = {round(final_temperature,1)}°{final_unit.upper()}.
+    """
+elif initial_unit.upper() == "C" and final_unit.upper() == ("K"):
+    final_temperature = (initial_temperature + 273.15)
+    formula = f"""                            Formular
+               ({initial_temperature}°{initial_unit.upper()} + 273.15 = {round(final_temperature,1)}°{final_unit.upper()}.
+    """
+elif initial_unit.upper() == "F" and final_unit.upper() == ("C"):
+    final_temperature = ((initial_temperature - 32) * (5/9))
+    formula = f"""                            Formular
+               ({initial_temperature}°{initial_unit.upper()} - 32) * (5/9)) = {round(final_temperature,1)}°{final_unit.upper()}.
+    """
+
+elif initial_unit.upper() == "F" and final_unit.upper() == ("K"):
+    final_temperature = (((initial_temperature - 32) * (5/9)) + 273.15)
+    formula = f"""                            Formular
+               ({initial_temperature}°{initial_unit.upper()} - 32) * (5/9) + 273.15) = {round(final_temperature,1)}°{final_unit.upper()}.
+    """
+
+elif initial_unit.upper() == "K" and final_unit.upper() == ("C"):
+    final_temperature = (initial_temperature - 273.15)
+    formula = f"""                            Formular
+               ({initial_temperature}°{initial_unit.upper()} - 273.15) = {round(final_temperature,1)}°{final_unit.upper()}.
+    """
+
+elif initial_unit.upper() == "K" and final_unit.upper() == ("F"):
+    final_temperature = ((initial_temperature - 273.15) * (9/5) + 32)
+    formula = f"""                            Formular
+               ({initial_temperature}°{initial_unit.upper()} - 273.15) * (9/5) + 32) = {round(final_temperature,1)}°{final_unit.upper()}.
+    """
+
+solution = f"\t\t\t{initial_temperature}°{initial_unit.upper()} = {round(final_temperature,1)}°{final_unit.upper()}\n\n"
+
+
+
+
+print("""
+============================================================
+                    TEMPERATURE CONVERTER
+============================================================
+""")
+
+print(solution)
+
+print(formula)
+
+print("""
+============================================================
+                  THANK YOU FOR CHOOSING US
+============================================================
+""")
