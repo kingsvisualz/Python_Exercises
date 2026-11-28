@@ -13,7 +13,7 @@ print("My name is", name)
 print(name, "is learining Python")
 print(name, "wants to become a Python expert")
 
-email = ("datawithbaraa.com")
+email = ("bruc.com")
 print("\ninfo@",email)
 print("support@",email)
 print("www.",email)
@@ -59,5 +59,5 @@ print("Your age is:", age)
 print(type(age))
 
 #Using the .replace() method to format a phone number
-phone = "+49 (176) 123-4567"
+phone = "+87 (514) 123-4567"
 print(phone.replace("+","00").replace("(","").replace(")","").replace("-","").replace(" ",""))

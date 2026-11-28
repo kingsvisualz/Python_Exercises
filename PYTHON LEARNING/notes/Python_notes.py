@@ -1131,6 +1131,223 @@ A conditional expression is useful when you only need to choose between two valu
 """)
 
 print("""
+============================================================
+                      STRING METHODS
+============================================================
+
+String Methods are built-in operations that allow us to perform different actions on Strings, such as finding characters, changing letter cases, checking the contents of a String and replacing characters.
+
+1. THE len() FUNCTION
+
+The len() function returns the total number of characters in a String, including spaces and special characters.
+
+Example:
+name = "Alison"
+name_length = len(name)
+print(name_length)
+
+Output:
+6
+
+NOTE:
+len() is a built-in function, not a String Method. It can also be used with other data types such as lists and tuples.
+
+2. THE find() METHOD
+
+The find() method searches for a character or group of characters in a String and returns the index (position) of its first occurrence.
+
+Example:
+name = "Alison"
+position = name.find("i")
+print(position)
+
+Output:
+2
+
+NOTE:
+Python starts counting positions from 0, not 1. If the character or group of characters cannot be found, find() returns -1.
+
+3. THE rfind() METHOD
+
+The rfind() method works like find(), but searches for the last occurrence of a character or group of characters.
+
+Example:
+name = "Alison Alison"
+position = name.rfind("Alison")
+print(position)
+
+Output:
+7
+
+Explanation:
+The first "Alison" starts at index 0, while the second starts at index 7. rfind() returns the position of the last occurrence.
+
+4. THE capitalize() METHOD
+
+The capitalize() method makes the first character of a String uppercase and converts the remaining letters to lowercase.
+
+Example:
+name = "aLISON"
+capitalized_name = name.capitalize()
+print(capitalized_name)
+
+Output:
+Alison
+
+5. THE upper() METHOD
+
+The upper() method converts all alphabetic characters in a String to uppercase.
+
+Example:
+name = "Alison"
+uppercase_name = name.upper()
+print(uppercase_name)
+
+Output:
+ALISON
+
+6. THE lower() METHOD
+
+The lower() method converts all alphabetic characters in a String to lowercase.
+
+Example:
+name = "ALISON"
+lowercase_name = name.lower()
+print(lowercase_name)
+
+Output:
+alison
+
+7. THE isdigit() METHOD
+
+The isdigit() method checks whether a String contains only digits and returns a Boolean value (True or False).
+
+Example 1:
+number = "12345"
+print(number.isdigit())
+
+Output:
+True
+
+Example 2:
+number = "12345A"
+print(number.isdigit())
+
+Output:
+False
+
+Explanation:
+The first String contains only digits, so it returns True. The second contains a letter, so it returns False.
+
+NOTE:
+Even though "12345" contains digits, it is still a String because it is enclosed in quotation marks.
+
+8. THE isalpha() METHOD
+
+The isalpha() method checks whether a String contains only alphabetic characters (letters) and returns True or False.
+
+Example 1:
+name = "Alison"
+print(name.isalpha())
+
+Output:
+True
+
+Example 2:
+name = "Alison123"
+print(name.isalpha())
+
+Output:
+False
+
+Example 3:
+
+name = "Alison Chiagoziem"
+print(name.isalpha())
+
+Output:
+False
+
+NOTE:
+isalpha() returns False if the String contains numbers, spaces or punctuation marks. It only accepts alphabetic characters.
+
+9. THE count() METHOD
+
+The count() method returns the number of times a particular character or group of characters appears in a String.
+
+Example:
+phone_number = "080-123-4567"
+number_of_dashes = phone_number.count("-")
+print(number_of_dashes)
+
+Output:
+2
+
+Explanation:
+There are two dashes in the phone number, so count() returns 2.
+
+10. THE replace() METHOD
+
+The replace() method replaces all occurrences of a specified character or group of characters with another value.
+
+Syntax:
+string.replace(old_value, new_value)
+
+Example 1:
+phone_number = "080-123-4567"
+new_number = phone_number.replace("-", " ")
+print(new_number)
+
+Output:
+080 123 4567
+
+Example 2:
+new_number = phone_number.replace("-", "")
+print(new_number)
+
+Output:
+0801234567
+
+NOTE:
+String methods such as replace() return a new String. They do not directly change the original String because Strings are immutable.
+
+11. THE dir() FUNCTION
+
+The dir() function displays a list of the available methods and attributes of an object.
+
+Example:
+print(dir(str))
+
+Explanation:
+dir(str) displays the available methods and attributes associated with Python's String type.
+
+You can also use dir() with a String variable.
+
+Example:
+name = "Alison"
+print(dir(name))
+
+12. THE help() FUNCTION
+
+The help() function provides information about an object, including how its methods and attributes work.
+
+Example:
+help(str)
+
+Explanation:
+help(str) displays information about Python's String type and the methods available to it.
+
+You can also request help for an individual method.
+
+Example:
+help(str.find)
+
+IMPORTANT NOTE:
+The isalpha() method also rejects punctuation marks and special characters, not just digits and spaces. Therefore, this program is stricter than the three rules listed above.
+
+""")
+
+print("""
 ------------------------------------------------------------
 9. NESTED IF STATEMENTS  [ADDED - IMPORTANT]
 ------------------------------------------------------------

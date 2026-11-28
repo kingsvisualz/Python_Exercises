@@ -194,96 +194,95 @@ import sys
 
 # Version C: Perfected Version
 
-initial_temperature = (input("Enter the temperature value you want to convert. "))
+# initial_temperature = (input("Enter the temperature value you want to convert. "))
 
-if initial_temperature.strip() == "":
-    print("Error insert a temperature value.")
-    sys.exit()
+# if initial_temperature.strip() == "":
+#     print("Error insert a temperature value.")
+#     sys.exit()
 
-elif initial_temperature == ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"]:
-    print("Error: Enter numbers only")
-    sys.exit()
-else:
-    initial_temperature = float(initial_temperature)
-
-
-initial_unit = input("Enter the unit your current temperature is in ('C'/'F'/'K'). ")
-
-if initial_unit.upper() not in ["C", "F", "K"]:
-    print("Error, insert the unit of your temperature value. ('C'/'F'/'K')")
-    sys.exit()
-
-if initial_unit.upper() == "C":
-    final_unit = input("Enter the unit you would like to convert to ('F'/'K') ")
-elif initial_unit.upper() == "F":
-    final_unit = input("Enter the unit you would like to convert to ('C'/'K') ")
-else:
-    final_unit = input("Enter the unit you would like to convert to ('C'/'F') ")
-
-if final_unit.upper() not in ["C", "F", "K"]:
-    print("Error, insert a unit you would like to convert to. ('C'/'F'/'K')")
-    sys.exit()
-
-if initial_unit.upper() == final_unit.upper():
-    print("Can't convert to the same unit")
-    sys.exit()
-
-if initial_unit.upper() == "C" and initial_temperature < -273.15 or initial_unit.upper() == "K" and initial_temperature < 0 or initial_unit.upper() == "F" and initial_temperature < -459.67:
-    print("Error: Lowest value of temp reached. Try a higher value.")
-    sys.exit()
+# elif initial_temperature == ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"]:
+#     print("Error: Enter numbers only")
+#     sys.exit()
+# else:
+#     initial_temperature = float(initial_temperature)
 
 
-if initial_unit.upper() == "C" and final_unit.upper() == ("F"):
-    final_temperature = ((initial_temperature * 1.8) + 32)
-    formula = f"""                            Formular
-               ({initial_temperature}°{initial_unit.upper()} * 1.8) + 32) = {round(final_temperature,1)}°{final_unit.upper()}.
-    """
-elif initial_unit.upper() == "C" and final_unit.upper() == ("K"):
-    final_temperature = (initial_temperature + 273.15)
-    formula = f"""                            Formular
-               ({initial_temperature}°{initial_unit.upper()} + 273.15 = {round(final_temperature,1)}°{final_unit.upper()}.
-    """
-elif initial_unit.upper() == "F" and final_unit.upper() == ("C"):
-    final_temperature = ((initial_temperature - 32) * (5/9))
-    formula = f"""                            Formular
-               ({initial_temperature}°{initial_unit.upper()} - 32) * (5/9)) = {round(final_temperature,1)}°{final_unit.upper()}.
-    """
+# initial_unit = input("Enter the unit your current temperature is in ('C'/'F'/'K'). ")
 
-elif initial_unit.upper() == "F" and final_unit.upper() == ("K"):
-    final_temperature = (((initial_temperature - 32) * (5/9)) + 273.15)
-    formula = f"""                            Formular
-               ({initial_temperature}°{initial_unit.upper()} - 32) * (5/9) + 273.15) = {round(final_temperature,1)}°{final_unit.upper()}.
-    """
+# if initial_unit.upper() not in ["C", "F", "K"]:
+#     print("Error, insert the unit of your temperature value. ('C'/'F'/'K')")
+#     sys.exit()
 
-elif initial_unit.upper() == "K" and final_unit.upper() == ("C"):
-    final_temperature = (initial_temperature - 273.15)
-    formula = f"""                            Formular
-               ({initial_temperature}°{initial_unit.upper()} - 273.15) = {round(final_temperature,1)}°{final_unit.upper()}.
-    """
+# if initial_unit.upper() == "C":
+#     final_unit = input("Enter the unit you would like to convert to ('F'/'K') ")
+# elif initial_unit.upper() == "F":
+#     final_unit = input("Enter the unit you would like to convert to ('C'/'K') ")
+# else:
+#     final_unit = input("Enter the unit you would like to convert to ('C'/'F') ")
 
-elif initial_unit.upper() == "K" and final_unit.upper() == ("F"):
-    final_temperature = ((initial_temperature - 273.15) * (9/5) + 32)
-    formula = f"""                            Formular
-               ({initial_temperature}°{initial_unit.upper()} - 273.15) * (9/5) + 32) = {round(final_temperature,1)}°{final_unit.upper()}.
-    """
+# if final_unit.upper() not in ["C", "F", "K"]:
+#     print("Error, insert a unit you would like to convert to. ('C'/'F'/'K')")
+#     sys.exit()
 
-solution = f"\t\t\t{initial_temperature}°{initial_unit.upper()} = {round(final_temperature,1)}°{final_unit.upper()}\n\n"
+# if initial_unit.upper() == final_unit.upper():
+#     print("Can't convert to the same unit")
+#     sys.exit()
+
+# if initial_unit.upper() == "C" and initial_temperature < -273.15 or initial_unit.upper() == "K" and initial_temperature < 0 or initial_unit.upper() == "F" and initial_temperature < -459.67:
+#     print("Error: Lowest value of temp reached. Try a higher value.")
+#     sys.exit()
 
 
+# if initial_unit.upper() == "C" and final_unit.upper() == ("F"):
+#     final_temperature = ((initial_temperature * 1.8) + 32)
+#     formula = f"""                            Formular
+#                ({initial_temperature}°{initial_unit.upper()} * 1.8) + 32) = {round(final_temperature,1)}°{final_unit.upper()}.
+#     """
+# elif initial_unit.upper() == "C" and final_unit.upper() == ("K"):
+#     final_temperature = (initial_temperature + 273.15)
+#     formula = f"""                            Formular
+#                ({initial_temperature}°{initial_unit.upper()} + 273.15 = {round(final_temperature,1)}°{final_unit.upper()}.
+#     """
+# elif initial_unit.upper() == "F" and final_unit.upper() == ("C"):
+#     final_temperature = ((initial_temperature - 32) * (5/9))
+#     formula = f"""                            Formular
+#                ({initial_temperature}°{initial_unit.upper()} - 32) * (5/9)) = {round(final_temperature,1)}°{final_unit.upper()}.
+#     """
+
+# elif initial_unit.upper() == "F" and final_unit.upper() == ("K"):
+#     final_temperature = (((initial_temperature - 32) * (5/9)) + 273.15)
+#     formula = f"""                            Formular
+#                ({initial_temperature}°{initial_unit.upper()} - 32) * (5/9) + 273.15) = {round(final_temperature,1)}°{final_unit.upper()}.
+#     """
+
+# elif initial_unit.upper() == "K" and final_unit.upper() == ("C"):
+#     final_temperature = (initial_temperature - 273.15)
+#     formula = f"""                            Formular
+#                ({initial_temperature}°{initial_unit.upper()} - 273.15) = {round(final_temperature,1)}°{final_unit.upper()}.
+#     """
+
+# elif initial_unit.upper() == "K" and final_unit.upper() == ("F"):
+#     final_temperature = ((initial_temperature - 273.15) * (9/5) + 32)
+#     formula = f"""                            Formular
+#                ({initial_temperature}°{initial_unit.upper()} - 273.15) * (9/5) + 32) = {round(final_temperature,1)}°{final_unit.upper()}.
+#     """
+
+# solution = f"\t\t\t{initial_temperature}°{initial_unit.upper()} = {round(final_temperature,1)}°{final_unit.upper()}\n\n"
 
 
-print("""
-============================================================
-                    TEMPERATURE CONVERTER
-============================================================
-""")
+# print("""
+# ============================================================
+#                     TEMPERATURE CONVERTER
+# ============================================================
+# """)
 
-print(solution)
+# print(solution)
 
-print(formula)
+# print(formula)
 
-print("""
-============================================================
-                  THANK YOU FOR CHOOSING US
-============================================================
-""")
+# print("""
+# ============================================================
+#                   THANK YOU FOR CHOOSING US
+# ============================================================
+# """)
+

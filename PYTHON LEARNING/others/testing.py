@@ -29,7 +29,7 @@
 # name = input("Enter your full name: ")
 # age = int(input("Enter your age: "))
 
-#Chiagoziem Method
+#My Method
 
 # age1 = 13
 # age2 = 19
