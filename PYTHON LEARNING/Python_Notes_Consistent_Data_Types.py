@@ -985,6 +985,149 @@ IMPORTANT: SUMMARY OF LOGICAL OPERATORS
 
    not:
        Reverses True to False and False to True.
+
+   NOTE: Python evaluates not before and and and before or. So one could use parenthesis for better arrangement and execution.
+""")
+
+print("""
+------------------------------------------------------------
+9. Conditional Expressions
+------------------------------------------------------------
+
+A conditional expression is a one-line shortcut for using an if-else statement. It allows us to print or assign one of two possible values depending on whether a condition is True or False.
+
+It is also known as the ternary operator in some other programming languages.
+
+SYNTAX:
+x if condition else y
+
+The expression before 'if' is returned when the condition is True, while the expression after 'else' is returned when the condition is False.
+
+1. PRINTING A VALUE USING A CONDITIONAL EXPRESSION
+
+Example:
+
+num = 5
+
+print("Positive" if num > 0 else "Negative")
+
+Output:
+Positive
+
+Explanation:
+Python checks if num is greater than 0. Since num is 5, the condition is True, so it prints "Positive".
+
+If num was -5, the condition would be False, so it would print "Negative".
+
+2. CHECKING IF A NUMBER IS EVEN OR ODD
+
+We can use the modulus operator (%) to check whether a number is divisible by 2.
+
+Example:
+
+num = 6
+
+result = "Even" if num % 2 == 0 else "Odd"
+
+print(result)
+
+Output:
+Even
+
+Explanation:
+If a number divided by 2 has a remainder of 0, it is even. Otherwise, it is odd.
+
+In this example, 6 % 2 gives 0, so Python returns "Even".
+
+3. FINDING THE MAXIMUM AND MINIMUM NUMBER
+
+We can use conditional expressions to compare two numbers and return the larger or smaller one.
+
+Example 1: Maximum number
+
+a = 6
+b = 7
+
+max_num = a if a > b else b
+
+print(max_num)
+
+Output:
+7
+
+Explanation:
+If a is greater than b, return a. Otherwise, return b.
+
+Example 2: Minimum number
+
+min_num = a if a < b else b
+
+print(min_num)
+
+Output:
+6
+
+Explanation:
+If a is less than b, return a. Otherwise, return b.
+
+4. CHECKING A USER'S AGE
+
+We can use conditional expressions to assign different values based on a person's age.
+
+Example:
+
+age = 25
+
+status = "Adult" if age >= 18 else "Child"
+
+print(status)
+
+Output:
+Adult
+
+Explanation:
+If the age is greater than or equal to 18, Python returns "Adult". Otherwise, it returns "Child".
+
+5. CHECKING THE WEATHER
+
+We can also use conditional expressions to assign a description based on a temperature.
+
+Example:
+
+temp = 30
+
+weather = "Hot" if temp > 20 else "Cold"
+
+print(weather)
+
+Output:
+Hot
+
+Explanation:
+If the temperature is greater than 20, Python returns "Hot". Otherwise, it returns "Cold".
+
+6. CHECKING A USER'S ROLE
+
+We can use conditional expressions to assign different access levels depending on a user's role.
+
+Example:
+
+user_role = "admin"
+
+access_level = "Full access" if user_role == "admin" else "Limited access"
+
+print(access_level)
+
+Output:
+Full access
+
+Explanation:
+If the user's role is "admin", Python returns "Full access". Otherwise, it returns "Limited access".
+
+NOTE:
+A conditional expression is useful when you only need to choose between two values based on one condition. However, if you need to check several conditions or execute multiple lines of code, a normal if-elif-else statement is usually more suitable.
+
+============================================================
 """)
 
 print("""
