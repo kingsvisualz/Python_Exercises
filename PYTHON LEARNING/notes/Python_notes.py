@@ -1348,6 +1348,499 @@ The isalpha() method also rejects punctuation marks and special characters, not 
 """)
 
 print("""
+============================================================
+                      STRING INDEXING
+============================================================
+
+String Indexing allows us to access individual characters or groups of characters within a String using their positions. To access characters within a String, we use square brackets [] after the name of the String variable. This is known as the indexing operator.
+
+Python supports three fields when indexing a String:
+1. Starting index
+2. Ending index
+3. Step
+
+1. ACCESSING INDIVIDUAL CHARACTERS
+
+Every character in a String has an index (position). Python starts counting from 0 instead of 1.
+
+Example:
+credit_number = "1234-5678-9012-3456"
+print(credit_number[0])
+print(credit_number[1])
+print(credit_number[2])
+print(credit_number[3])
+
+Output:
+1
+2
+3
+4
+
+Explanation:
+The first character is at index 0, the second is at index 1, and so on.
+
+2. ACCESSING A RANGE OF CHARACTERS (SLICING)
+
+We can access a group of characters by providing a starting index and an ending index, separated by a colon.
+Syntax: string[start:end]
+
+Example:
+credit_number = "1234-5678-9012-3456"
+print(credit_number[0:4])
+
+Output:
+1234
+
+Explanation:
+Python starts at index 0 and stops before index 4.
+
+IMPORTANT:
+The starting index is inclusive, meaning it is included in the result. The ending index is exclusive, meaning it is not included.
+You can also omit the starting index if you want to begin from the beginning of the String.
+
+Example:
+print(credit_number[:4])
+
+Output:
+1234
+
+3. ACCESSING ANOTHER SECTION OF A STRING
+
+We can specify different starting and ending positions to access another section of a String.
+
+Example:
+credit_number = "1234-5678-9012-3456"
+print(credit_number[5:9])
+
+Output:
+5678
+
+Explanation:
+Python begins at index 5 and stops before index 9.
+
+4. ACCESSING CHARACTERS FROM A STARTING POSITION TO THE END
+
+If you want to access everything from a particular position to the end of a String, you can omit the ending index.
+
+Example:
+credit_number = "1234-5678-9012-3456"
+print(credit_number[5:])
+
+Output:
+5678-9012-3456
+
+Explanation:
+Python starts at index 5 and continues until the end of the String.
+
+5. NEGATIVE INDEXING
+
+Python also allows us to use negative indexes to access characters from the end of a String.
+The last character has an index of -1, the second-to-last character has an index of -2, and so on.
+
+Example:
+
+credit_number = "1234-5678-9012-3456"
+
+print(credit_number[-1])
+print(credit_number[-2])
+print(credit_number[-3])
+print(credit_number[-4])
+
+Output:
+6
+5
+4
+3
+
+6. USING THE STEP FIELD
+
+The step field determines how many positions Python moves forward when accessing characters in a String.
+
+Syntax: string[start:end:step]
+
+Example 1:
+credit_number = "1234-5678-9012-3456"
+print(credit_number[::2])
+
+Output:
+13-689135
+
+Explanation:
+Python starts from the beginning and accesses every second character until the end of the String.
+
+Example 2:
+print(credit_number[::3])
+
+Output:
+14-7-36
+
+Explanation:
+Python accesses every third character.
+
+NOTE:
+If you want to specify a step without specifying a starting or ending index, you must use two colons.
+
+7. GETTING THE LAST FOUR CHARACTERS
+
+Negative indexing makes it easy to access characters from the end of a String.
+
+Example:
+credit_number = "1234-5678-9012-3456"
+last_digits = credit_number[-4:]
+print(f"Your credit card number ends with {last_digits}")
+
+Output:
+Your credit card number ends with 3456
+
+Explanation:
+-4 represents the fourth character from the end. Python starts there and continues to the end of the String.
+
+8. REVERSING A STRING
+
+We can reverse a String by using a negative step of -1.
+
+Example:
+credit_number = "1234-5678-9012-3456"
+credit_number = credit_number[::-1]
+print(credit_number)
+
+Output:
+6543-2109-8765-4321
+
+Explanation:
+The step of -1 tells Python to move backwards through the String, reversing its characters.
+
+IMPORTANT RULES:
+- Indexing starts from 0.
+- Negative indexing starts from -1 at the end of the String.
+- The starting index is inclusive.
+- The ending index is exclusive.
+- You can omit the starting or ending index.
+- A step determines how many positions to move between characters.
+- A step of -1 reverses a String.
+
+============================================================
+""")
+
+print("""
+============================================================
+                    FORMAT SPECIFIERS
+============================================================
+
+Format Specifiers allow us to control how values are displayed in a String. They are commonly used inside f-strings.
+Within a placeholder, we can insert a colon followed by certain formatting options (flags). These options determine how Python displays the value.
+
+SYNTAX:
+
+f"{variable:specifier}"
+
+1. DECIMAL POINT PRECISION
+
+We can control the number of decimal places displayed when working with floating-point numbers. To do this, we use a dot (.) followed by the number of decimal places and the letter f.
+
+Example:
+price = 3.14159
+
+print(f"{price:.2f}")
+print(f"{price:.1f}")
+print(f"{price:.3f}")
+
+Output:
+3.14
+3.1
+3.142
+
+Explanation:
+- .2f displays two decimal places.
+- .1f displays one decimal place.
+- .3f displays three decimal places.
+
+NOTE:
+Python rounds the displayed value to the specified number of decimal places.
+
+2. ALLOCATING SPACE (FIELD WIDTH)
+
+We can specify the total amount of space allocated to display a value by inserting a number after the colon.
+
+Example:
+
+price1 = 3.14
+price2 = 987.65
+price3 = 12.34
+
+print(f"{price1:10}")
+print(f"{price2:10}")
+print(f"{price3:10}")
+
+Output:
+price1 =       3.14
+price2 =     987.65
+price3 =      12.34
+
+Explanation:
+Each value is allocated a total width of 10 characters. Python uses spaces to fill the remaining positions.
+
+3. ZERO PADDING
+
+We can add zeros before a number to fill the specified field width.
+
+Example:
+
+price1 = 3.14
+price2 = 987.65
+price3 = 12.34
+
+print(f"{price1:010}")
+print(f"{price2:010}")
+print(f"{price3:010}")
+
+Output:
+price1 = 0000003.14
+price2 = 0000987.65
+price3 = 0000012.34
+
+Explanation:
+The zero before 10 tells Python to fill the available spaces with zeros instead of ordinary spaces.
+
+4. LEFT JUSTIFICATION
+
+We can align a value to the left by using the less-than symbol (<).
+
+Example:
+price = 3.14
+print(f"{price:<10}")
+
+Output:
+price1 = 3.14      
+price2 = 987.65    
+price3 = 12.34     
+
+Explanation:
+The value is placed on the left side of the allocated space.
+
+5. RIGHT JUSTIFICATION
+
+We can align a value to the right by using the greater-than symbol (>).
+
+Example:
+price = 3.14
+print(f"{price:>10}")
+
+price1 = 3.14
+price2 = 987.65
+price3 = 12.34
+
+Output:
+price1 =       3.14
+price2 =     987.65
+price3 =      12.34
+
+Explanation:
+The value is placed on the right side of the allocated space. This is also the default alignment for numbers.
+
+6. CENTER ALIGNMENT
+
+We can align a value to the center by using the caret symbol (^).
+
+Example:
+price = 3.14
+print(f"{price:^10}")
+
+Output:
+price1 =    3.14   
+price2 =   987.65  
+price3 =    12.34   
+
+Explanation:
+The value is positioned in the center of the allocated space.
+
+7. DISPLAYING A PLUS SIGN
+
+We can use the plus sign (+) to display a positive sign before positive numbers.
+
+Example:
+price = 100
+print(f"{price:+}")
+
+Output:
++100
+
+Explanation:
+The plus sign tells Python to display a sign for both positive and negative numbers.
+
+8. USING A SPACE FOR POSITIVE NUMBERS
+
+We can use a space instead of a plus sign for positive numbers.
+
+Example:
+price1 = 100
+price2 = -100
+
+print(f"{price1: }")
+print(f"{price2: }")
+
+Output:
+ 100
+-100
+
+Explanation:
+Positive numbers receive a leading space, while negative numbers retain their negative sign.
+
+9. THOUSANDS SEPARATOR
+
+We can use a comma (,) to separate thousands when displaying large numbers.
+
+Example:
+
+price1 = 3000
+price2 = 9870
+price3 = 1200
+
+print(f"{price1:,}")
+print(f"{price2:,}")
+print(f"{price3:,}")
+
+Output:
+3,000
+9,870
+1,200
+
+10. COMBINING FORMAT SPECIFIERS
+
+We can combine different formatting options to achieve the desired output.
+
+Example:
+
+price1 = 3000.14159
+price2 = 9870.65
+price3 = 1200.34
+
+print(f"{price1:+,.2f}")
+print(f"{price2:+,.2f}")
+print(f"{price3:+,.2f}")
+
+Output:
++3,000.14
++9,870.65
++1,200.34
+
+Explanation:
+- + displays a sign for positive numbers.
+- , separates thousands.
+- .2f displays two decimal places.
+
+NOTE:
+Format specifiers only change how a value is displayed. They do not change the original variable or its data type.
+""")
+
+print("""
+============================================================
+                       WHILE LOOPS
+============================================================
+
+A while loop is used to repeatedly execute a block of code as long as a particular condition remains True.
+
+Unlike an if statement, which executes its block only once when its condition is True, a while loop continues repeating the block as long as the condition remains True.
+
+SYNTAX:
+
+while condition:
+    # Code to execute repeatedly
+
+1. USING A WHILE LOOP TO CHECK USER INPUT
+
+Suppose we want a user to enter their name. If they leave the input empty, we want to ask them again until they provide a name.
+
+Example:
+
+name = input("Enter your name: ")
+
+while name == "":
+    print("You did not enter your name.")
+    name = input("Enter your name: ")
+
+print(f"Hello, {name}")
+
+Explanation:
+1. The user is asked to enter their name.
+2. Python checks whether the name is an empty String.
+3. If the condition is True, the code inside the while loop executes.
+4. The user is asked to enter their name again.
+5. Python checks the condition again.
+6. Once the user enters a name, the condition becomes False and the loop stops.
+7. Python continues executing the code after the loop.
+
+Example Output:
+
+Enter your name:
+You did not enter your name.
+Enter your name:
+You did not enter your name.
+Enter your name: Alison
+Hello, Alison
+
+2. INFINITE LOOPS
+
+An infinite loop occurs when a while loop continues running without reaching a condition that allows it to stop.
+
+Example:
+
+name = ""
+
+while name == "":
+    print("You did not enter your name.")
+
+Explanation:
+The variable name remains an empty String. Since its value never changes, the condition remains True and the loop continues indefinitely.
+
+IMPORTANT:
+You must provide a way for the condition to eventually become False. In the first example, we did this by asking the user to enter their name again inside the loop.
+
+3. VALIDATING A USER'S AGE
+
+We can use a while loop to ensure that a user enters a valid age.
+
+Example:
+
+age = int(input("Enter your age: "))
+
+while age < 0:
+    print("Age cannot be negative.")
+    age = int(input("Enter your age: "))
+
+print(f"You are {age} years old.")
+
+Explanation:
+1. The user enters their age.
+2. Python checks whether the age is less than 0.
+3. If the condition is True, the user is informed that their age cannot be negative.
+4. The user is asked to enter their age again.
+5. Once the age is 0 or greater, the condition becomes False and the loop ends.
+
+Example Output:
+
+Enter your age: -5
+Age cannot be negative.
+Enter your age: -10
+Age cannot be negative.
+Enter your age: 16
+You are 16 years old.
+
+IMPORTANT RULES:
+- A while loop repeats code as long as its condition is True.
+- The condition is checked before each repetition.
+- Once the condition becomes False, the loop stops.
+- Code inside a while loop must be indented.
+- Make sure the condition can eventually become False to avoid an infinite loop.
+
+============================================================
+""")
+
+
+
+
+
+print("""
 ------------------------------------------------------------
 9. NESTED IF STATEMENTS  [ADDED - IMPORTANT]
 ------------------------------------------------------------
