@@ -1,7 +1,3 @@
-# ============================================================
-#Topics: Variables, Data Types, Typecasting, Input, Operators, Math Functions and If Statements Plus essential rules, examples and common pitfalls
-# ============================================================
-
 print("""
 ============================================================
                     PYTHON STUDY NOTES
@@ -13,12 +9,11 @@ print("""
 1. VARIABLES AND DATA TYPES
 ------------------------------------------------------------
 
-A variable is a name that refers to a value. You can use the variable's name to access and work with that value.
+A variable is a name used to store or refer to a value. You can use that name later in your program.
 
-A data type tells Python what kind of value is being used.
-For example, text, whole numbers and lists of values are different kinds of data.
+A data type tells you what kind of value a variable holds. For example, 16 is an integer, while "Alison" is a string.
 
-Python has many built-in data types. The common built-in types are grouped into the categories below.
+Python has several built-in data types. The ones covered here are grouped below.
 """)
 
 print("""
@@ -146,7 +141,7 @@ C. BOOLEAN TYPE
 
 5. BOOLEANS (bool)
    A Boolean has only two possible values: True or False.
-   Booleans are useful when a program needs to make decisions.
+   Python uses Booleans when checking conditions and making decisions.
 
    Examples:
 
@@ -341,7 +336,7 @@ F. SET TYPES
    To create an empty set, use set(), NOT {}.
    Empty curly brackets {} create an empty dictionary.
 
-11.FROZEN SETS (frozenset)
+11. FROZEN SETS (frozenset)
    A frozenset is similar to a set because it stores unique items. However, a frozenset cannot be changed after it has been created. It is an immutable set.
 
    Example:
@@ -767,7 +762,16 @@ IMPORTANT:
 
 Useful math module members:
 
-   math.pi       - the value of pi math.e        - Euler's number math.sqrt(x)  - square root of x math.ceil(x)  - rounds x upward to an integer math.floor(x) - rounds x downward to an integer math.radians(x) - converts degrees to radians math.degrees(x) - converts radians to degrees math.sin(x)   - sine of x (x is in radians) math.cos(x)   - cosine of x (x is in radians) math.tan(x)   - tangent of x (x is in radians)
+   math.pi         - the value of pi
+   math.e          - Euler's number
+   math.sqrt(x)    - square root of x
+   math.ceil(x)    - rounds x upward to an integer
+   math.floor(x)   - rounds x downward to an integer
+   math.radians(x) - converts degrees to radians
+   math.degrees(x) - converts radians to degrees
+   math.sin(x)     - sine of x (x is in radians)
+   math.cos(x)     - cosine of x (x is in radians)
+   math.tan(x)     - tangent of x (x is in radians)
 
 Example code:
    import math
@@ -986,7 +990,7 @@ IMPORTANT: SUMMARY OF LOGICAL OPERATORS
    not:
        Reverses True to False and False to True.
 
-   NOTE: Python evaluates not before and and and before or. So one could use parenthesis for better arrangement and execution.
+   NOTE: Python evaluates not before and, and and before or. Use parentheses when you want to make the order of a combined condition clearer.
 """)
 
 print("""
@@ -994,14 +998,12 @@ print("""
 9. Conditional Expressions
 ------------------------------------------------------------
 
-A conditional expression is a one-line shortcut for using an if-else statement. It allows us to print or assign one of two possible values depending on whether a condition is True or False.
-
-It is also known as the ternary operator in some other programming languages.
+A conditional expression is a short way to choose between two values using a condition. It is written on one line and is also called a ternary expression in some programming languages.
 
 SYNTAX:
 x if condition else y
 
-The expression before 'if' is returned when the condition is True, while the expression after 'else' is returned when the condition is False.
+Python uses the value before 'if' when the condition is True. If it is False, Python uses the value after 'else'.
 
 1. PRINTING A VALUE USING A CONDITIONAL EXPRESSION
 
@@ -1009,7 +1011,7 @@ Example:
 
 num = 5
 
-print("Positive" if num > 0 else "Negative")
+print("Positive" if num > 0 else "Not positive")
 
 Output:
 Positive
@@ -1017,7 +1019,7 @@ Positive
 Explanation:
 Python checks if num is greater than 0. Since num is 5, the condition is True, so it prints "Positive".
 
-If num was -5, the condition would be False, so it would print "Negative".
+If num was 0 or -5, the condition would be False, so it would print "Not positive".
 
 2. CHECKING IF A NUMBER IS EVEN OR ODD
 
@@ -1070,60 +1072,6 @@ Output:
 Explanation:
 If a is less than b, return a. Otherwise, return b.
 
-4. CHECKING A USER'S AGE
-
-We can use conditional expressions to assign different values based on a person's age.
-
-Example:
-
-age = 25
-
-status = "Adult" if age >= 18 else "Child"
-
-print(status)
-
-Output:
-Adult
-
-Explanation:
-If the age is greater than or equal to 18, Python returns "Adult". Otherwise, it returns "Child".
-
-5. CHECKING THE WEATHER
-
-We can also use conditional expressions to assign a description based on a temperature.
-
-Example:
-
-temp = 30
-
-weather = "Hot" if temp > 20 else "Cold"
-
-print(weather)
-
-Output:
-Hot
-
-Explanation:
-If the temperature is greater than 20, Python returns "Hot". Otherwise, it returns "Cold".
-
-6. CHECKING A USER'S ROLE
-
-We can use conditional expressions to assign different access levels depending on a user's role.
-
-Example:
-
-user_role = "admin"
-
-access_level = "Full access" if user_role == "admin" else "Limited access"
-
-print(access_level)
-
-Output:
-Full access
-
-Explanation:
-If the user's role is "admin", Python returns "Full access". Otherwise, it returns "Limited access".
-
 NOTE:
 A conditional expression is useful when you only need to choose between two values based on one condition. However, if you need to check several conditions or execute multiple lines of code, a normal if-elif-else statement is usually more suitable.
 
@@ -1131,15 +1079,15 @@ A conditional expression is useful when you only need to choose between two valu
 """)
 
 print("""
-============================================================
-                      STRING METHODS
-============================================================
+------------------------------------------------------------
+10. String Methods
+------------------------------------------------------------
 
-String Methods are built-in operations that allow us to perform different actions on Strings, such as finding characters, changing letter cases, checking the contents of a String and replacing characters.
+String methods are operations that let us work with strings. They can search for text, change letter case, check a string's contents or replace part of it.
 
 1. THE len() FUNCTION
 
-The len() function returns the total number of characters in a String, including spaces and special characters.
+The len() function returns the total number of characters in a string, including spaces and special characters.
 
 Example:
 name = "Alison"
@@ -1150,11 +1098,11 @@ Output:
 6
 
 NOTE:
-len() is a built-in function, not a String Method. It can also be used with other data types such as lists and tuples.
+len() is a built-in function, not a string method. It can also be used with other data types such as lists and tuples.
 
 2. THE find() METHOD
 
-The find() method searches for a character or group of characters in a String and returns the index (position) of its first occurrence.
+The find() method searches for a character or group of characters in a string and returns the index (position) of its first occurrence.
 
 Example:
 name = "Alison"
@@ -1184,7 +1132,7 @@ The first "Alison" starts at index 0, while the second starts at index 7. rfind(
 
 4. THE capitalize() METHOD
 
-The capitalize() method makes the first character of a String uppercase and converts the remaining letters to lowercase.
+The capitalize() method makes the first character of a string uppercase and converts the remaining letters to lowercase.
 
 Example:
 name = "aLISON"
@@ -1196,7 +1144,7 @@ Alison
 
 5. THE upper() METHOD
 
-The upper() method converts all alphabetic characters in a String to uppercase.
+The upper() method converts all alphabetic characters in a string to uppercase.
 
 Example:
 name = "Alison"
@@ -1208,7 +1156,7 @@ ALISON
 
 6. THE lower() METHOD
 
-The lower() method converts all alphabetic characters in a String to lowercase.
+The lower() method converts all alphabetic characters in a string to lowercase.
 
 Example:
 name = "ALISON"
@@ -1220,7 +1168,7 @@ alison
 
 7. THE isdigit() METHOD
 
-The isdigit() method checks whether a String contains only digits and returns a Boolean value (True or False).
+The isdigit() method checks whether a string contains only digits and returns a Boolean value (True or False).
 
 Example 1:
 number = "12345"
@@ -1237,14 +1185,14 @@ Output:
 False
 
 Explanation:
-The first String contains only digits, so it returns True. The second contains a letter, so it returns False.
+The first string contains only digits, so it returns True. The second contains a letter, so it returns False.
 
 NOTE:
-Even though "12345" contains digits, it is still a String because it is enclosed in quotation marks.
+Even though "12345" contains digits, it is still a string because it is enclosed in quotation marks.
 
 8. THE isalpha() METHOD
 
-The isalpha() method checks whether a String contains only alphabetic characters (letters) and returns True or False.
+The isalpha() method checks whether a string contains only alphabetic characters (letters) and returns True or False.
 
 Example 1:
 name = "Alison"
@@ -1269,11 +1217,11 @@ Output:
 False
 
 NOTE:
-isalpha() returns False if the String contains numbers, spaces or punctuation marks. It only accepts alphabetic characters.
+isalpha() returns False if the string contains numbers, spaces or punctuation marks. It only accepts alphabetic characters.
 
 9. THE count() METHOD
 
-The count() method returns the number of times a particular character or group of characters appears in a String.
+The count() method returns the number of times a particular character or group of characters appears in a string.
 
 Example:
 phone_number = "080-123-4567"
@@ -1309,7 +1257,7 @@ Output:
 0801234567
 
 NOTE:
-String methods such as replace() return a new String. They do not directly change the original String because Strings are immutable.
+String methods such as replace() return a new string. They do not directly change the original String because strings are immutable.
 
 11. THE dir() FUNCTION
 
@@ -1319,9 +1267,9 @@ Example:
 print(dir(str))
 
 Explanation:
-dir(str) displays the available methods and attributes associated with Python's String type.
+dir(str) displays the available methods and attributes associated with Python's string type.
 
-You can also use dir() with a String variable.
+You can also use dir() with a string variable.
 
 Example:
 name = "Alison"
@@ -1335,7 +1283,7 @@ Example:
 help(str)
 
 Explanation:
-help(str) displays information about Python's String type and the methods available to it.
+help(str) displays information about Python's string type and the methods available to it.
 
 You can also request help for an individual method.
 
@@ -1348,20 +1296,20 @@ The isalpha() method also rejects punctuation marks and special characters, not 
 """)
 
 print("""
-============================================================
-                      STRING INDEXING
-============================================================
+------------------------------------------------------------
+11. String indexing
+------------------------------------------------------------
 
-String Indexing allows us to access individual characters or groups of characters within a String using their positions. To access characters within a String, we use square brackets [] after the name of the String variable. This is known as the indexing operator.
+String indexing lets us access characters in a string by their positions. We use square brackets [] after the variable name; this is called the indexing operator.
 
-Python supports three fields when indexing a String:
+Python supports three fields when indexing a string:
 1. Starting index
 2. Ending index
 3. Step
 
 1. ACCESSING INDIVIDUAL CHARACTERS
 
-Every character in a String has an index (position). Python starts counting from 0 instead of 1.
+Every character in a string has an index (position). Python starts counting from 0 instead of 1.
 
 Example:
 credit_number = "1234-5678-9012-3456"
@@ -1396,7 +1344,7 @@ Python starts at index 0 and stops before index 4.
 
 IMPORTANT:
 The starting index is inclusive, meaning it is included in the result. The ending index is exclusive, meaning it is not included.
-You can also omit the starting index if you want to begin from the beginning of the String.
+You can also omit the starting index if you want to begin from the beginning of the string.
 
 Example:
 print(credit_number[:4])
@@ -1406,7 +1354,7 @@ Output:
 
 3. ACCESSING ANOTHER SECTION OF A STRING
 
-We can specify different starting and ending positions to access another section of a String.
+We can specify different starting and ending positions to access another section of a string.
 
 Example:
 credit_number = "1234-5678-9012-3456"
@@ -1420,7 +1368,7 @@ Python begins at index 5 and stops before index 9.
 
 4. ACCESSING CHARACTERS FROM A STARTING POSITION TO THE END
 
-If you want to access everything from a particular position to the end of a String, you can omit the ending index.
+If you want to access everything from a particular position to the end of a string, you can omit the ending index.
 
 Example:
 credit_number = "1234-5678-9012-3456"
@@ -1430,11 +1378,11 @@ Output:
 5678-9012-3456
 
 Explanation:
-Python starts at index 5 and continues until the end of the String.
+Python starts at index 5 and continues until the end of the string.
 
 5. NEGATIVE INDEXING
 
-Python also allows us to use negative indexes to access characters from the end of a String.
+Python also allows us to use negative indexes to access characters from the end of a string.
 The last character has an index of -1, the second-to-last character has an index of -2, and so on.
 
 Example:
@@ -1454,7 +1402,7 @@ Output:
 
 6. USING THE STEP FIELD
 
-The step field determines how many positions Python moves forward when accessing characters in a String.
+The step field determines how many positions Python moves forward when accessing characters in a string.
 
 Syntax: string[start:end:step]
 
@@ -1466,7 +1414,7 @@ Output:
 13-689135
 
 Explanation:
-Python starts from the beginning and accesses every second character until the end of the String.
+Python starts from the beginning and accesses every second character until the end of the string.
 
 Example 2:
 print(credit_number[::3])
@@ -1482,7 +1430,7 @@ If you want to specify a step without specifying a starting or ending index, you
 
 7. GETTING THE LAST FOUR CHARACTERS
 
-Negative indexing makes it easy to access characters from the end of a String.
+Negative indexing makes it easy to access characters from the end of a string.
 
 Example:
 credit_number = "1234-5678-9012-3456"
@@ -1493,11 +1441,11 @@ Output:
 Your credit card number ends with 3456
 
 Explanation:
--4 represents the fourth character from the end. Python starts there and continues to the end of the String.
+-4 represents the fourth character from the end. Python starts there and continues to the end of the string.
 
 8. REVERSING A STRING
 
-We can reverse a String by using a negative step of -1.
+We can reverse a string by using a negative step of -1.
 
 Example:
 credit_number = "1234-5678-9012-3456"
@@ -1508,26 +1456,26 @@ Output:
 6543-2109-8765-4321
 
 Explanation:
-The step of -1 tells Python to move backwards through the String, reversing its characters.
+The step of -1 tells Python to move backwards through the string, reversing its characters.
 
 IMPORTANT RULES:
 - Indexing starts from 0.
-- Negative indexing starts from -1 at the end of the String.
+- Negative indexing starts from -1 at the end of the string.
 - The starting index is inclusive.
 - The ending index is exclusive.
 - You can omit the starting or ending index.
 - A step determines how many positions to move between characters.
-- A step of -1 reverses a String.
+- A step of -1 reverses a string.
 
 ============================================================
 """)
 
 print("""
-============================================================
-                    FORMAT SPECIFIERS
-============================================================
+------------------------------------------------------------
+12. Format Specifiers
+------------------------------------------------------------
 
-Format Specifiers allow us to control how values are displayed in a String. They are commonly used inside f-strings.
+Format Specifiers allow us to control how values are displayed in a string. They are commonly used inside f-strings.
 Within a placeholder, we can insert a colon followed by certain formatting options (flags). These options determine how Python displays the value.
 
 SYNTAX:
@@ -1734,16 +1682,13 @@ Format specifiers only change how a value is displayed. They do not change the o
 """)
 
 print("""
-============================================================
-                       WHILE LOOPS
-============================================================
+------------------------------------------------------------
+13. While Loops
+------------------------------------------------------------
 
-A while loop is used to repeatedly execute a block of code as long as a particular condition remains True.
-
-Unlike an if statement, which executes its block only once when its condition is True, a while loop continues repeating the block as long as the condition remains True.
+A while loop repeats a block of code as long as its condition is True. An if statement checks a condition and runs its block once; a while loop checks again after each repetition.
 
 SYNTAX:
-
 while condition:
     # Code to execute repeatedly
 
@@ -1832,491 +1777,5 @@ IMPORTANT RULES:
 - Code inside a while loop must be indented.
 - Make sure the condition can eventually become False to avoid an infinite loop.
 
-============================================================
-""")
-
-
-
-
-
-print("""
-------------------------------------------------------------
-9. NESTED IF STATEMENTS  [ADDED - IMPORTANT]
-------------------------------------------------------------
-
-A nested if statement is an if statement placed inside another if statement.
-
-Example:
-   is_student = True
-   has_id = True
-
-   if is_student:
-       if has_id:
-           print("Student entry approved.")
-       else:
-           print("Please show your student ID.")
-   else:
-       print("This entrance is for students.")
-
-The inner if statement is checked only if the outer if condition is True.
-
-Remember to use correct indentation. Indentation determines which block of code a statement belongs to.
-
-""")
-
-print("""
-------------------------------------------------------------
-10. EXTRA RULES FOR VARIABLES AND NAMES  [ADDED]
-------------------------------------------------------------
-
-1. PYTHON IS DYNAMICALLY TYPED.
-   You do not have to declare a variable's data type first. Python determines the type from the value assigned to it.
-
-   Example:
-   item = 25
-   print(type(item))       # int
-
-   item = "Twenty-five"
-   print(type(item))       # str
-
-   The same variable name can refer to values of different types at different points in a program.
-
-2. A VARIABLE IS CREATED WHEN YOU ASSIGN A VALUE TO IT.
-
-3. VARIABLE NAMING RULES:
-   - Can contain letters, numbers and underscores (_).
-   - Cannot begin with a number.
-   - Cannot contain spaces.
-   - Are case-sensitive.
-   - Cannot be Python keywords such as if, else or for.
-
-   Valid: student_name, score2, total_marks
-   Invalid: 2score, student name, if
-
-4. Use descriptive names so your code is easier to understand.
-
-5. PYTHON DOES NOT ENFORCE CONSTANTS.
-   By convention, names written in CAPITAL_LETTERS represent values that programmers intend not to change.
-
-   Example:
-   TAX_RATE = 0.075
-
-""")
-
-print("""
-------------------------------------------------------------
-11. EXTRA STRING RULES AND OPERATIONS  [ADDED]
-------------------------------------------------------------
-
-1. STRINGS ARE IMMUTABLE.
-   Once a string is created, you cannot change one of its characters directly. You can create a new string instead.
-
-   Example:
-   word = "Python"
-   # word[0] = "J"       This would cause a TypeError.
-   word = "J" + word[1:]
-   print(word)
-
-   Output:
-   Jython
-
-2. STRING CONCATENATION (+)
-   The + operator joins strings together.
-
-   Example:
-   first = "Kings"
-   second = "Visualz"
-   print(first + " " + second)
-
-   Output:
-   Kings Visualz
-
-   IMPORTANT:
-   You cannot directly join a string and an integer with +.
-   Convert the number to a string or use an f-string.
-
-   Example:
-   age = 16
-   print("Age: " + str(age))
-   print(f"Age: {age}")
-
-3. STRING REPETITION (*)
-   The * operator repeats a string.
-
-   Example:
-   print("Python! " * 3)
-
-   Output:
-   Python! Python! Python!
-
-4. INDEXING
-   Indexing accesses one character using its position.
-   Python starts counting from 0.
-
-   word = "PYTHON"
-   word[0] gives "P" word[1] gives "Y" word[-1] gives "N" (the last character)
-
-5. SLICING
-   Slicing obtains/deletes part of a string.
-
-   word = "PYTHON"
-   word = word[0:3] gives "PYT"
-
-   The starting position is included, but the ending position is excluded.
-
-   word = word[:3] means from the beginning up to position 3. ie: PYT
-   word = word[2:] means from position 2 to the end. ie: THON
-   word = word[::2] means every second character. ie: PTO
-
-6. USEFUL STRING FUNCTIONS AND METHODS
-
-   len(word)       - number of characters in the string
-   word.upper()    - returns an uppercase version word.lower()    - returns a lowercase version word.strip()    - removes spaces at the beginning/end word.replace("P", "J") - replaces matching text word.split()    - splits a string into a list of parts word.title()    - changes to Title Case
-   Example:
-   name = "  alison  "
-   print(name.strip().title())
-
-   Output:
-   Alison
-
-   NOTE:
-   Methods such as upper() and strip() return a new string;
-   they do not modify the original string.
-
-7. ESCAPE SEQUENCES
-   Escape sequences represent special characters inside strings. They begin with a backslash.
-
-   \\n   - starts a new line
-   \\t   - adds a tab space
-   \\'   - inserts a single quote
-   \\"   - inserts a double quote
-   \\\\   - inserts a backslash
-
-   Example:
-   print("Hello\\nWorld")
-
-   Output:
-   Hello
-   World
-
-8. MULTI-LINE STRINGS
-   Three matching single or double quote marks allow a string to span multiple lines. They are useful for the formatted explanations in these notes.
-
-   Example:
-   print("This is line one.\\nThis is line two.")
-
-""")
-
-print("""
-------------------------------------------------------------
-12. EXTRA TYPECASTING AND BOOLEAN RULES  [ADDED]
-------------------------------------------------------------
-
-1. TYPE CONVERSION CAN FAIL.
-   Python cannot convert every value into every data type.
-
-   int("25")       works and gives 25
-   float("2.5")    works and gives 2.5
-   int("hello")    raises ValueError
-   int(3 + 2j)     raises TypeError
-
-   ValueError means the value has the right general kind for the operation, but its contents are invalid.
-   TypeError means the operation or conversion is not supported for that type of object.
-
-2. CONVERTING A FLOAT TO AN INTEGER.
-   int() removes the decimal part; it does not round.
-
-   int(7.9)   gives 7
-   int(-7.9)  gives -7
-
-3. TRUTHY AND FALSY VALUES.
-   Python can evaluate some non-Boolean values as True or False when they are used as conditions.
-
-   Common falsy values include:
-   - False
-   - None
-   - 0 and 0.0
-   - "" (empty string)
-   - [] (empty list)
-   - () (empty tuple)
-   - {} (empty dictionary)
-   - set() (empty set)
-
-   Most other values are truthy, including non-empty strings and non-empty collections.
-
-   Example:
-   username = ""
-
-   if username:
-       print("A username was entered.")
-   else:
-       print("The username is empty.")
-
-   This is a useful way to check whether a string or collection contains something.
-
-4. bool() DOES NOT CHECK WHETHER TEXT IS TRUE.
-   bool("False") is True because "False" is a non-empty
-   string. bool("") is False because it is empty.
-
-""")
-
-print("""
-------------------------------------------------------------
-13. EXTRA INPUT RULES  [ADDED]
-------------------------------------------------------------
-
-1. input() RETURNS A STRING.
-   Even if the user enters 25, input() returns "25".
-
-2. THE PROMPT IS OPTIONAL.
-   input("Enter your name: ") displays a prompt.
-   input() also works, but displays no prompt.
-
-3. CONVERT INPUT BEFORE NUMERICAL CALCULATIONS.
-
-   Example:
-   age = int(input("Enter your age: "))
-   next_year = age + 1
-   print(f"Next year you will be {next_year}.")
-
-   This combines input() and int() in one line.
-
-4. INVALID INPUT CAN CAUSE AN ERROR.
-   If the program expects an integer and the user enters text such as "hello", int() raises a ValueError.
-
-   A later topic called exception handling (try/except) teaches how to handle such errors safely.
-
-5. input() WAITS FOR THE USER.
-   The program pauses at input() until the user enters a value and presses Enter.
-
-""")
-
-print("""
-------------------------------------------------------------
-14. EXTRA ARITHMETIC AND ASSIGNMENT RULES  [ADDED]
-------------------------------------------------------------
-
-1. OPERATOR PRECEDENCE.
-   Python follows an order when an expression contains multiple operators. Parentheses can make the intended order clear.
-
-   A simplified order is:
-   - Parentheses: ( )
-   - Exponentiation: **
-   - Multiplication, division, floor division and modulo:
-     *, /, //, %
-   - Addition and subtraction: +, -
-
-   Example:
-   answer = 2 + 3 * 4
-   print(answer)
-
-   Output:
-   14
-
-   Multiplication happens before addition.
-
-   With parentheses:
-   answer = (2 + 3) * 4
-   print(answer)
-
-   Output:
-   20
-
-2. DIVISION ALWAYS PRODUCES A FLOAT.
-   Example:
-   print(8 / 2)
-
-   Output:
-   4.0
-
-3. FLOOR DIVISION (//).
-   Floor division rounds the result DOWN to the nearest whole number, rather than simply removing the decimal.
-
-   Example:
-   print(7 // 2)       # 3
-   print(-7 // 2)      # -4
-
-   IMPORTANT:
-   With negative numbers, floor division moves down towards negative infinity. This is why -7 // 2 is -4.
-
-4. DIVISION BY ZERO.
-   Dividing with /, //, or %, by zero raises a ZeroDivisionError.
-
-5. MODULO AND EVEN/ODD NUMBERS.
-   number % 2 == 0 means the number is even.
-   number % 2 != 0 means the number is odd.
-
-6. AUGMENTED ASSIGNMENT OPERATORS.
-   These update a variable using an operation:
-
-   +=   addition and assignment
-   -=   subtraction and assignment
-   *=   multiplication and assignment
-   /=   division and assignment
-   //=  floor division and assignment
-   %=   modulo and assignment
-   **=  exponentiation and assignment
-
-   Example:
-   points = 10
-   points += 5
-   points *= 2
-   print(points)
-
-   Output:
-   30
-
-   The first line adds 5 to points (15). The next line multiplies the updated value by 2 (30).
-
-""")
-
-print("""
-------------------------------------------------------------
-15. EXTRA MATH FUNCTION RULES  [ADDED]
-------------------------------------------------------------
-
-1. round(number, digits)
-   The second argument is optional. It tells Python how many decimal places to keep.
-
-   round(3.14159, 2) gives 3.14
-   round(3.14159) gives 3
-
-   Python 'uses rounding to even number' for exact halfway cases.
-   For example, round(2.5) gives 2 and round(3.5) gives 4.
-
-2. abs(number)
-   Returns the distance from zero.
-
-   abs(-12) gives 12
-   abs(12) gives 12
-
-3. pow(base, exponent)
-   Raises base to exponent.
-
-   pow(2, 3) gives 8
-   This is equivalent to 2 ** 3 for ordinary use.
-
-4. max() AND min()
-   These can accept several values or one iterable.
-
-   max(4, 9, 2) gives 9
-   min(4, 9, 2) gives 2
-
-5. MATH MODULE FUNCTIONS.
-   math.sqrt(25) gives 5.0 math.ceil(4.2) gives 5 math.floor(4.8) gives 4
-
-   ceil() moves towards the next greater integer.
-   floor() moves down towards the next lower integer.
-
-6. TRIGONOMETRY USES RADIANS.
-   math.sin(), math.cos() and math.tan() expect radians.
-   Convert degrees with math.radians() first.
-
-   Example:
-   import math
-   print(round(math.sin(math.radians(30)), 2))
-
-   Output:
-   0.5
-
-7. SOME INPUTS ARE OUTSIDE A FUNCTION'S DOMAIN.
-   For example, math.sqrt(-1) raises a ValueError in the real-number math module. Complex square roots require a different approach, such as the cmath module.
-
-""")
-
-print("""
-------------------------------------------------------------
-16. EXTRA CONDITIONAL STATEMENT RULES  [ADDED]
-------------------------------------------------------------
-
-1. THE COLON (:) IS REQUIRED.
-   A condition line must end with a colon.
-
-   if score >= 50:
-       print("Pass")
-
-   Leaving out the colon causes a SyntaxError.
-
-2. INDENTATION IS REQUIRED.
-   The statements belonging to an if, elif or else block must be indented consistently. Four spaces is the standard convention.
-
-   Incorrect indentation can cause an IndentationError or make code belong to the wrong block.
-
-3. 'elif' MEANS "ELSE IF".
-   It checks another condition only if the earlier if/elif conditions were False.
-
-4. 'else' DOES NOT HAVE A CONDITION.
-   It catches all cases not handled by the earlier branches.
-   It must come after the if and any elif branches.
-
-5. ONLY ONE BRANCH OF AN if/elif/else CHAIN RUNS.
-   Python checks from top to bottom and stops at the first condition that is True.
-   Separate if statements are different: more than one separate if block can run.
-
-   Example:
-   score = 85
-
-   if score >= 50:
-       print("You passed.")
-
-   if score >= 80:
-       print("You earned a distinction.")
-
-   Both messages print because these are two independent
-   if statements, not one if/elif chain.
-
-6. CONDITIONS CAN BE CHAINED.
-   Example:
-   age = 16
-
-   if 13 <= age <= 19:
-       print("Teenager")
-
-   This checks whether age is at least 13 AND at most 19.
-
-7. LOGICAL OPERATOR PRECEDENCE.
-   not is evaluated before and, and and is evaluated before or.
-   Use parentheses when a condition might be confusing.
-
-   Example:
-   if (age >= 16 and has_ticket) or is_guest:
-      print("Entry allowed.")
-
-8. SHORT-CIRCUIT EVALUATION.
-   With and, Python stops checking as soon as it finds False.
-   With or, Python stops checking as soon as it finds True.
-   It does this because the final result is already known.
-
-9. MEMBERSHIP CONDITIONS.
-   'in' checks whether an item exists inside a sequence or collection. not 'in' checks whether it does not exist.
-
-   Example:
-   allowed_names = ["Alison", "David"]
-
-   if "Alison" in allowed_names:
-       print("Name found.")
-
-10. NESTED CONDITIONS.
-    An if statement can be placed inside another if statement.
-    The inner condition is reached only when execution enters the outer block.
-
-11. A CONDITION DOES NOT HAVE TO BE WRITTEN AS == True.
-    These are equivalent:
-    if is_student:
-        print("Student")
-
-    if is_student == True:
-        print("Student")
-
-    The first form is usually cleaner when the variable already contains a Boolean value.
-
-12. AVOID UNREACHABLE BRANCHES.
-    In an if/elif chain, a condition can become unreachable if an earlier condition already catches every value it could match. Put conditions in a sensible order.
-
-""")
-
-print("""
-============================================================
-                    END OF CURRENT NOTES
 ============================================================
 """)
