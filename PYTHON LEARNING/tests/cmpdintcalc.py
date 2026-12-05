@@ -1,31 +1,30 @@
-principal = input("Enter the principal: ")
-while not principal.replace(".","","1").strip("-","1").isdigit():
-    print("Invalid input: Principal must be a numeral.")
-    principal = input("Enter the principal: ")
+principal = input("Enter the principal value: ")
+while True:
+    if principal.strip() == "" or principal.count(".") > 1 or principal.count("-") >= 1 or principal.isalpha() or principal.strip() in [".","-"] or principal.count(" ") >= 1 :
+        print("Error: Invalid input.")
+        principal = input("Enter the principal value: ")
+    else:
+        break
 principal = float(principal)
-while principal < 0:
-    print("Principal can't be less than zero.")
-    principal = float(input("Enter the principal: "))
-    
 
-rate = input("Enter the rate: ")
-while not rate.replace(".","","1").strip("-","1").isdigit():
-    print("Invalid input: Rate must be a numeral.")
-    rate = input("Enter the rate: ")
+rate = input("Enter the interest rate value: ")
+while True:
+    if rate.strip() == "" or rate.count(".") > 1 or rate.count("-") >= 1 or rate.isalpha() or rate.strip() in [".","-"] or rate.count(" ") >= 1:
+        print("Error: Invalid input.")
+        rate = input("Enter the rate value: ")
+    else:
+        break
 rate = float(rate)
-while rate < 0:
-    print("Rate can't be less than zero.")
-    rate = float(input("Enter the rate: "))
 
-time = input("Enter the time in years.")
-while not time.replace(".","","1").strip("-","1").isdigit():
-    print("Invalid input: Time must be a numeral.")
-    time = input("Enter the time in years.")
+time = input("Enter the time in years: ")
+while True:
+    if time.strip() == "" or time.count(".") > 1 or time.count("-") >= 1 or time.isalpha() or time.strip() in [".","-"] or time.count(" ") >= 1 or float(time) <= 0:
+        print("Error: Invalid input.")
+        time = input("Enter the time in years: ")
+    else:
+        break
 time = float(time)
-while time <= 0:
-    print("Time can't be equal to or less than zero.")
-    time = float(input("Enter the time in years."))
-    
+
 amount = principal * ((1 + (rate/100))**time)
 cmpndinterest = principal * (((1 + (rate/100))**time)-1)
 
