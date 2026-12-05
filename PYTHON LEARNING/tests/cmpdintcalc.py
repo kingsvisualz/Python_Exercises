@@ -1,6 +1,6 @@
 principal = input("Enter the principal value: ")
 while True:
-    if principal.strip() == "" or principal.count(".") > 1 or principal.count("-") >= 1 or principal.isalpha() or principal.strip() in [".","-"] or principal.count(" ") >= 1 :
+    if not principal.replace(".","",1).isdigit():
         print("Error: Invalid input.")
         principal = input("Enter the principal value: ")
     else:
@@ -9,7 +9,7 @@ principal = float(principal)
 
 rate = input("Enter the interest rate value: ")
 while True:
-    if rate.strip() == "" or rate.count(".") > 1 or rate.count("-") >= 1 or rate.isalpha() or rate.strip() in [".","-"] or rate.count(" ") >= 1:
+    if not rate.replace(".","",1).isdigit():
         print("Error: Invalid input.")
         rate = input("Enter the rate value: ")
     else:
@@ -18,7 +18,7 @@ rate = float(rate)
 
 time = input("Enter the time in years: ")
 while True:
-    if time.strip() == "" or time.count(".") > 1 or time.count("-") >= 1 or time.isalpha() or time.strip() in [".","-"] or time.count(" ") >= 1 or float(time) <= 0:
+    if not time.replace(".","",1).isdigit() or float(time) <= 0:
         print("Error: Invalid input.")
         time = input("Enter the time in years: ")
     else:
