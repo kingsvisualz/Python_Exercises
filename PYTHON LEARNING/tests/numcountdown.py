@@ -1,22 +1,73 @@
-import time
-# duration = int(input("Enter your duration: "))
+# Python loop practice
+# Complete these in your code editor. Don't copy solutions from the internet.
 
-# for x in reversed(range(0,duration)):
-#     sec = x % 60
-#     min = int(x / 60) % 60
-#     hr = int(x / 3600)
-#     time.sleep(1)
-#     print(f"{hr:02}:{min:02}:{sec:02}")
+# Level 1 · Beginner
+# 1. Number filtering
+# Use a for loop to print numbers from 1 to 50, but skip multiples of 3 using continue.
 
-# time.sleep(1)
-# print("Time's Up")
+# Solution
+# for x in range(1,51,3):
+#     print(x)
+    
+# Level 1 · Beginner
+# 2. Password checker
+# Use while True to repeatedly request a password until the correct password is entered. Use break to exit.
 
-# for x in range(1,6):
-#     for y in range(1,6):
-#         print(f"{x},{y}")
+# code = input("Enter your password.")
+# password = "alison123"
 
-# for x in range(2, 13):
-#     for y in range(1, 13):
-#         time.sleep(1)
-#         print(f"{x} × {y} = {x * y}")
+# Solution
+# while True:
+#     if code == password:
+#         print("Access Granted!")
+#         break
+#     else:
+#         print("Access Denied.")
+#         code = input("Enter your password.")
 
+# Level 2 · Intermediate
+# 3. Number accumulator
+# Keep accepting numbers from the user until they enter 0. Calculate and display the sum of all the numbers entered.
+
+# Solution
+# num = int(input("Enter your number: "))
+# while num > 0:
+#     new_num = int(input("Enter your number: "))
+#     x = num + new_num
+#     num = x
+#     if new_num == 0:
+#         print(f"The sum of your values = {x}")
+#         print("Goodbye")
+#         break
+    
+# Level 2 · Intermediate
+# 4. Multiplication table
+# Use nested for loops to generate multiplication tables from 1 to 12.
+
+# for x in range(1,13):
+#     for y in range(1,13):
+#         print(f"{x} x {y} = {x * y}")
+
+# Level 3 · Advanced
+# 5. Student score analyser
+# Given a list of student scores, use a loop to:
+# - Count the number of passing students (50 and above).
+# - Count the number of failing students.
+# - Calculate the average score.
+# - Find the highest score.
+# Do not use max(), min() or sum().
+
+scores = 25,50,78,60,89,92,65,70
+while True:
+    if scores:
+        print()
+
+# Level 3 · Advanced
+# 6. Menu-driven calculator
+# Build a calculator that:
+# - Displays addition, subtraction, multiplication, division and exit options.
+# - Accepts user choices.
+# - Performs the selected operation.
+# - Handles division by zero.
+# - Keeps running until the user chooses exit.
+# Use while True, break and continue where appropriate.
