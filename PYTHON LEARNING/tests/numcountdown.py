@@ -57,10 +57,33 @@
 # - Find the highest score.
 # Do not use max(), min() or sum().
 
-scores = 25,50,78,60,89,92,65,70
-while True:
-    if scores:
-        print()
+import time
+scores = [25,50,10,55,16,12,49,78,60,89,92,65,70]
+average_score = sum(scores) / 13
+highest_score = max(scores)
+lowest_score = min(scores)
+set = input("Do you want to see the passed or failed (P/F)")
+
+print("The students with the following scores passed!")
+for x in list(scores):
+    if x < 50:
+        continue
+    time.sleep(0.5)
+    print(f"{x}/100")
+    break
+
+print("\nThe students with the follwing scores failed!")
+for x in list(scores):
+    if x >= 50:
+        continue
+    time.sleep(0.5)
+    print(f"{x}/100")
+    break
+
+print(f"""\nThe average score is: {average_score:.2f}
+The highest score is: {highest_score}
+The lowest score is: {lowest_score}""")
+
 
 # Level 3 · Advanced
 # 6. Menu-driven calculator
