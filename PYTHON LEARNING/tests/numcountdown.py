@@ -13,32 +13,32 @@
 # 2. Password checker
 # Use while True to repeatedly request a password until the correct password is entered. Use break to exit.
 
-# code = input("Enter your password.")
-# password = "alison123"
+code = input("Enter your password.")
+password = "alison123"
 
 # Solution
-# while True:
-#     if code == password:
-#         print("Access Granted!")
-#         break
-#     else:
-#         print("Access Denied.")
-#         code = input("Enter your password.")
+while True:
+    if code == password:
+        print("Access Granted!")
+        break
+    else:
+        print("Access Denied.")
+        code = input("Enter your password.")
 
 # Level 2 · Intermediate
 # 3. Number accumulator
 # Keep accepting numbers from the user until they enter 0. Calculate and display the sum of all the numbers entered.
 
 # Solution
-# num = int(input("Enter your number: "))
-# while num > 0:
-#     new_num = int(input("Enter your number: "))
-#     x = num + new_num
-#     num = x
-#     if new_num == 0:
-#         print(f"The sum of your values = {x}")
-#         print("Goodbye")
-#         break
+num = int(input("Enter your number: "))
+while num > 0:
+    new_num = int(input("Enter your number: "))
+    x = num + new_num
+    num = x
+    if new_num == 0:
+        print(f"The sum of your values = {x}")
+        print("Goodbye")
+        break
     
 # Level 2 · Intermediate
 # 4. Multiplication table
@@ -62,23 +62,20 @@ scores = [25,50,10,55,16,12,49,78,60,89,92,65,70]
 average_score = sum(scores) / 13
 highest_score = max(scores)
 lowest_score = min(scores)
-set = input("Do you want to see the passed or failed (P/F)")
 
 print("The students with the following scores passed!")
 for x in list(scores):
     if x < 50:
         continue
-    time.sleep(0.5)
+    time.sleep(1)
     print(f"{x}/100")
-    break
 
 print("\nThe students with the follwing scores failed!")
 for x in list(scores):
     if x >= 50:
         continue
-    time.sleep(0.5)
+    time.sleep(1)
     print(f"{x}/100")
-    break
 
 print(f"""\nThe average score is: {average_score:.2f}
 The highest score is: {highest_score}
@@ -94,3 +91,51 @@ The lowest score is: {lowest_score}""")
 # - Handles division by zero.
 # - Keeps running until the user chooses exit.
 # Use while True, break and continue where appropriate.
+
+while True:
+    x = input("Enter a number: (Press 'Q' to quit)")
+    if x.upper() == "Q":
+        print("Goodbye: See you again.")
+        break
+    while not x.replace(".","",1).replace("-","",1).isdigit():
+        print(f"{x} is not valid. Try again.")
+        x = input("Enter a number: ")
+    x = float(x)
+
+    y = input("Enter another number: (Press 'Q' to quit)")
+    if y.upper() == "Q":
+        print("Goodbye: See you again.")
+        break
+    while not y.replace(".","",1).replace("-","",1).isdigit():
+        print(f"{y} is not valid. Try again.")
+        y = input("Enter another number: ")
+    y = float(y)
+
+    operation = input("'+' for addition, '-' for subtraction, '*' for multiplication, '/' for division or, 'Q' to quit.")
+
+    while operation.upper() not in ["+","-","*","/","Q"]:
+        print(f"{operation} is not valid, Try again.")
+        operation = input("'+' for addition, '-' for subtraction, '*' for multiplication, '/' for division or, 'Q' to quit.")
+
+        if operation.upper() == "Q":
+            print("Goodbye: See you again.")
+            
+        else:
+            break
+
+    
+    if operation.upper() == "+":
+        solution = x + y
+        print(f"{x}{operation}{y} = {solution}")
+    elif operation.upper() == "-":
+        solution = x - y
+        print(f"{x}{operation}{y} = {solution}")
+    elif operation.upper() == "*":
+        solution = x * y
+        print(f"{x}{operation}{y} = {solution}")
+    elif operation.upper() == "/":
+        if y == 0:
+            print("Error, can't divide by 0.")
+        else:
+            solution = x / y
+            print(f"{x}{operation}{y} = {solution}")
