@@ -6,24 +6,26 @@
 # Use a for loop to print numbers from 1 to 50, but skip multiples of 3 using continue.
 
 # Solution
-# for x in range(1,51,3):
-#     print(x)
+for x in range(1,51):
+    if  x % 3 == 0:
+        continue
+    print(x)
     
 # Level 1 · Beginner
 # 2. Password checker
 # Use while True to repeatedly request a password until the correct password is entered. Use break to exit.
 
-code = input("Enter your password.")
-password = "alison123"
+# code = input("Enter your password.")
+# password = "alison123"
 
-# Solution
-while True:
-    if code == password:
-        print("Access Granted!")
-        break
-    else:
-        print("Access Denied.")
-        code = input("Enter your password.")
+# # Solution
+# while True:
+#     if code == password:
+#         print("Access Granted!")
+#         break
+#     else:
+#         print("Access Denied.")
+#         code = input("Enter your password.")
 
 # Level 2 · Intermediate
 # 3. Number accumulator
@@ -59,27 +61,24 @@ while num > 0:
 
 import time
 scores = [25,50,10,55,16,12,49,78,60,89,92,65,70]
-average_score = sum(scores) / 13
-highest_score = max(scores)
-lowest_score = min(scores)
+passing_students = 0
+failing_students = 0
+sum = 0
+average_score = 0
+highest_score = 0
 
-print("The students with the following scores passed!")
-for x in list(scores):
-    if x < 50:
-        continue
-    time.sleep(1)
-    print(f"{x}/100")
+for x in scores:
+    while x >= 50:
+        passing_students += x
+        break
+    while x < 50:
+        failing_students += x
+        break
 
-print("\nThe students with the follwing scores failed!")
-for x in list(scores):
-    if x >= 50:
-        continue
-    time.sleep(1)
-    print(f"{x}/100")
+for y in scores:
+    sum += y
+    average_score = sum / len(scores)
 
-print(f"""\nThe average score is: {average_score:.2f}
-The highest score is: {highest_score}
-The lowest score is: {lowest_score}""")
 
 
 # Level 3 · Advanced
