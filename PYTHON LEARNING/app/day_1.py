@@ -5,7 +5,11 @@ print("""
 -----------------------------------------------------
       Turn ideas into reality. Let's get to work!
 """)
-
+# - IDEA
+# - PLANNING
+# - EDITING
+# - READY
+# - PUBLISHED
 menu = """
 1. Start a new content session
 2. View current session
@@ -18,7 +22,8 @@ platform = None
 content_category = None
 content_status = None
 session = False
-    
+sessions = []
+
 while True:
     time.sleep(1)
     print(menu)
@@ -48,12 +53,35 @@ while True:
             time.sleep(0.2)
             while content_category.strip() == "":
                 print("You haven't entered anything.")
-                content_category = input("Enter the content category: ")
-            content_status = input("Enter the content status: ")
-            time.sleep(0.2)
-            while content_status.strip() == "":
-                print("You haven't entered anything.")
-                content_status = input("Enter the content status: ")
+                content_category = input("Enter the content category: ")       
+            content_status = input("""
+Enter the content status:
+'I' for Idea.
+'L' for Planning.
+'E' for Editing.
+'R' for Ready.
+'P' for Published.
+""")
+            while content_status.upper() not in ["I","L","E","R","P"]:
+                print("Invalid input: Try again. ")
+                content_status = input("""
+            Enter the content status:
+            'I' for Idea.
+            'L' for Planning.
+            'E' for Editing.
+            'R' for Ready.
+            'P' for Published.
+            """)
+            if content_status.upper() == "I":
+                content_status = "Idea"
+            elif content_status.upper() == "L":
+                content_status = "Planning"
+            elif content_status.upper() == "E":
+                content_status = "Editing"
+            elif content_status.upper() == "R":
+                content_status = "Ready"
+            else:
+                content_status = "Published"
             time.sleep(1)
             print("Session created successfully!")
             session = True
@@ -63,6 +91,7 @@ while True:
             "Content category" : content_category,
             "Content status" : content_status
             }
+            sessions += session_info
         else:
             query = input("This will overwrite your first session. Do you want to proceed? ('Y'/'N'): ")
             while query.upper() not in ["Y","N"]:
@@ -142,11 +171,34 @@ Content Status: {content_status}
                 while content_category.strip() == "":
                     print("You haven't entered anything.")
                     content_category = input("Enter the content category: ")
-                content_status = input("Enter the content status: ")
-                time.sleep(0.2)
-                while content_status.strip() == "":
-                    print("You haven't entered anything.")
-                    content_status = input("Enter the content status: ")
+                content_status = input("""
+    Enter the content status:
+    'I' for Idea.
+    'L' for Planning.
+    'E' for Editing.
+    'R' for Ready.
+    'P' for Published.
+    """)
+                while content_status.upper() not in ["I","L","E","R","P"]:
+                    print("Invalid input: Try again. ")
+                    content_status = input("""
+                Enter the content status:
+                'I' for Idea.
+                'L' for Planning.
+                'E' for Editing.
+                'R' for Ready.
+                'P' for Published.
+                """)
+                if content_status.upper() == "I":
+                    content_status = "Idea"
+                elif content_status.upper() == "L":
+                    content_status = "Planning"
+                elif content_status.upper() == "E":
+                    content_status = "Editing"
+                elif content_status.upper() == "R":
+                    content_status = "Ready"
+                else:
+                    content_status = "Published"
                 time.sleep(1)
                 print("Session modified successfully!")
                 session = True
