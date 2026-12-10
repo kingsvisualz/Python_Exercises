@@ -15,10 +15,10 @@
 # 2. Password checker
 # Use while True to repeatedly request a password until the correct password is entered. Use break to exit.
 
+# Solution
 # code = input("Enter your password.")
 # password = "alison123"
 
-# # Solution
 # while True:
 #     if code == password:
 #         print("Access Granted!")
@@ -48,6 +48,7 @@
 # 4. Multiplication table
 # Use nested for loops to generate multiplication tables from 1 to 12.
 
+# Solution
 # for x in range(1,13):
 #     for y in range(1,13):
 #         print(f"{x} x {y} = {x * y}")
@@ -61,26 +62,30 @@
 # - Find the highest score.
 # Do not use max(), min() or sum().
 
-scores = [25,50,10,55,16,12,49,78,60,89,92,65,70]
-passing_students = 0
-failing_students = 0
-sum = 0
-average_score = 0
-highest_score = 0
+# scores = [25,50,10,55,16,12,49,78,60,89,92,65,70]
+# passing_students = 0
+# failing_students = 0
+# sum = 0
+# average_score = 0
+# highest_score = scores[0]
 
-for score in scores:
-    if score >= 50:
-        passing_students += 1
-    else:
-        failing_students += 1
-    sum += score
+# for score in scores:
+#     if score >= 50:
+#         passing_students += 1
+#     else:
+#         failing_students += 1
+#     sum += score
+#     if score > highest_score:
+#         highest_score = score
+# average_score = sum / len(scores)
 
-average_score = sum / len(scores)
-print(f"""
-Passing Students: {passing_students}
-Failing student: {failing_students}
-Average score: {average_score}
-""")
+# print(f"""
+# Passing Students: {passing_students}
+# Failing Student: {failing_students}
+# Average Score: {average_score:.2f}%
+# Highest Score: {highest_score}
+# """)
+#Bro i have no idea how to calc highest score.
 
 
 # Level 3 · Advanced
@@ -93,50 +98,50 @@ Average score: {average_score}
 # - Keeps running until the user chooses exit.
 # Use while True, break and continue where appropriate.
 
-# while True:
-#     x = input("Enter a number: (Press 'Q' to quit)")
-#     if x.upper() == "Q":
-#         print("Goodbye: See you again.")
-#         break
-#     while not x.replace(".","",1).replace("-","",1).isdigit():
-#         print(f"{x} is not valid. Try again.")
-#         x = input("Enter a number: ")
-#     x = float(x)
-
-#     y = input("Enter another number: (Press 'Q' to quit)")
-#     if y.upper() == "Q":
-#         print("Goodbye: See you again.")
-#         break
-#     while not y.replace(".","",1).replace("-","",1).isdigit():
-#         print(f"{y} is not valid. Try again.")
-#         y = input("Enter another number: ")
-#     y = float(y)
-
-#     operation = input("'+' for addition, '-' for subtraction, '*' for multiplication, '/' for division or, 'Q' to quit.")
-
-#     while operation.upper() not in ["+","-","*","/","Q"]:
-#         print(f"{operation} is not valid, Try again.")
-#         operation = input("'+' for addition, '-' for subtraction, '*' for multiplication, '/' for division or, 'Q' to quit.")
-
-#         if operation.upper() == "Q":
-#             print("Goodbye: See you again.")
-            
-#         else:
-#             break
-
+while True:
+    x = input("Enter a number: (Press 'Q' to quit)")
+    if x.upper() == "Q":
+        print("Goodbye: See you again.")
+        break
     
-#     if operation.upper() == "+":
-#         solution = x + y
-#         print(f"{x}{operation}{y} = {solution}")
-#     elif operation.upper() == "-":
-#         solution = x - y
-#         print(f"{x}{operation}{y} = {solution}")
-#     elif operation.upper() == "*":
-#         solution = x * y
-#         print(f"{x}{operation}{y} = {solution}")
-#     elif operation.upper() == "/":
-#         if y == 0:
-#             print("Error, can't divide by 0.")
-#         else:
-#             solution = x / y
-#             print(f"{x}{operation}{y} = {solution}")
+    while not x.replace(".","",1).replace("-","",1).isdigit():
+        print(f"{x} is not valid. Try again.")
+        x = input("Enter a number: ")
+        
+    x = float(x)
+
+    y = input("Enter another number: (Press 'Q' to quit)")
+    if y.upper() == "Q":
+        print("Goodbye: See you again.")
+        break
+
+    while not y.replace(".","",1).replace("-","",1).isdigit():
+        print(f"{y} is not valid. Try again.")
+        y = input("Enter another number: ")
+        
+    y = float(y)
+
+    operation = input("'+' for addition, '-' for subtraction, '*' for multiplication, '/' for division or, 'Q' to quit.")
+    while operation.upper() not in ["+","-","*","/","Q"]:
+        print(f"{operation} is not valid, Try again.")
+        operation = input("'+' for addition, '-' for subtraction, '*' for multiplication, '/' for division or, 'Q' to quit.")
+
+    if operation.upper() == "Q":
+        print("Goodbye: See you again.")
+        break
+
+    if operation.upper() == "+":
+        solution = x + y
+        print(f"{x} {operation} {y} = {solution}")
+    elif operation.upper() == "-":
+        solution = x - y
+        print(f"{x} {operation} {y} = {solution}")
+    elif operation.upper() == "*":
+        solution = x * y
+        print(f"{x} {operation} {y} = {solution}")
+    elif operation.upper() == "/":
+        if y == 0:
+            print("Error, can't divide by 0.")
+        else:
+            solution = x / y
+            print(f"{x} {operation} {y} = {solution}")
