@@ -5,7 +5,6 @@ print("""
 -----------------------------------------------------
       Turn ideas into reality. Let's get to work!
 """)
-
 menu = """
 1. Start a new content session
 2. View current session
