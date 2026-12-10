@@ -5,11 +5,7 @@ print("""
 -----------------------------------------------------
       Turn ideas into reality. Let's get to work!
 """)
-# - IDEA
-# - PLANNING
-# - EDITING
-# - READY
-# - PUBLISHED
+
 menu = """
 1. Start a new content session
 2. View current session
@@ -22,6 +18,7 @@ platform = None
 content_category = None
 content_status = None
 session = False
+session_info = {}
 sessions = []
 
 while True:
@@ -36,7 +33,7 @@ while True:
     option = int(option)
 
     if option == 1:
-        if not session:
+        if len(sessions) < 4:
             print("Creating new session...")
             time.sleep(1)
             title = input("Enter content title: ")
@@ -86,64 +83,71 @@ Enter the content status:
             print("Session created successfully!")
             session = True
             session_info = {
-            "Title" : title,
-            "Platform" : platform,
-            "Content category" : content_category,
-            "Content status" : content_status
+            "Title": title,
+            "Platform": platform,
+            "Content category": content_category,
+            "Content status": content_status
             }
-            sessions += session_info
+            sessions += [session_info]
         else:
-            query = input("This will overwrite your first session. Do you want to proceed? ('Y'/'N'): ")
-            while query.upper() not in ["Y","N"]:
-                print("Invalid input: Select ('Y' or 'N'): ")
-                query = input("This will overwrite your first session. Do you want to proceed? ('Y'/'N'): ")
-            if query.upper() == "Y":
-                print("Creating new session...")
-                time.sleep(1)
-                title = input("Enter content title: ")
-                time.sleep(0.2)
-                while title.strip() == "":
-                        print("You haven't entered anything.")
-                        title = input("Enter content title: ")
-                platform = input("Enter the platform: ")
-                time.sleep(0.2)
-                while platform.strip() == "":
-                        print("You haven't entered anything.")
-                        platform = input("Enter the platform: ")
-                content_category = input("Enter the content category: ")
-                time.sleep(0.2)
-                while content_category.strip() == "":
-                        print("You haven't entered anything.")
-                        content_category = input("Enter the content category: ")
-                content_status = input("Enter the content status: ")
-                time.sleep(0.2)
-                while content_status.strip() == "":
-                        print("You haven't entered anything.")
-                        content_status = input("Enter the content status: ")
-                time.sleep(1)
-                print("Session created successfully!")
-                session = True
-                session_info = {
-                "Title" : title,
-                "Platform" : platform,
-                "Content category" : content_category,
-                "Content status" : content_status
-                }
+            print("Max number session reached. Press 4 to end some and create space: ")
   
-    elif option == 2 :
+    elif option == 2:
         if session:
-            print(f"""
+            session_query = input("Select the session you would like to view (1,2,3):")
+            while session_query.isdigit() or int(session_query) >= 1 or int(session_query) <= 3:
+                if int(session_query) == 1:
+                    sessions += [session_info]
+                    print("""
 -----------------------------------------------------
-                  Session Details
+                 Session 1 Details
+-----------------------------------------------------""")
+                    print("Title:", sessions[0]["Title"])
+                    print("Platform:", sessions[0]["Platform"])
+                    print("Content Category:", sessions[0]["Content category"])
+                    print("Content Status:", sessions[0]["Content status"])
+                    print("""
 -----------------------------------------------------
-Title: {title}
-Platform: {platform}
-Content Category: {content_category}
-Content Status: {content_status}
------------------------------------------------------
-                  Session Details
+                 Session 1 Details
 -----------------------------------------------------
 """)
+                    break
+                elif int(session_query) == 2:
+                    sessions += [session_info]
+                    print("""
+-----------------------------------------------------
+                 Session 2 Details
+-----------------------------------------------------""")
+                    print("Title:", sessions[1]["Title"])
+                    print("Platform:", sessions[1]["Platform"])
+                    print("Content Category:", sessions[1]["Content category"])
+                    print("Content Status:", sessions[1]["Content status"])
+                    print("""
+-----------------------------------------------------
+                 Session  2 Details
+-----------------------------------------------------
+""")
+                    break
+                elif int(session_query) == 3:
+                    sessions += [session_info]
+                    print(f"""
+-----------------------------------------------------
+                 Session 3 Details
+-----------------------------------------------------
+""")
+                    print("Title:", sessions[2]["Title"])
+                    print("Platform:", sessions[2]["Platform"])
+                    print("Content Category:", sessions[2]["Content category"])
+                    print("Content Status:", sessions[2]["Content status"])
+                    print("""
+-----------------------------------------------------
+                 Session 3 Details
+-----------------------------------------------------
+""")
+                    break
+            else:
+                print("Invalid input: Try again.")
+                session_query = input("Select the session you would like to view (1,2,3):")
         else:
             print("No active session: Create a session to view (1).")
  
@@ -208,23 +212,42 @@ Content Status: {content_status}
                 "Content category" : content_category,
                 "Content status" : content_status
                 }
+                sessions[0] = [session_info]
         else:
             print("You need to create a session before modification.")
         
     elif option == 4:
         if session:
-            query_2 = input("This will delete your first session. Do you want to proceed? ('Y'/'N'): ")
-            while query_2.upper() not in ["Y","N"]:
-                print("Invalid input: Select ('Y' or 'N'): ")
-                query_2 = input("This will delete your first session. Do you want to proceed? ('Y'/'N'): ")
-            if query_2.upper() == "Y":
-                print("Session ended.")
-                title = None
-                platform = None
-                content_category = None
-                content_status = None
-                session = False
-                session_info = None
+            print("This will delete your selected session.")
+            query_2 = input("Choose session to delete (1,2,3): ")
+            while not query_2.isdigit() or int(query_2) < 1 or int(query_2) > 3:
+                print("Invalid selection: (1,2,3)")
+                query_2 = input("Choose session to delete (1,2,3): ")
+            else:
+                if int(query_2) == 1:
+                    sessions += [session_info]
+                    print("Session 1 ended.")
+                    sessions[0]["Title"] = "Empty: Create a new session to fill."
+                    sessions[0]["Platform"] = "Empty: Create a new session to fill."
+                    sessions[0]["Content category"] = "Empty: Create a new session to fill."
+                    sessions[0]["Content status"] = "Empty: Create a new session to fill."
+                    
+                elif int(query_2) == 2:
+                    sessions += [session_info]
+                    print("Session 2 ended.")
+                    sessions[1]["Title"] = "Empty: Create a new session to fill."
+                    sessions[1]["Platform"] = "Empty: Create a new session to fill."
+                    sessions[1]["Content category"] = "Empty: Create a new session to fill."
+                    sessions[1]["Content status"] = "Empty: Create a new session to fill."
+                    
+                else:
+                    sessions += [session_info]
+                    print("Session 3 ended.")
+                    sessions[2]["Title"] = "Empty: Create a new session to fill."
+                    sessions[2]["Platform"] = "Empty: Create a new session to fill."
+                    sessions[2]["Content category"] = "Empty: Create a new session to fill."
+                    sessions[2]["Content status"] = "Empty: Create a new session to fill."
+
         else:
             print("No session was created.")
             
