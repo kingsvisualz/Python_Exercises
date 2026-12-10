@@ -135,15 +135,3 @@
 # print("\n\n===========================================\n")
 # print("        THANK YOU FOR USING OUR APP\n")
 # print("===========================================\n\n")
-
-sessions = []
-content_status = "James"
-new_status = "Ifeanyi"
-session_info = {
-"New Status": new_status,
-"Content status": content_status
-}
-sessions += [session_info]
-            
-# print(sessions[0],"Content status")
-print("Content Status:", sessions[0]["New Status"])
