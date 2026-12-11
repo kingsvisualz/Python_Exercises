@@ -1,10 +1,8 @@
 import time
-print("""
------------------------------------------------------
+print(f"""{"-" * 53}
         Kings Visualz — Creator Command Centre
------------------------------------------------------
-      Turn ideas into reality. Let's get to work!
-""")
+{"-" * 53}
+      Turn ideas into reality. Let's get to work!""")
 menu = """
 Main Menu
 1. Create a new file.
@@ -32,6 +30,8 @@ while True:
         time.sleep(0.2)
         option = input("Select an option to continue: ")
     option = int(option)
+    
+    
 
     if option == 1:
         while folders_lenght < 3:
@@ -75,8 +75,16 @@ while True:
             "Content category": content_category.title(),
             "Content status": content_status.title()
             }
-            folders += [folder_info]
-            folders_lenght += 1
+            if folders[0] == {}:
+                folders[0] = [folder_info]
+                print("File has been saved in 1st slot.")
+            elif folders[1] == {}:
+                folders[1] = [folder_info]
+                print("File has been saved in 2nd slot.")
+            elif folders[2] == {}:
+                folders[2] = [folder_info]
+                print("File has been saved in 3rd slot.")
+                folders_lenght += 1
             break
         else:
             print("Max number of folder reached. Press 4 to delete some and create space: ")
@@ -87,64 +95,53 @@ while True:
             while folder_query.isdigit() or int(folder_query) >= 1 or int(folder_query) <= 3:
                 if int(folder_query) == 1:
                     folders += [folder_info]
-                    print("""
------------------------------------------------------
-                  File 1 Details
------------------------------------------------------
-
-""")
-                    print("Title:", folders[0]["Title"])
-                    print("Platform:", folders[0]["Platform"])
-                    print("Content Category:", folders[0]["Content category"])
-                    print("Content Status:", folders[0]["Content status"])
-                    print("""
------------------------------------------------------
-                  File 1 Details
------------------------------------------------------
-""")
+                    print(f"""
+                    {"-" * 53}
+                                    File 1 Details
+                    {"-" * 53}
+                    {"Title:", folders[0]["Title"]}
+                    {"Platform:", folders[0]["Platform"]}
+                    {"Content Category:", folders[0]["Content category"]}
+                    {"Content Status:", folders[0]["Content status"]}
+                    {"-" * 53}
+                                    File 1 Details
+                    {"-" * 53}""")
+                    
                     break
                 elif int(folder_query) == 2:
                     folders += [folder_info]
-                    print("""
------------------------------------------------------
-                  File 2 Details
------------------------------------------------------
-
-""")
-                    print("Title:", folders[1]["Title"])
-                    print("Platform:", folders[1]["Platform"])
-                    print("Content Category:", folders[1]["Content category"])
-                    print("Content Status:", folders[1]["Content status"])
-                    print("""
------------------------------------------------------
-                  File 2 Details
------------------------------------------------------
-""")
+                    print(f"""
+                    {"-" * 53}
+                                    File 2 Details
+                    {"-" * 53}
+                    {"Title:", folders[1]["Title"]}
+                    {"Platform:", folders[1]["Platform"]}
+                    {"Content Category:", folders[1]["Content category"]}
+                    {"Content Status:", folders[1]["Content status"]}
+                    {"-" * 53}
+                                    File 2 Details
+                    {"-" * 53}""")
                     break
                 elif int(folder_query) == 3:
                     folders += [folder_info]
-                    print("""
------------------------------------------------------
-                  File 3 Details
------------------------------------------------------
-
-""")
-                    print("Title:", folders[2]["Title"])
-                    print("Platform:", folders[2]["Platform"])
-                    print("Content Category:", folders[2]["Content category"])
-                    print("Content Status:", folders[2]["Content status"])
-                    print("""
------------------------------------------------------
-                 File 3 Details
------------------------------------------------------
-""")
+                    print(f"""
+                    {"-" * 53}
+                                    File 3 Details
+                    {"-" * 53}
+                    {"Title:", folders[2]["Title"]}
+                    {"Platform:", folders[2]["Platform"]}
+                    {"Content Category:", folders[2]["Content category"]}
+                    {"Content Status:", folders[2]["Content status"]}
+                    {"-" * 53}
+                                    File 3 Details
+                    {"-" * 53}""")
                     break
             else:
                 print("Invalid input: Try again.")
                 folder_query = input("Select the file you would like to view (1,2,3):")
         else:
             print("No active file: Create a file to view (1).")
- 
+
     elif option == 3:
         if session:
             query_1 = input("This will overwrite any selected file. Do you want to proceed? 'Y'/'N': ")
@@ -293,29 +290,20 @@ while True:
                 if int(query_2) == 1:
                     folders += [folder_info]
                     print("File 1 deleted.")
-                    folders[0]["Title"] = "Empty: Create a new file to fill."
-                    folders[0]["Platform"] = "Empty: Create a new file to fill."
-                    folders[0]["Content category"] = "Empty: Create a new file to fill."
-                    folders[0]["Content status"] = "Empty: Create a new file to fill."
                     folders_lenght = folders_lenght - 1
+                    folders[0] = {}
                     
                 elif int(query_2) == 2:
                     folders += [folder_info]
                     print("File 2 deleted.")
-                    folders[1]["Title"] = "Empty: Create a new file to fill."
-                    folders[1]["Platform"] = "Empty: Create a new file to fill."
-                    folders[1]["Content category"] = "Empty: Create a new file to fill."
-                    folders[1]["Content status"] = "Empty: Create a new file to fill."
                     folders_lenght = folders_lenght - 1
+                    folders[1] = {}
                     
                 else:
                     folders += [folder_info]
                     print("File 3 deleted.")
-                    folders[2]["Title"] = "Empty: Create a new file to fill."
-                    folders[2]["Platform"] = "Empty: Create a new file to fill."
-                    folders[2]["Content category"] = "Empty: Create a new file to fill."
-                    folders[2]["Content status"] = "Empty: Create a new file to fill."
                     folders_lenght = folders_lenght - 1
+                    folders[2] = {}
         else:
             print("No file was created.")
 
@@ -327,3 +315,11 @@ while True:
             print(x)
         print("Closed.")    
         break
+    
+    
+# title = None
+# platform = None
+# content_category = None
+# content_status = None
+
+# file_info = {}
