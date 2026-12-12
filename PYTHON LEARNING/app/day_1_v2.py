@@ -36,6 +36,7 @@ used_folders = 0
 while True:
     time.sleep(1)
     print()
+    
     print(bar_2)
     print(menu)
     
@@ -55,8 +56,8 @@ while True:
             
             title = input("\nEnter the title of the video: ")
             time.sleep(0.2)
-            while title.strip() == "":
-                print("You haven't entered anything.")
+            while title.strip() == "" or len(title) > 30:
+                print("The title must be between 1 - 30 characters.")
                 title = input("Enter the title of the video: ")
             
             print()
@@ -89,8 +90,8 @@ Select platform: """)
             print()
             content_category = input("What content category does it belong to: ")
             time.sleep(0.2)
-            while content_category.strip() == "":
-                print("You haven't entered anything.")
+            while content_category.strip() == "" or len(content_category) > 30:
+                print("Content category must be between 1 - 30 characters.")
                 content_category = input("Enter the content category: ")       
             
             print()
@@ -398,6 +399,10 @@ Select stage: """)
                         title = input("Enter the title of the video: ")
                         time.sleep(0.2)
                         
+                        while len(title) > 30:
+                            print("The title must be between 1 - 30 characters.")
+                            title = input("Enter the title of the video: ")
+                        
                         print()
                         platform = input("""Which platform is this going on?
 [Y] YouTube   [T] TikTok   [I] Instagram
@@ -429,6 +434,10 @@ Select platform: """)
                         print()
                         content_category = input("What content category does it belong to: ")
                         time.sleep(0.2)      
+                        
+                        while len(content_category) > 30:
+                            print("Content category must be between 1 - 30 characters.")
+                            content_category = input("What content category does it belong to: ")
                         
                         print()
                         content_status = input("""What stage are you in creating this?
@@ -492,6 +501,10 @@ Select stage: """)
                         title = input("Enter the title of the video: ")
                         time.sleep(0.2)
                         
+                        while len(title) > 30:
+                            print("The title must be between 1 - 30 characters.")
+                            title = input("Enter the title of the video: ")
+                        
                         print()
                         platform = input("""Which platform is this going on?
 [Y] YouTube   [T] TikTok   [I] Instagram
@@ -523,6 +536,10 @@ Select platform: """)
                         print()
                         content_category = input("What content category does it belong to: ")
                         time.sleep(0.2)   
+                        
+                        while len(content_category) > 30:
+                            print("Content category must be between 1 - 30 characters.")
+                            content_category = input("What content category does it belong to: ")
                         
                         print()
                         content_status = input("""What stage are you in creating this?
@@ -586,6 +603,10 @@ Select stage: """)
                         title = input("Enter the title of the video: ")
                         time.sleep(0.2)
                         
+                        while len(title) > 30:
+                            print("The title must be between 1 - 30 characters.")
+                            title = input("Enter the title of the video: ")
+                        
                         print()
                         platform = input("""Which platform is this going on?
 [Y] YouTube   [T] TikTok   [I] Instagram
@@ -618,6 +639,10 @@ Select platform: """)
                         print()
                         content_category = input("What content category does it belong to: ")
                         time.sleep(0.2)      
+                        
+                        while len(content_category) > 30:
+                            print("Content category must be between 1 - 30 characters.")
+                            content_category = input("What content category does it belong to: ")
                         
                         print()
                         content_status = input("""What stage are you in creating this?
