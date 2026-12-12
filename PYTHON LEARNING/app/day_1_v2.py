@@ -1,17 +1,29 @@
 import time
 
-bar = "-" * 53
-print(f"""{bar}
-        Kings Visualz — Creator Command Centre
-{bar}
-      Turn ideas into reality. Let's get to work!""")
+bar = "-" * 57
+bar_2 = "=" * 57
+print(f"""
+┌───────────────────────────────────────────────────────┐
+│         Kings Visualz — Creator Command Centre        │
+├───────────────────────────────────────────────────────┤
+├───────────────────────────────────────────────────────┤
+│       Turn ideas into reality. Let's get to work!     │
+└───────────────────────────────────────────────────────┘
+""")
+
 menu = """
-Main Menu
-1. Create a new file.
-2. View all files.
-3. Modify file details.
-4. Delete files.
-5. Exit application.
+┌───────────────────────────────────────────────────────┐
+│                       Main Menu                       │
+└───────────────────────────────────────────────────────┘
+┌──────────────────────────┐  ┌─────────────────────────┐
+│  [1] Create a New File   │  │  [2] View All Files     │
+└──────────────────────────┘  └─────────────────────────┘
+┌──────────────────────────┐  ┌─────────────────────────┐
+│  [3] Modify File Details │  │  [4] Delete Files       │
+└──────────────────────────┘  └─────────────────────────┘
+┌───────────────────────────────────────────────────────┐
+│                  [5] Exit Application                 │
+└───────────────────────────────────────────────────────┘
 """
 
 session = False
@@ -23,6 +35,8 @@ used_folders = 0
 
 while True:
     time.sleep(1)
+    print()
+    print(bar_2)
     print(menu)
     
     time.sleep(0.2)
@@ -39,59 +53,87 @@ while True:
             print("Creating new file...")
             time.sleep(1)
             
-            title = input("Enter the title of the video: ")
+            title = input("\nEnter the title of the video: ")
             time.sleep(0.2)
             while title.strip() == "":
                 print("You haven't entered anything.")
                 title = input("Enter the title of the video: ")
             
-            platform = input(f"Which platform is this going on?:\nEnter 'Y' if it's Youtube.\nEnter 'T' if it's Tiktok.\nEnter 'I' if it's Instagram.\nEnter 'F' if it's Facebook.\nEnter 'X' if it's X.\nEnter 'O' if its not listed above.\n\nSelect an opton to proceed:  ")
+            print()
+            platform = input("""Which platform is this going on?
+[Y] YouTube   [T] TikTok   [I] Instagram
+[F] Facebook  [X] X        [O] Other
+Select platform: """)
+
             
             while platform.upper() not in ["Y","T","I","F","X","O"] or len(platform) > 1:
                 print("Error: Choose one of the given options and try again.")
-                platform = input(f"Which platform is this going on?:\nEnter 'Y' if it's Youtube.\nEnter 'T' if it's Tiktok.\nEnter 'I' if it's Instagram.\nEnter 'F' if it's Facebook.\nEnter 'X' if it's X.\nEnter 'O' if its not listed above.\n\nSelect an opton to proceed:  ")
+                platform = input("""Which platform is this going on?
+[Y] YouTube   [T] TikTok   [I] Instagram
+[F] Facebook  [X] X        [O] Other
+Select platform: """)
+                
             if platform.upper() == "Y":
-                platform = "Youtube"
+                platform = "Youtube."
             elif platform.upper() == "T":
-                platform = "Tiktok"
+                platform = "Tiktok."
             elif platform.upper() == "I":
-                platform = "Instagram"
+                platform = "Instagram."
             elif platform.upper() == "F":
-                platform = "Facebook"
+                platform = "Facebook."
             elif platform.upper() == "X":
-                platform = "X"
+                platform = "X."
             else:
-                platform = "Other"
+                platform = "Other."
             
+            print()
             content_category = input("What content category does it belong to: ")
             time.sleep(0.2)
             while content_category.strip() == "":
                 print("You haven't entered anything.")
                 content_category = input("Enter the content category: ")       
             
-            content_status = input(f"What stage are you in creating this:\nEnter 'I' if it's still an Idea.\nEnter 'L' if it's still in Planning.\nEnter 'E' if it's being Edited.\nEnter 'R' if it's Ready to be posted.\nEnter 'P' if it's been Posted.\n\nSelect an opton to proceed:  ")
+            print()
+            content_status = input("""What stage are you in creating this?
+[I] Idea      [L] Planning   [E] Editing
+[R] Ready     [P] Posted
+Select stage: """)
+
             
             while content_status.upper() not in ["I","L","E","R","P"] or len(content_status) > 1:
                 print("Error: Choose one of the given options and try again.")
-                content_status = input(f"What stage are you in creating this:\nEnter 'I' if it's still an Idea.\nEnter 'L' if it's still in Planning.\nEnter 'E' if it's being Edited.\nEnter 'R' if it's Ready to be posted.\nEnter 'P' if it's been Posted.\n\nSelect an opton to proceed:  ")
+                content_status = input("""What stage are you in creating this?
+[I] Idea      [L] Planning   [E] Editing
+[R] Ready     [P] Posted
+Select stage: """)
+
             if content_status.upper() == "I":
-                content_status = "Idea"
+                content_status = "Idea."
             elif content_status.upper() == "L":
-                content_status = "Planning"
+                content_status = "Planning."
             elif content_status.upper() == "E":
-                content_status = "Editing"
+                content_status = "Editing."
             elif content_status.upper() == "R":
-                content_status = "Ready"
+                content_status = "Ready."
             else:
-                content_status = "Published"
+                content_status = "Published."
             
+            if not title.endswith((".","!","?")):
+                title += "."
+            else:
+                title = title
+            if not content_category.endswith((".","!","?")):
+                content_category += "."
+            else:
+                content_category = content_category
+                
             file_info = {
             "Title": title.title(),
             "Platform": platform.title(),
             "Content category": content_category.title(),
             "Content status": content_status.title()
             }
-            
+            print()
             time.sleep(1)
             print("File created successfully!")
             session = True
@@ -199,144 +241,235 @@ while True:
     
     elif option == 2:
         if session:
-            folder_query = input("Select the file you would like to view (1,2,3):")
-            while folder_query.isdigit() and (int(folder_query) >= 1 or int(folder_query) <= 3):
-                if int(folder_query) == 1:
-                    if folder[0] == {"1":"Empty"}:
-                        print("This slot is empty.")
-                    else:
-                        folder[0] = file_1_info
-                        print(f"""
-{bar}
-                File 1 Details
-{bar}""")
-                        time.sleep(0.2)
-                        print("Title:", folder[0]["Title"])
-                        time.sleep(0.2)
-                        print("Platform:", folder[0]["Platform"])
-                        time.sleep(0.2)
-                        print("Content Category:", folder[0]["Content category"])
-                        time.sleep(0.2)
-                        print("Content Status:", folder[0]["Content status"])
-                        print(f"""{bar}
-                File 1 Details
-{bar}""")
-                    break
-                
-                elif int(folder_query) == 2:
-                    if folder[1] == {"2":"Empty"}:
-                        print("This slot is empty.")
-                    else:
-                        folder[1] = file_2_info
-                        print(f"""
-{bar}
-                File 2 Details
-{bar}""")
-                        time.sleep(0.2)
-                        print("Title:", folder[1]["Title"])
-                        time.sleep(0.2)
-                        print("Platform:", folder[1]["Platform"])
-                        time.sleep(0.2)
-                        print("Content Category:", folder[1]["Content category"])
-                        time.sleep(0.2)
-                        print("Content Status:", folder[1]["Content status"])
-                        print(f"""{bar}
-                File 2 Details
-{bar}""")
-                        break
-                    break
-                
-                elif int(folder_query) == 3:
-                    if folder[2] == {"3":"Empty"}:
-                        print("This slot is empty.")
-                    else:
-                        folder[2] = file_3_info
-                        print(f"""
-{bar}
-                File 3 Details
-{bar}""")
-                        time.sleep(0.2)
-                        print("Title:", folder[2]["Title"])
-                        time.sleep(0.2)
-                        print("Platform:", folder[2]["Platform"])
-                        time.sleep(0.2)
-                        print("Content Category:", folder[2]["Content category"])
-                        time.sleep(0.2)
-                        print("Content Status:", folder[2]["Content status"])
-                        print(f"""{bar}
-                File 3 Details
-{bar}""")
-                    break
-            else:
+            folder_query = input("Select the file you would like to view (1,2,3) Select 'A' to view all: ")
+            
+            while not folder_query.upper() in ["1","2","3","A"] or len(folder_query) > 1:
                 print("Invalid selection: Try again.")
-                folder_query = input("Select the file you would like to view (1,2,3):")
-        
+                folder_query = input("Select the file you would like to view (1,2,3) Select 'A' to view all:")
+                
+            else:
+                if folder_query.upper() == "A" and len(folder_query) == 1:
+                    if folder == [file_1_info,file_2_info,file_3_info]:
+                        folder[0] = file_1_info
+                        print(bar)
+                        print("""
+┌───────────────────────────────────────────────────────┐
+│                    File 1 Details                     │
+└───────────────────────────────────────────────────────┘""")
+                        time.sleep(0.2)
+                        print(f"│  Title            : {folder[0]['Title']:<34}│")
+                        time.sleep(0.2)
+                        print(f"│  Platform         : {folder[0]['Platform']:<34}│")
+                        time.sleep(0.2)
+                        print(f"│  Content Category : {folder[0]['Content category']:<34}│")
+                        time.sleep(0.2)
+                        print(f"│  Content Status   : {folder[0]['Content status']:<34}│")
+                        print("""┌───────────────────────────────────────────────────────┐
+│                    File 1 Details                     │
+└───────────────────────────────────────────────────────┘
+""")
+                        print(bar)
+                        folder[1] = file_2_info
+                        print("""
+┌───────────────────────────────────────────────────────┐
+│                    File 2 Details                     │
+└───────────────────────────────────────────────────────┘""")
+                        time.sleep(0.2)
+                        print(f"│  Title            : {folder[1]['Title']:<34}│")
+                        time.sleep(0.2)
+                        print(f"│  Platform         : {folder[1]['Platform']:<34}│")
+                        time.sleep(0.2)
+                        print(f"│  Content Category : {folder[1]['Content category']:<34}│")
+                        time.sleep(0.2)
+                        print(f"│  Content Status   : {folder[1]['Content status']:<34}│")
+                        print("""┌───────────────────────────────────────────────────────┐
+│                    File 2 Details                     │
+└───────────────────────────────────────────────────────┘
+""")
+                        folder[2] = file_3_info
+                        print(bar)
+                        print("""
+┌───────────────────────────────────────────────────────┐
+│                    File 3 Details                     │
+└───────────────────────────────────────────────────────┘""")
+                        time.sleep(0.2)
+                        print(f"│  Title            : {folder[2]['Title']:<34}│")
+                        time.sleep(0.2)
+                        print(f"│  Platform         : {folder[2]['Platform']:<34}│")
+                        time.sleep(0.2)
+                        print(f"│  Content Category : {folder[2]['Content category']:<34}│")
+                        time.sleep(0.2)
+                        print(f"│  Content Status   : {folder[2]['Content status']:<34}│")
+                        print("""┌───────────────────────────────────────────────────────┐
+│                    File 3 Details                     │
+└───────────────────────────────────────────────────────┘""")
+                    
+                    else:
+                        print("All slots must be filled to view at once.")
+                
+                elif (folder_query.isdigit() and (int(folder_query) >= 1 or int(folder_query) <= 3)) and len(folder_query) == 1:
+                    if int(folder_query) == 1:
+                        if folder[0] == {"1":"Empty"}:
+                            print("This slot is empty.")
+                        else:
+                            folder[0] = file_1_info
+                            print("""
+┌───────────────────────────────────────────────────────┐
+│                    File 1 Details                     │
+└───────────────────────────────────────────────────────┘""")
+                            time.sleep(0.2)
+                            print(f"│  Title            : {folder[0]['Title']:<34}│")
+                            time.sleep(0.2)
+                            print(f"│  Platform         : {folder[0]['Platform']:<34}│")
+                            time.sleep(0.2)
+                            print(f"│  Content Category : {folder[0]['Content category']:<34}│")
+                            time.sleep(0.2)
+                            print(f"│  Content Status   : {folder[0]['Content status']:<34}│")
+                            print("""┌───────────────────────────────────────────────────────┐
+│                    File 1 Details                     │
+└───────────────────────────────────────────────────────┘
+""")
+
+                    elif int(folder_query) == 2:
+                        if folder[1] == {"2":"Empty"}:
+                            print("This slot is empty.")
+                        else:
+                            folder[1] = file_2_info
+                            print("""
+┌───────────────────────────────────────────────────────┐
+│                    File 2 Details                     │
+└───────────────────────────────────────────────────────┘""")
+                            time.sleep(0.2)
+                            print(f"│  Title            : {folder[1]['Title']:<34}│")
+                            time.sleep(0.2)
+                            print(f"│  Platform         : {folder[1]['Platform']:<34}│")
+                            time.sleep(0.2)
+                            print(f"│  Content Category : {folder[1]['Content category']:<34}│")
+                            time.sleep(0.2)
+                            print(f"│  Content Status   : {folder[1]['Content status']:<34}│")
+                            print("""┌───────────────────────────────────────────────────────┐
+│                    File 2 Details                     │
+└───────────────────────────────────────────────────────┘
+""")
+                
+                    elif int(folder_query) == 3:
+                        if folder[2] == {"3":"Empty"}:
+                            print("This slot is empty.")
+                        else:
+                            folder[2] = file_3_info
+                            print("""
+┌───────────────────────────────────────────────────────┐
+│                    File 3 Details                     │
+└───────────────────────────────────────────────────────┘""")
+                            time.sleep(0.2)
+                            print(f"│  Title            : {folder[2]['Title']:<34}│")
+                            time.sleep(0.2)
+                            print(f"│  Platform         : {folder[2]['Platform']:<34}│")
+                            time.sleep(0.2)
+                            print(f"│  Content Category : {folder[2]['Content category']:<34}│")
+                            time.sleep(0.2)
+                            print(f"│  Content Status   : {folder[2]['Content status']:<34}│")
+                            print("""┌───────────────────────────────────────────────────────┐
+│                    File 3 Details                     │
+└───────────────────────────────────────────────────────┘
+""")
+    
         else:
             print("No files have been created: Select '1' from the menu to create a file.")
        
     elif option == 3:
         if session:
-            query_1 = input("This will overwrite any selected file. Do you want to proceed? 'Y'/'N': ")
-            while query_1.upper() not in ["Y","N"]:
+            query_1 = input("This will modify any selected file. Do you want to proceed? 'Y'/'N': ")
+            while query_1.upper() not in ["Y","N"] or len(query_1) > 1:
                 print("Invalid input: Select either 'Y' or 'N': ")
-                query_1 = input("This will overwrite any selected file. Do you want to proceed? 'Y'/'N': ")
+                query_1 = input("This will modify any selected file. Do you want to proceed? 'Y'/'N': ")
             if query_1.upper() == "Y":
                 query_3 = input("Which file would you like to modify: (1,2,3)")
                 while not query_3.isdigit() or int(query_3) < 1 or int(query_3) > 3:
                     print("Error: Select the file you would like to modify.")
                     query_3 = input("Which file would you like to modify: (1,2,3)")
-                    
+                print("If you don't wish to modify a particular field, just skip it by hitting Enter.")    
                 if int(query_3) == 1:
                     if folder[0] == {"1":"Empty"}:
                         print("Error: This slot is empty.")
                     else:
                         print("Modifying file 1...")
+                        print()
                         title = input("Enter the title of the video: ")
                         time.sleep(0.2)
-                        while title.strip() == "":
-                            print("You haven't entered anything.")
-                            title = input("Enter the title of the video: ")
                         
-                        platform = input(f"Which platform is this going on?:\nEnter 'Y' if it's Youtube.\nEnter 'T' if it's Tiktok.\nEnter 'I' if it's Instagram.\nEnter 'F' if it's Facebook.\nEnter 'X' if it's X.\nEnter 'O' if its not listed above.\n\nSelect an opton to proceed:  ")
-                        
-                        while platform.upper() not in ["Y","T","I","F","X","O"] or len(platform) > 1:
+                        print()
+                        platform = input("""Which platform is this going on?
+[Y] YouTube   [T] TikTok   [I] Instagram
+[F] Facebook  [X] X        [O] Other
+Select platform: """)
+
+                        while platform.upper() not in ["Y","T","I","F","X","O",""] or len(platform) > 1:
                             print("Error: Choose one of the given options and try again.")
-                            platform = input(f"Which platform is this going on?:\nEnter 'Y' if it's Youtube.\nEnter 'T' if it's Tiktok.\nEnter 'I' if it's Instagram.\nEnter 'F' if it's Facebook.\nEnter 'X' if it's X.\nEnter 'O' if its not listed above.\n\nSelect an opton to proceed:  ")
+                            platform = input("""Which platform is this going on?
+[Y] YouTube   [T] TikTok   [I] Instagram
+[F] Facebook  [X] X        [O] Other
+Select platform: """)
+
                         if platform.upper() == "Y":
-                            platform = "Youtube"
+                            platform = "Youtube."
                         elif platform.upper() == "T":
-                            platform = "Tiktok"
+                            platform = "Tiktok."
                         elif platform.upper() == "I":
-                            platform = "Instagram"
+                            platform = "Instagram."
                         elif platform.upper() == "F":
-                            platform = "Facebook"
+                            platform = "Facebook."
                         elif platform.upper() == "X":
-                            platform = "X"
+                            platform = "X."
+                        elif platform.strip() == "":
+                            platform = folder[0]["Platform"]
                         else:
-                            platform = "Other"
+                            platform = "Other."
                         
+                        print()
                         content_category = input("What content category does it belong to: ")
-                        time.sleep(0.2)
-                        while content_category.strip() == "":
-                            print("You haven't entered anything.")
-                            content_category = input("Enter the content category: ")       
+                        time.sleep(0.2)      
                         
-                        content_status = input(f"What stage are you in creating this:\nEnter 'I' if it's still an Idea.\nEnter 'L' if it's still in Planning.\nEnter 'E' if it's being Edited.\nEnter 'R' if it's Ready to be posted.\nEnter 'P' if it's been Posted.\n\nSelect an opton to proceed:  ")
+                        print()
+                        content_status = input("""What stage are you in creating this?
+[I] Idea      [L] Planning   [E] Editing
+[R] Ready     [P] Posted
+Select stage: """)
+
                         
-                        while content_status.upper() not in ["I","L","E","R","P"] or len(content_status) > 1:
+                        while content_status.upper() not in ["I","L","E","R","P",""] or len(content_status) > 1:
                             print("Error: Choose one of the given options and try again.")
-                            content_status = input(f"What stage are you in creating this:\nEnter 'I' if it's still an Idea.\nEnter 'L' if it's still in Planning.\nEnter 'E' if it's being Edited.\nEnter 'R' if it's Ready to be posted.\nEnter 'P' if it's been Posted.\n\nSelect an opton to proceed:  ")
+                            content_status = input("""What stage are you in creating this?
+[I] Idea      [L] Planning   [E] Editing
+[R] Ready     [P] Posted
+Select stage: """)
+
                         if content_status.upper() == "I":
-                            content_status = "Idea"
+                            content_status = "Idea."
                         elif content_status.upper() == "L":
-                            content_status = "Planning"
+                            content_status = "Planning."
                         elif content_status.upper() == "E":
-                            content_status = "Editing"
+                            content_status = "Editing."
                         elif content_status.upper() == "R":
-                            content_status = "Ready"
+                            content_status = "Ready."
+                        elif content_status.strip() == "":
+                            content_status = folder[0]["Content status"]
                         else:
-                            content_status = "Published"
+                            content_status = "Published."
+                        if title.strip() == "":
+                            title = folder[0]["Title"]
+                        if content_category.strip() == "":
+                            content_category = folder[0]["Content category"]
                         
+                        if title.strip() != "" and not title.endswith((".","!","?")):
+                            title += "."
+                        else:
+                            title = title
+                        if content_category.strip() != "" and not content_category.endswith((".","!","?")):
+                            content_category += "."
+                        else:
+                            content_category = content_category
+ 
                         file_info = {
                         "Title": title.title(),
                         "Platform": platform.title(),
@@ -347,6 +480,7 @@ while True:
                         time.sleep(1)
                         file_1_info = file_info
                         folder[0] = file_1_info
+                        print()
                         print("File 1 modified successfully!")
                     
                 elif int(query_3) == 2:
@@ -354,52 +488,83 @@ while True:
                         print("Error: This slot is empty.")
                     else:
                         print("Modifying file 2...")
+                        print()
                         title = input("Enter the title of the video: ")
                         time.sleep(0.2)
-                        while title.strip() == "":
-                            print("You haven't entered anything.")
-                            title = input("Enter the title of the video: ")
                         
-                        platform = input(f"Which platform is this going on?:\nEnter 'Y' if it's Youtube.\nEnter 'T' if it's Tiktok.\nEnter 'I' if it's Instagram.\nEnter 'F' if it's Facebook.\nEnter 'X' if it's X.\nEnter 'O' if its not listed above.\n\nSelect an opton to proceed:  ")
-                        
-                        while platform.upper() not in ["Y","T","I","F","X","O"] or len(platform) > 1:
+                        print()
+                        platform = input("""Which platform is this going on?
+[Y] YouTube   [T] TikTok   [I] Instagram
+[F] Facebook  [X] X        [O] Other
+Select platform: """)
+
+                        while platform.upper() not in ["Y","T","I","F","X","O",""] or len(platform) > 1:
                             print("Error: Choose one of the given options and try again.")
-                            platform = input(f"Which platform is this going on?:\nEnter 'Y' if it's Youtube.\nEnter 'T' if it's Tiktok.\nEnter 'I' if it's Instagram.\nEnter 'F' if it's Facebook.\nEnter 'X' if it's X.\nEnter 'O' if its not listed above.\n\nSelect an opton to proceed:  ")
+                            platform = input("""Which platform is this going on?
+[Y] YouTube   [T] TikTok   [I] Instagram
+[F] Facebook  [X] X        [O] Other
+Select platform: """)
+
                         if platform.upper() == "Y":
-                            platform = "Youtube"
+                            platform = "Youtube."
                         elif platform.upper() == "T":
-                            platform = "Tiktok"
+                            platform = "Tiktok."
                         elif platform.upper() == "I":
-                            platform = "Instagram"
+                            platform = "Instagram."
                         elif platform.upper() == "F":
-                            platform = "Facebook"
+                            platform = "Facebook."
                         elif platform.upper() == "X":
-                            platform = "X"
+                            platform = "X."
+                        elif platform.strip() == "":
+                            platform = folder[1]["Platform"]
                         else:
-                            platform = "Other"
+                            platform = "Other."
                         
+                        print()
                         content_category = input("What content category does it belong to: ")
-                        time.sleep(0.2)
-                        while content_category.strip() == "":
-                            print("You haven't entered anything.")
-                            content_category = input("Enter the content category: ")       
+                        time.sleep(0.2)   
                         
-                        content_status = input(f"What stage are you in creating this:\nEnter 'I' if it's still an Idea.\nEnter 'L' if it's still in Planning.\nEnter 'E' if it's being Edited.\nEnter 'R' if it's Ready to be posted.\nEnter 'P' if it's been Posted.\n\nSelect an opton to proceed:  ")
+                        print()
+                        content_status = input("""What stage are you in creating this?
+[I] Idea      [L] Planning   [E] Editing
+[R] Ready     [P] Posted
+Select stage: """)
+
                         
-                        while content_status.upper() not in ["I","L","E","R","P"] or len(content_status) > 1:
+                        while content_status.upper() not in ["I","L","E","R","P",""] or len(content_status) > 1:
                             print("Error: Choose one of the given options and try again.")
-                            content_status = input(f"What stage are you in creating this:\nEnter 'I' if it's still an Idea.\nEnter 'L' if it's still in Planning.\nEnter 'E' if it's being Edited.\nEnter 'R' if it's Ready to be posted.\nEnter 'P' if it's been Posted.\n\nSelect an opton to proceed:  ")
+                            content_status = input("""What stage are you in creating this?
+[I] Idea      [L] Planning   [E] Editing
+[R] Ready     [P] Posted
+Select stage: """)
+
                         if content_status.upper() == "I":
-                            content_status = "Idea"
+                            content_status = "Idea."
                         elif content_status.upper() == "L":
-                            content_status = "Planning"
+                            content_status = "Planning."
                         elif content_status.upper() == "E":
-                            content_status = "Editing"
+                            content_status = "Editing."
                         elif content_status.upper() == "R":
-                            content_status = "Ready"
+                            content_status = "Ready."
+                        elif content_status.strip() == "":
+                            content_status = folder[1]["Content status"]
                         else:
-                            content_status = "Published"
+                            content_status = "Published."
                         
+                        if title.strip() == "":
+                            title = folder[1]["Title"]
+                        if content_category.strip() == "":
+                            content_category = folder[1]["Content category"]
+                        
+                        if title.strip() != "" and not title.endswith((".","!","?")):
+                            title += "."
+                        else:
+                            title = title
+                        if content_category.strip() != "" and not content_category.endswith((".","!","?")):
+                            content_category += "."
+                        else:
+                            content_category = content_category
+
                         file_info = {
                         "Title": title.title(),
                         "Platform": platform.title(),
@@ -417,52 +582,84 @@ while True:
                         print("Error: This slot is empty.")
                     else:
                         print("Modifying file 3...")
+                        print()
                         title = input("Enter the title of the video: ")
                         time.sleep(0.2)
-                        while title.strip() == "":
-                            print("You haven't entered anything.")
-                            title = input("Enter the title of the video: ")
                         
-                        platform = input(f"Which platform is this going on?:\nEnter 'Y' if it's Youtube.\nEnter 'T' if it's Tiktok.\nEnter 'I' if it's Instagram.\nEnter 'F' if it's Facebook.\nEnter 'X' if it's X.\nEnter 'O' if its not listed above.\n\nSelect an opton to proceed:  ")
+                        print()
+                        platform = input("""Which platform is this going on?
+[Y] YouTube   [T] TikTok   [I] Instagram
+[F] Facebook  [X] X        [O] Other
+Select platform: """)
+
                         
-                        while platform.upper() not in ["Y","T","I","F","X","O"] or len(platform) > 1:
+                        while platform.upper() not in ["Y","T","I","F","X","O",""] or len(platform) > 1:
                             print("Error: Choose one of the given options and try again.")
-                            platform = input(f"Which platform is this going on?:\nEnter 'Y' if it's Youtube.\nEnter 'T' if it's Tiktok.\nEnter 'I' if it's Instagram.\nEnter 'F' if it's Facebook.\nEnter 'X' if it's X.\nEnter 'O' if its not listed above.\n\nSelect an opton to proceed:  ")
+                            platform = input("""Which platform is this going on?
+[Y] YouTube   [T] TikTok   [I] Instagram
+[F] Facebook  [X] X        [O] Other
+Select platform: """)
+
                         if platform.upper() == "Y":
-                            platform = "Youtube"
+                            platform = "Youtube."
                         elif platform.upper() == "T":
-                            platform = "Tiktok"
+                            platform = "Tiktok."
                         elif platform.upper() == "I":
-                            platform = "Instagram"
+                            platform = "Instagram."
                         elif platform.upper() == "F":
-                            platform = "Facebook"
+                            platform = "Facebook."
                         elif platform.upper() == "X":
-                            platform = "X"
+                            platform = "X."
+                        elif platform.strip() == "":
+                            platform = folder[2]["Platform"]
                         else:
-                            platform = "Other"
+                            platform = "Other."
                         
+                        print()
                         content_category = input("What content category does it belong to: ")
-                        time.sleep(0.2)
-                        while content_category.strip() == "":
-                            print("You haven't entered anything.")
-                            content_category = input("Enter the content category: ")       
+                        time.sleep(0.2)      
                         
-                        content_status = input(f"What stage are you in creating this:\nEnter 'I' if it's still an Idea.\nEnter 'L' if it's still in Planning.\nEnter 'E' if it's being Edited.\nEnter 'R' if it's Ready to be posted.\nEnter 'P' if it's been Posted.\n\nSelect an opton to proceed:  ")
+                        print()
+                        content_status = input("""What stage are you in creating this?
+[I] Idea      [L] Planning   [E] Editing
+[R] Ready     [P] Posted
+Select stage: """)
+
                         
-                        while content_status.upper() not in ["I","L","E","R","P"] or len(content_status) > 1:
+                        while content_status.upper() not in ["I","L","E","R","P",""] or len(content_status) > 1:
                             print("Error: Choose one of the given options and try again.")
-                            content_status = input(f"What stage are you in creating this:\nEnter 'I' if it's still an Idea.\nEnter 'L' if it's still in Planning.\nEnter 'E' if it's being Edited.\nEnter 'R' if it's Ready to be posted.\nEnter 'P' if it's been Posted.\n\nSelect an opton to proceed:  ")
+                            content_status = input("""What stage are you in creating this?
+[I] Idea      [L] Planning   [E] Editing
+[R] Ready     [P] Posted
+Select stage: """)
+
                         if content_status.upper() == "I":
-                            content_status = "Idea"
+                            content_status = "Idea."
                         elif content_status.upper() == "L":
-                            content_status = "Planning"
+                            content_status = "Planning."
                         elif content_status.upper() == "E":
-                            content_status = "Editing"
+                            content_status = "Editing."
                         elif content_status.upper() == "R":
-                            content_status = "Ready"
+                            content_status = "Ready."
+                        elif content_status.strip() == "":
+                            content_status = folder[2]["Content status"]
                         else:
-                            content_status = "Published"
+                            content_status = "Published."
                         
+                        if title.strip() == "":
+                            title = folder[2]["Title"]
+                        if content_category.strip() == "":
+                            content_category = folder[2]["Content category"]
+
+                        if title.strip() != "" and not title.endswith((".","!","?")):
+                            title += "."
+                        else:
+                            title = title
+                        if content_category.strip() != "" and not content_category.endswith((".","!","?")):
+                            content_category += "."
+                        else:
+                            content_category = content_category
+
                         file_info = {
                         "Title": title.title(),
                         "Platform": platform.title(),
@@ -473,8 +670,10 @@ while True:
                         time.sleep(1)
                         file_3_info = file_info
                         folder[2] = file_3_info
+                        print()
                         print("File 3 modified successfully!")
-
+            else:
+                print("Cancelled.")
         else:
             print("You need to create a file before modification.")
     
@@ -482,52 +681,49 @@ while True:
         if session:
             print("This will delete a selected file.")
             time.sleep(0.2)
-            query_2 = input("Choose folder to delete (1,2,3): ")
+            query_2 = input("Choose file to delete (1,2,3): ")
             while not query_2.isdigit() or int(query_2) < 1 or int(query_2) > 3:
                 print("Invalid selection: (1,2,3)")
                 time.sleep(0.2)
-                query_2 = input("Choose folder to delete (1,2,3): ")
+                query_2 = input("Choose file to delete (1,2,3): ")
             
-            while 0 > used_folders > 4:
+            if 0 < used_folders < 4:
+
                 if int(query_2) == 1:
                     if folder[0] == {"1":"Empty"}:
                         print("The slot is already empty.")
-                        break
                     
                     else:
                         folder[0] = file_1_info
-                        print("File 1 deleted.")
+                        print("File 1 has been deleted.")
                         used_folders -= 1
                         folder[0] = {"1":"Empty"}
-                        break
+                        file_1_info = {}
                         
                 elif int(query_2) == 2:
                     if folder[1] == {"2":"Empty"}:
                         print("The slot is already empty.")
-                        break
                     
                     else:
                         folder[1] = file_2_info
-                        print("File 2 deleted.")
+                        print("File 2 has been deleted.")
                         used_folders -= 1
                         folder[1] = {"2":"Empty"}
-                        break
+                        file_2_info = {}
                         
                 else:
                     if folder[2] == {"3":"Empty"}:
                         print("The slot is already empty.")
-                        break
                     
                     else:
-                        folder[2] = file_2_info
-                        print("File 3 deleted.")
+                        folder[2] = file_3_info
+                        print("File 3 has been deleted.")
                         used_folders -= 1
                         folder[2] = {"3":"Empty"}
-                        break
+                        file_3_info = {}
             
             else:
                 print("You have not created a file.")
-                break
         
         else:
             print("No file was created: Select '1' from the menu to create a file.")
@@ -536,8 +732,7 @@ while True:
             session = False
     
     else:
-        print("Goodbye: See you again. ")
-        print("Closing application...")
+        print("Goodbye: See you again.\nClosing application...")
         for x in range(3,-1,-1):
             time.sleep(1)
             print(".")

@@ -135,3 +135,42 @@
 # print("\n\n===========================================\n")
 # print("        THANK YOU FOR USING OUR APP\n")
 # print("===========================================\n\n")
+
+# Check if a users name is not empty and the age is greater than or equal to 18.
+# Check if the password is atleast 8 characters long and does not contain spaces.
+# Check if a users email is not empty, contains '@' and ends with '.com'
+# Check if username is a string, is not None, and is longer than 5 characters
+# Check if the user is either an admin or a moderator, and  either they're not banned or they've verified their email
+
+user_name = "Alison_c"
+age = 18
+email = "csquaresa27gmail.com"
+password = "abc123"
+role = "moderator"
+banned = True
+email_verified = True
+
+if not user_name == "" and age >= 18:
+    print("Your username is not empty and you are and adult.")
+else:
+    print("Your username can't be empty and you must be atleast 18 yrs old to log in.")
+    
+if len(password) >= 8 and password.count(" ") == 0:
+    print("Your password has been verified.")
+else:
+    print("Your password must be atleast 8 characters long and contain no spaces.")
+    
+if "@" in email and email.endswith(".com"):
+    print("Your email has been accepted.")
+else:
+    print("Your email must contain '@' and end with '.com'")
+    
+if isinstance(user_name,str) and user_name is not None and len(user_name) >= 5:
+    print("Your username is valid.")
+else:
+    print("Your username contains errors")
+    
+if role.capitalize() == "Admin" or role.capitalize() == "Moderator" and not banned and email_verified:
+    print("You are an admin/moderator, not banned and have verified your email.")
+else:
+    print("You are not an admin/moderator, You might be banned or have not verified your email.")
