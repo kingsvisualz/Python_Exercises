@@ -174,3 +174,4 @@ if role.capitalize() == "Admin" or role.capitalize() == "Moderator" and not bann
     print("You are an admin/moderator, not banned and have verified your email.")
 else:
     print("You are not an admin/moderator, You might be banned or have not verified your email.")
+
