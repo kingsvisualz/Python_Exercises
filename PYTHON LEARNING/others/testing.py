@@ -335,6 +335,46 @@
 #         print("Your password doen't meet our requirements.\n\n")
 
 
-x = 7
-for y in range(1,13):
-    print(f"{x} x {y} = {x*y}")
+# for x in range(7,8):
+#     for y in range(1,13):
+#         print(f"{x} x {y} = {x*y}")
+
+# x = "*"
+
+# for y in range(7):
+#     print(x * y)
+
+# days = ["Sun", "Mon", "Tues", "Wed", "Thur", "Fri", "Sat"]
+
+# for day in days:
+#     if day == "Sun" or day == "Sat":
+#         continue
+#     print(day)
+
+# file_list = [
+#     "report.csv",
+#     "data.xlsx",
+#     "summary.docx",
+#     "report.csv",
+#     "data.csv"   
+# ]
+
+# for file in file_list:
+#     if file_list.count(file) == 1:
+#         print("All files are unique.")
+#         break
+#     else:
+#         print(f"Duplicate found: {file}")
+#         break
+
+# tries = 0
+
+# while tries < 3:
+#     answer = input("Do you agree? (yes/no): ")
+#     if answer == "yes":
+#         print("Glad we are on the same page.")
+#         break
+#     else:
+#         tries += 1
+# else:
+#     print("3 strikes you are out.")
