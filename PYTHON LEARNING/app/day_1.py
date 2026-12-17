@@ -1,325 +1,109 @@
 import time
-print(f"""{"-" * 53}
-        Kings Visualz — Creator Command Centre
-{"-" * 53}
-      Turn ideas into reality. Let's get to work!""")
+# Project Challenge: Simple ATM Simulator
+
+balance = 0
+header = """
+┌=================================================┐
+│                SIMPLE ATM SIMULATOR             │
+└=================================================┘"""
 menu = """
-Main Menu
-1. Create a new file.
-2. View available files.
-3. Change file details.
-4. Delete files.
-5. Exit application.
+┌=================================================┐
+│                    MAIN MENU                    │
+└=================================================┘
+┌=======================┐ ┌=======================┐
+│ [1] CHECK BALANCE     │ │ [2] DEPOSIT FUNDS     │
+└=======================┘ └=======================┘
+┌=======================┐ ┌=======================┐
+│ [3] WITHDRAW FUNDS    │ │ [4] VIEW TRANSACTIONS │
+└=======================┘ └=======================┘
+┌=================================================┐
+│                  [5] EXIT APP                   │
+└=================================================┘
 """
-title = None
-platform = None
-content_category = None
-content_status = None
-session = False
-folder_info = {}
-folders = []
-folders_lenght = int(0)
+tries = 0
+password = 1234
+transaction_history = []
 
-while True:
-    time.sleep(1)
-    print(menu)
-    time.sleep(0.2)
-    option = input("Select an option to continue: ")
-    while not option.isdigit() or int(option) > 5 or int(option) < 1:
-        print("Error: Select a number from 1-5 to continue: ")
-        time.sleep(0.2)
-        option = input("Select an option to continue: ")
-    option = int(option)
-    
-    
-
-    if option == 1:
-        while folders_lenght < 3:
-            print("Creating new file...")
-            time.sleep(1)
-            title = input("Enter the title of the video: ")
-            time.sleep(0.2)
-            while title.strip() == "":
-                print("You haven't entered anything.")
-                title = input("Enter the title of the video: ")
-            platform = input("Which platform is this going on?: ")
-            time.sleep(0.2)
-            while platform.strip() == "":
-                print("You haven't entered anything.")
-                platform = input("Which platform is this going on?: ")
-            content_category = input("What category does it belong to: ")
-            time.sleep(0.2)
-            while content_category.strip() == "":
-                print("You haven't entered anything.")
-                content_category = input("Enter the content category: ")       
-            content_status = input("What stage are you in creating this:\n'I' if it's still an Idea.\n'L' if it's still in Planning.\n'E' if it's being Edited.\n'R' if it's Ready to be posted.\n'P' if it's been Posted.\n: ")
-            while content_status.upper() not in ["I","L","E","R","P"]:
-                print("Error: Choose one of the given options and try again.")
-                content_status = input("What stage are you in creating this:\n'I' if it's still an Idea.\n'L' if it's still in Planning.\n'E' if it's being Edited.\n'R' if it's Ready to be posted.\n'P' if it's been Posted.\n: ")
-            if content_status.upper() == "I":
-                content_status = "Idea"
-            elif content_status.upper() == "L":
-                content_status = "Planning"
-            elif content_status.upper() == "E":
-                content_status = "Editing"
-            elif content_status.upper() == "R":
-                content_status = "Ready"
-            else:
-                content_status = "Published"
-            time.sleep(1)
-            print("File created successfully!")
-            session = True
-            folder_info = {
-            "Title": title.title(),
-            "Platform": platform.title(),
-            "Content category": content_category.title(),
-            "Content status": content_status.title()
-            }
-            if folders[0] == {}:
-                folders[0] = [folder_info]
-                print("File has been saved in 1st slot.")
-            elif folders[1] == {}:
-                folders[1] = [folder_info]
-                print("File has been saved in 2nd slot.")
-            elif folders[2] == {}:
-                folders[2] = [folder_info]
-                print("File has been saved in 3rd slot.")
-                folders_lenght += 1
+print(header)
+while tries < 4:
+    passcode = input("\nEnter your four digit passcode: ")
+    while passcode != str(password):
+        print("Wrong passcode, Try again.")
+        tries += 1
+        if tries == 3:
+            print("Maximum tries reached, Try again later.")
             break
         else:
-            print("Max number of folder reached. Press 4 to delete some and create space: ")
-  
-    elif option == 2:
-        if session:
-            folder_query = input("Select the file you would like to view (1,2,3):")
-            while folder_query.isdigit() or int(folder_query) >= 1 or int(folder_query) <= 3:
-                if int(folder_query) == 1:
-                    folders += [folder_info]
-                    print(f"""
-                    {"-" * 53}
-                                    File 1 Details
-                    {"-" * 53}
-                    {"Title:", folders[0]["Title"]}
-                    {"Platform:", folders[0]["Platform"]}
-                    {"Content Category:", folders[0]["Content category"]}
-                    {"Content Status:", folders[0]["Content status"]}
-                    {"-" * 53}
-                                    File 1 Details
-                    {"-" * 53}""")
-                    
-                    break
-                elif int(folder_query) == 2:
-                    folders += [folder_info]
-                    print(f"""
-                    {"-" * 53}
-                                    File 2 Details
-                    {"-" * 53}
-                    {"Title:", folders[1]["Title"]}
-                    {"Platform:", folders[1]["Platform"]}
-                    {"Content Category:", folders[1]["Content category"]}
-                    {"Content Status:", folders[1]["Content status"]}
-                    {"-" * 53}
-                                    File 2 Details
-                    {"-" * 53}""")
-                    break
-                elif int(folder_query) == 3:
-                    folders += [folder_info]
-                    print(f"""
-                    {"-" * 53}
-                                    File 3 Details
-                    {"-" * 53}
-                    {"Title:", folders[2]["Title"]}
-                    {"Platform:", folders[2]["Platform"]}
-                    {"Content Category:", folders[2]["Content category"]}
-                    {"Content Status:", folders[2]["Content status"]}
-                    {"-" * 53}
-                                    File 3 Details
-                    {"-" * 53}""")
-                    break
-            else:
-                print("Invalid input: Try again.")
-                folder_query = input("Select the file you would like to view (1,2,3):")
-        else:
-            print("No active file: Create a file to view (1).")
-
-    elif option == 3:
-        if session:
-            query_1 = input("This will overwrite any selected file. Do you want to proceed? 'Y'/'N': ")
-            while query_1.upper() not in ["Y","N"]:
-                print("Invalid input: Select either 'Y' or 'N': ")
-                query_1 = input("This will overwrite any selected file. Do you want to proceed? 'Y'/'N': ")
-            if query_1.upper() == "Y":
-                query_3 = input("Which file would you like to modify: (1,2,3)")
-                while not query_3.isdigit() or int(query_3) < 1 or int(query_3) > 3:
-                    print("Error: Select the file you would like to modify.")
-                    query_3 = input("Which file would you like to modify: (1,2,3)")
-                    
-                if int(query_3) == 1:
-                    print("Modifying file 1...")
-                    title = input("Enter the title of the video: ")
-                    time.sleep(0.2)
-                    while title.strip() == "":
-                        print("You haven't entered anything.")
-                        title = input("Enter the title of the video: ")
-                    platform = input("Which platform is this going on?: ")
-                    time.sleep(0.2)
-                    while platform.strip() == "":
-                            print("You haven't entered anything.")
-                            platform = input("Which platform is this going on?: ")
-                    content_category = input("What category does it belong to: ")
-                    time.sleep(0.2)
-                    while content_category.strip() == "":
-                        print("You haven't entered anything.")
-                        content_category = input("Enter the content category: ")       
-                    content_status = input("What stage are you in creating this:\n'I' if it's still an Idea.\n'L' if it's still in Planning.\n'E' if it's being Edited.\n'R' if it's Ready to be posted.\n'P' if it's been Posted.\n: ")
-                    while content_status.upper() not in ["I","L","E","R","P"]:
-                        print("Error: Choose one of the given options and try again.")
-                        content_status = input("What stage are you in creating this:\n'I' if it's still an Idea.\n'L' if it's still in Planning.\n'E' if it's being Edited.\n'R' if it's Ready to be posted.\n'P' if it's been Posted.\n: ")
-                    if content_status.upper() == "I":
-                        content_status = "Idea"
-                    elif content_status.upper() == "L":
-                        content_status = "Planning"
-                    elif content_status.upper() == "E":
-                        content_status = "Editing"
-                    elif content_status.upper() == "R":
-                        content_status = "Ready"
-                    else:
-                        content_status = "Published"
-                        time.sleep(1)
-                    folders[0]["Title"] = title.title()
-                    folders[0]["Platform"] = platform.title()
-                    folders[0]["Content category"] = content_category.title()
-                    folders[0]["Content status"] = content_status.title()
-                    folders_lenght = folders_lenght
-                    time.sleep(1)
-                    print("File 1 modified successfully!")
-                    
-                if int(query_3) == 2:
-                    print("Modifying file 2...")
-                    title = input("Enter the title of the video: ")
-                    time.sleep(0.2)
-                    while title.strip() == "":
-                        print("You haven't entered anything.")
-                        title = input("Enter the title of the video: ")
-                    platform = input("Which platform is this going on?: ")
-                    time.sleep(0.2)
-                    while platform.strip() == "":
-                            print("You haven't entered anything.")
-                            platform = input("Which platform is this going on?: ")
-                    content_category = input("What category does it belong to: ")
-                    time.sleep(0.2)
-                    while content_category.strip() == "":
-                        print("You haven't entered anything.")
-                        content_category = input("Enter the content category: ")       
-                    content_status = input("What stage are you in creating this:\n'I' if it's still an Idea.\n'L' if it's still in Planning.\n'E' if it's being Edited.\n'R' if it's Ready to be posted.\n'P' if it's been Posted.\n: ")
-                    while content_status.upper() not in ["I","L","E","R","P"]:
-                        print("Error: Choose one of the given options and try again.")
-                        content_status = input("What stage are you in creating this:\n'I' if it's still an Idea.\n'L' if it's still in Planning.\n'E' if it's being Edited.\n'R' if it's Ready to be posted.\n'P' if it's been Posted.\n: ")
-                    if content_status.upper() == "I":
-                        content_status = "Idea"
-                    elif content_status.upper() == "L":
-                        content_status = "Planning"
-                    elif content_status.upper() == "E":
-                        content_status = "Editing"
-                    elif content_status.upper() == "R":
-                        content_status = "Ready"
-                    else:
-                        content_status = "Published"
-                        time.sleep(1)
-
-                    folders[1]["Title"] = title.title()
-                    folders[1]["Platform"] = platform.title()
-                    folders[1]["Content category"] = content_category.title()
-                    folders[1]["Content status"] = content_status.title()
-                    folders_lenght = folders_lenght
-                    time.sleep(1)
-                    print("File 2 modified successfully!")
-                
-                else:
-                    print("Modifying file 3...")
-                    title = input("Enter the title of the video: ")
-                    time.sleep(0.2)
-                    while title.strip() == "":
-                        print("You haven't entered anything.")
-                        title = input("Enter the title of the video: ")
-                    platform = input("Which platform is this going on?: ")
-                    time.sleep(0.2)
-                    while platform.strip() == "":
-                            print("You haven't entered anything.")
-                            platform = input("Which platform is this going on?: ")
-                    content_category = input("What category does it belong to: ")
-                    time.sleep(0.2)
-                    while content_category.strip() == "":
-                        print("You haven't entered anything.")
-                        content_category = input("Enter the content category: ")       
-                    content_status = input("What stage are you in creating this:\n'I' if it's still an Idea.\n'L' if it's still in Planning.\n'E' if it's being Edited.\n'R' if it's Ready to be posted.\n'P' if it's been Posted.\n: ")
-                    while content_status.upper() not in ["I","L","E","R","P"]:
-                        print("Error: Choose one of the given options and try again.")
-                        content_status = input("What stage are you in creating this:\n'I' if it's still an Idea.\n'L' if it's still in Planning.\n'E' if it's being Edited.\n'R' if it's Ready to be posted.\n'P' if it's been Posted.\n: ")
-                    if content_status.upper() == "I":
-                        content_status = "Idea"
-                    elif content_status.upper() == "L":
-                        content_status = "Planning"
-                    elif content_status.upper() == "E":
-                        content_status = "Editing"
-                    elif content_status.upper() == "R":
-                        content_status = "Ready"
-                    else:
-                        content_status = "Published"
-                        time.sleep(1)
-                    
-                    session = True
-                    folders[2]["Title"] = title.title()
-                    folders[2]["Platform"] = platform.title()
-                    folders[2]["Content category"] = content_category.title()
-                    folders[2]["Content status"] = content_status.title()
-                    folders_lenght = folders_lenght
-                    time.sleep(1)
-                    print("File modified successfully!")
-        else:
-            print("You need to create a file before modification.")
+            passcode = input("Enter your four digit passcode: ")
+    
+    while passcode == str(password):
+        print(menu)
+        time.sleep(1)
         
-    elif option == 4:
-        if session:
-            print("This will delete a selected file.")
-            query_2 = input("Choose folder to delete (1,2,3): ")
-            while not query_2.isdigit() or int(query_2) < 1 or int(query_2) > 3:
-                print("Invalid selection: (1,2,3)")
-                query_2 = input("Choose folder to delete (1,2,3): ")
+        selection = input("Select an option to continue: ")
+        while not selection.isnumeric() or (int(selection) < 1 or int(selection) > 5):
+            print("Invalid input.")
+            selection = input("Select an option to continue: ")
+        
+        if int(selection) == 1:
+            if balance == 0:
+                print(f"You are currently broke, I'm afraid.")
+                time.sleep(0.5)
+                print(f"Balance: ${balance}")
+                time.sleep(1)
+            else:    
+                print(f"Your current account balance is ${balance:,.2f}")
+                time.sleep(1)
+            
+        elif int(selection) == 2:
+            print("Deposit money...")
+            time.sleep(0.5)
+            deposit = input("How much would you like to deposit: ")
+            while not deposit.replace(".","",1).isnumeric() or float(deposit) <= 0 or deposit.startswith("."):
+                time.sleep(0.2)
+                print("Invalid input: You can't deposit anything less than $1.")
+                time.sleep(0.2)
+                deposit = input("How much would you like to deposit: ")
             else:
-                if int(query_2) == 1:
-                    folders += [folder_info]
-                    print("File 1 deleted.")
-                    folders_lenght = folders_lenght - 1
-                    folders[0] = {}
-                    
-                elif int(query_2) == 2:
-                    folders += [folder_info]
-                    print("File 2 deleted.")
-                    folders_lenght = folders_lenght - 1
-                    folders[1] = {}
-                    
+                balance += float(deposit)
+                dremark = f"You deposited ${float(deposit):,.2f}."
+                transaction_history.append(dremark)
+                print(f"You just deposited ${float(deposit):,.2f}\nYour new balance is {float(balance):,.2f}")
+                time.sleep(1)
+
+        elif int(selection) == 3:
+            print("Withdraw money...")
+            time.sleep(0.5)
+            if balance <= 0:
+                print("You're apparently broke, I'm afraid.")
+                time.sleep(0.5)
+                print("You can get a job and deposit money :)")
+                time.sleep(1)
+            else:
+                withdraw = input("How much would you like to withdraw: ")
+                while not withdraw.replace(".","",1).isnumeric() or (float(withdraw) <= 0 or float(withdraw) > balance) or withdraw.startswith("."):
+                    time.sleep(0.2)
+                    print("Invalid input: You can't withdraw an amount you don't have or an amount less than or equal to zero")
+                    time.sleep(0.2)
+                    withdraw = input("How much would you like to withdraw: ")
                 else:
-                    folders += [folder_info]
-                    print("File 3 deleted.")
-                    folders_lenght = folders_lenght - 1
-                    folders[2] = {}
+                    balance -= float(withdraw)
+                    wremark = f"You withdrew ${float(withdraw):,.2f}."
+                    transaction_history.append(wremark)
+                    print(f"You just withdrew ${float(withdraw):,.2f}\nYour new balance is ${float(balance):,.2f}")
+                    time.sleep(1)
+         
+        elif int(selection) == 4:
+            print("View Transactions...")
+            time.sleep(0.5)
+            if transaction_history != []:
+                for i, transaction in enumerate(transaction_history, start=1):
+                    print(f"{i}. {transaction}")
+                print()
+            else:
+                print("You haven't made any transactions.")
+        
         else:
-            print("No file was created.")
-
-    else:
-        print("Goodbye: See you again. ")
-        print("Closing application...")
-        for x in range(3,0,-1):
-            time.sleep(1)
-            print(x)
-        print("Closed.")    
-        break
-    
-    
-# title = None
-# platform = None
-# content_category = None
-# content_status = None
-
-# file_info = {}
+            print("Thank you for banking with us")
+            break
+    break
