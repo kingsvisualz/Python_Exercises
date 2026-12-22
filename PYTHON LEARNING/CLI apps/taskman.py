@@ -114,7 +114,7 @@ while True:
             task_title = input("Enter title: ")
 
         if not task_title.endswith("."):
-            task_title += "."
+            task_title = task_title.lstrip().rstrip() + "."
 
         task_deadline = input("Enter deadline: ")
         while task_deadline.strip() == "":
@@ -133,9 +133,9 @@ while True:
             task_deadline = "Next year."
         else:
             if not task_deadline.endswith("."):
-                task_deadline += "."
+                task_deadline = task_deadline.lstrip().rstrip() + "."
             else:
-                task_deadline = task_deadline
+                task_deadline = task_deadline.lstrip().rstrip()
 
         task_status = "Pending"
         print()
