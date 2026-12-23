@@ -4,13 +4,9 @@ day = ""
 month = ""
 year = ""
 
-# num = 0
-# end = len(tasks)
-
-
 menu = """1. Create new task
 2. View tasks
-3. Change task status
+3. Modify task status
 4. View completed and pending tasks.
 5. Exit application"""
 
@@ -166,7 +162,6 @@ while True:
                 print(f"Task Status: {tasks[0]["Task Status"]}\n")
                 
             else:
-
                 view = input(f"Select a task to view (1 - {end} or 'A' for all): ")
 
                 while True:
