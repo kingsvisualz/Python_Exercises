@@ -4,7 +4,6 @@ tasks = []
 active_tasks = False
 cre_tasks = 0
 
-
 todays_date = date.today()
 today = [todays_date.year, todays_date.month, todays_date.day]
 
