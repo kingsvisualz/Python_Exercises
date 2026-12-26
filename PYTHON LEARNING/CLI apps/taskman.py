@@ -111,11 +111,11 @@ while True:
             else:
                 passes += 1
 
-            if (len(str(year)) == 2 and ((year + 2000) < 2026)) or str(year) == "00":
+            if (len(str(year)) == 2 and ((year + 2000) < todays_date.year)) or str(year) == "00":
                 time.sleep(0.2)
                 print("You can't select a year in the past.")
                 passes -= 1
-            elif (len(str(year)) == 4 and year < 2026) or str(year) == "0000":
+            elif (len(str(year)) == 4 and year < todays_date.year) or str(year) == "0000":
                 time.sleep(0.2)
                 print("You can't select a year in the past.")
                 passes -= 1
@@ -128,7 +128,7 @@ while True:
             else:
                 passes += 1
 
-            if year == 2026 and month < 12:
+            if year == todays_date.year and month < todays_date.month:
                 time.sleep(0.2)
                 print("You can't select a month in the past.")
                 passes -= 1
@@ -269,7 +269,6 @@ while True:
                     task_deadline = tasks[sec - 1]["Task Deadline"]
                 else:
                     while True:
-                        print()
                         time.sleep(0.3)
 
                         while True:
@@ -334,11 +333,11 @@ while True:
                         else:
                             passes += 1
 
-                        if (len(str(year)) == 2 and ((year + 2000) < 2026)) or str(year) == "00":
+                        if (len(str(year)) == 2 and ((year + 2000) < todays_date.year)) or str(year) == "00":
                             time.sleep(0.2)
                             print("You can't select a year in the past.")
                             passes -= 1
-                        elif (len(str(year)) == 4 and year < 2026) or str(year) == "0000":
+                        elif (len(str(year)) == 4 and year < todays_date.year) or str(year) == "0000":
                             time.sleep(0.2)
                             print("You can't select a year in the past.")
                             passes -= 1
@@ -351,7 +350,7 @@ while True:
                         else:
                             passes += 1
 
-                        if year == 2026 and month < 12:
+                        if year == todays_date.year and month < todays_date.month:
                             time.sleep(0.2)
                             print("You can't select a month in the past.")
                             passes -= 1
@@ -392,7 +391,6 @@ while True:
                         else:
                             time.sleep(0.2)
                             print("Lets try that again, Shall we?\n")
-                            task_deadline = input("Enter deadline date(e.g. 31/12/26): ")
 
                 task_status = input("Enter the status ('C' for completed) or ('P' for pending): ").upper()
 
@@ -447,8 +445,8 @@ while True:
                     task_deadline = tasks[sec - 1]["Task Deadline"]
                 else:
                     while True:
-                        print()
                         time.sleep(0.3)
+                        print()
 
                         while True:
 
@@ -512,11 +510,11 @@ while True:
                         else:
                             passes += 1
 
-                        if (len(str(year)) == 2 and ((year + 2000) < 2026)) or str(year) == "00":
+                        if (len(str(year)) == 2 and ((year + 2000) < todays_date.year)) or str(year) == "00":
                             time.sleep(0.2)
                             print("You can't select a year in the past.")
                             passes -= 1
-                        elif (len(str(year)) == 4 and year < 2026) or str(year) == "0000":
+                        elif (len(str(year)) == 4 and year < todays_date.year) or str(year) == "0000":
                             time.sleep(0.2)
                             print("You can't select a year in the past.")
                             passes -= 1
@@ -529,7 +527,7 @@ while True:
                         else:
                             passes += 1
 
-                        if year == 2026 and month < 12:
+                        if year == todays_date.year and month < todays_date.month:
                             time.sleep(0.2)
                             print("You can't select a month in the past.")
                             passes -= 1
@@ -570,7 +568,6 @@ while True:
                         else:
                             time.sleep(0.2)
                             print("Lets try that again, Shall we?\n")
-                            task_deadline = input("Enter deadline date(e.g. 31/12/26): ")
 
                 task_status = input("Enter the status ('C' for completed) or ('P' for pending): ").upper()
 
@@ -700,7 +697,7 @@ while True:
                     else:
                         print("\nAll Tasks have been deleted.\n")
                         tasks.clear()
-                        active_tasks = True
+                        active_tasks = False
                 else:
                     print("\nCool decision.\n")
         else:
