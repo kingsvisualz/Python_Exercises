@@ -1,0 +1,109 @@
+START
+
+WHILE TRUE:
+
+    INPUT option (menu number)
+    WHILE option < 1 OR option > menu range OR option is not numeric:
+        DISPLAY "INPUT ERROR"
+        INPUT option (menu number)
+    ENDWHILE
+    SET option TO INTEGER(option)
+
+    IF option IS 1:
+        CREATE A TASK
+        INPUT task name
+        INPUT status
+        INPUT deadline (OPTIONAL)
+        SAVE task IN tasks list
+        SET task_status TO PENDING
+        SET active_task TO TRUE
+
+    ELSE IF option IS 2:
+        IF active_task IS TRUE:
+            INPUT view (SELECT TASK TO VIEW: 1, 2, 3, OR A FOR ALL)
+            WHILE UPPERCASE(view) IS NOT IN [1, 2, 3, A]:
+                DISPLAY "Invalid input"
+                INPUT view (SELECT TASK TO VIEW: 1, 2, 3, OR A FOR ALL)
+            ENDWHILE
+
+            IF view IS A:
+                DISPLAY TASK 1
+                DISPLAY DIVIDER
+                DISPLAY TASK 2
+                DISPLAY DIVIDER
+                DISPLAY TASK 3
+            ELSE IF view IS 1:
+                DISPLAY TASK 1
+            ELSE IF view IS 2:
+                DISPLAY TASK 2
+            ELSE:
+                DISPLAY TASK 3
+            ENDIF
+        ELSE:
+            DISPLAY "YOU HAVE NOT CREATED ANY TASKS"
+        ENDIF
+
+    ELSE IF option IS 3:
+        IF active_task IS TRUE:
+            INPUT status_changer (SELECT TASK TO COMPLETE: 1, 2, 3)
+            WHILE status_changer IS NOT NUMERIC OR status_changer < 1 OR status_changer > 3:
+                DISPLAY "Invalid input"
+                INPUT status_changer (SELECT TASK TO COMPLETE: 1, 2, 3)
+            ENDWHILE
+
+            IF status_changer IS 1:
+                SET TASKS[0] task_status TO COMPLETED
+            ELSE IF status_changer IS 2:
+                SET TASKS[1] task_status TO COMPLETED
+            ELSE:
+                SET TASKS[2] task_status TO COMPLETED
+            ENDIF
+        ELSE:
+            DISPLAY "YOU HAVE NOT CREATED ANY TASKS"
+        ENDIF
+
+    ELSE IF option IS 4:
+        FOR EACH task IN TASKS:
+            IF task_status IS PENDING:
+                DISPLAY "PENDING TASKS" followed by a new line and task
+            ELSE:
+                CONTINUE
+            ENDIF
+        ENDFOR
+
+        FOR EACH task IN TASKS:
+            IF task_status IS COMPLETED:
+                DISPLAY "COMPLETED TASKS" followed by a new line and task
+            ELSE:
+                CONTINUE
+            ENDIF
+        ENDFOR
+    ENDIF
+
+ENDWHILE
+
+END
+
+# Project: Personal Task Tracker
+
+# Build a console application that allows a user to:
+# - Add a task.
+# - View all saved tasks.
+# - Mark a task as completed.
+# - View the number of completed and pending tasks.
+# - Exit the application.
+
+# There are some restrictions:
+# 1. Don't use classes.
+# 2. Don't use external libraries.
+# 3. Don't copy an existing implementation.
+# 4. Use concepts you've already learned.
+# 5. Don't worry about making the interface beautiful.
+# But don't start coding yet.
+
+# Write down:
+# - What information each task should contain.
+# - What data structures you think you'll need.
+# - What the menu should look like.
+# - How you think each operation should work.
+
