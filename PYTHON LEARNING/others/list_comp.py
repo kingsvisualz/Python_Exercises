@@ -78,32 +78,32 @@
 # vip_cashback = {transaction["tx_id"]: transaction["amount"] * 0.05 for transaction in transactions if transaction["status"] == "success" and transaction["amount"] >= 10_000}
 # print(vip_cashback)
 
-customers = [
-    {
-        "name": "Ada",
-        "vip": True,
-        "orders": [
-            {"item": "Bole & Fish", "price": 4500, "delivered": True},
-            {"item": "Chapman", "price": 1500, "delivered": True}
-        ]
-    },
-    {
-        "name": "Tunde",
-        "vip": False,
-        "orders": [
-            {"item": "Jollof Rice", "price": 2500, "delivered": False}
-        ]
-    },
-    {
-        "name": "Chidi",
-        "vip": True,
-        "orders": [
-            {"item": "Pepper Soup", "price": 3000, "delivered": True},
-            {"item": "Bole & Fish", "price": 4500, "delivered": True},
-            {"item": "Malt", "price": 800, "delivered": False}
-        ]
-    }
-]
+# customers = [
+#     {
+#         "name": "Ada",
+#         "vip": True,
+#         "orders": [
+#             {"item": "Bole & Fish", "price": 4500, "delivered": True},
+#             {"item": "Chapman", "price": 1500, "delivered": True}
+#         ]
+#     },
+#     {
+#         "name": "Tunde",
+#         "vip": False,
+#         "orders": [
+#             {"item": "Jollof Rice", "price": 2500, "delivered": False}
+#         ]
+#     },
+#     {
+#         "name": "Chidi",
+#         "vip": True,
+#         "orders": [
+#             {"item": "Pepper Soup", "price": 3000, "delivered": True},
+#             {"item": "Bole & Fish", "price": 4500, "delivered": True},
+#             {"item": "Malt", "price": 800, "delivered": False}
+#         ]
+#     }
+# ]
 
 
 # Question 1 (Nested List Comprehension — Flattening):
@@ -118,11 +118,29 @@ customers = [
 # Create a dictionary called customer_totals mapping name: total_spent for all customers, where total_spent is the sum of "price" for all their "delivered": True orders. (Hint: You can put a list comprehension inside sum([...]) as the dictionary value!)
 # (Expected output: {'Ada': 6000, 'Tunde': 0, 'Chidi': 7500})
 
-all_delivered_items = [order["item"] for customer in customers for order in customer["orders"] if order["delivered"]]
-print(all_delivered_items)
+# all_delivered_items = [order["item"] for customer in customers for order in customer["orders"] if order["delivered"]]
+# print(all_delivered_items)
 
-unique_vip_dishes = {order["item"] for customer in customers for order in customer["orders"] if customer["vip"]}
-print(unique_vip_dishes)
+# unique_vip_dishes = {order["item"] for customer in customers for order in customer["orders"] if customer["vip"]}
+# print(unique_vip_dishes)
 
-customer_totals = {customer["name"]: sum(order["price"]) for customer in customers for order in customer["orders"] if order["delivered"]}
-print(customer_totals)
+# customer_totals = {customer["name"]: sum(order["price"] for order in customer["orders"] if order["delivered"]) for customer in customers }
+# print(customer_totals)
+
+payments = [
+    {"id": "TX-01", "amount": "5000"},
+    {"id": "TX-02", "amount": "invalid"},
+    {"id": "TX-03"},
+    {"id": "TX-04", "amount": "12000"}
+]
+
+for payment in payments:
+    try:
+        payment = int(payment["amount"])
+        print(f"{payment} conversion to integer successful.")
+    except ValueError:
+        print("There's no phone number there.")
+    except KeyError:
+        print("Bro there's no amount key.")
+    finally:
+        print("Done")
