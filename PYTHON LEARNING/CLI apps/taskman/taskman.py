@@ -1,4 +1,6 @@
-import time; from datetime import date 
+import time; from datetime import date; import json
+
+file_path = r"/home/cosark/Desktop/kingsvisualzpython/PYTHON_EXERCISES/PYTHON LEARNING/CLI apps/taskman/tasks.json"
 
 tasks = []
 active_tasks = False
@@ -10,6 +12,23 @@ today = [todays_date.year, todays_date.month, todays_date.day]
 day = ""
 month = ""
 year = ""
+
+try:
+    with open(file_path, "r") as file:
+        tasks = json.load(file)
+        active_tasks = True if len(tasks) >= 1 else False
+        cre_tasks = len(tasks)
+except (FileNotFoundError, json.JSONDecodeError):
+    tasks = []
+    active_tasks = False
+    cre_tasks = 0
+
+    todays_date = date.today()
+    today = [todays_date.year, todays_date.month, todays_date.day]
+
+    day = ""
+    month = ""
+    year = ""
 
 menu = """1. Create new task
 2. View tasks
@@ -171,7 +190,6 @@ while True:
                 print("Lets try that again, Shall we?\n")
             
         task_status = "Pending"
-        print()
 
         task_information = {
     "Task Title" : task_title,
@@ -181,6 +199,8 @@ while True:
 
         tasks.append(task_information)
         cre_tasks += 1
+        with open(file_path, "w") as file:
+            json.dump(tasks, file, indent=3)
         print("New task has been created :)")
         time.sleep(0.3)
         if cre_tasks >= 3:
@@ -231,8 +251,9 @@ while True:
                         print(f"Task Status: {tasks[num - 1]["Task Status"]}\n")
                 else:
                     num = 1
+                    print()
                     for task in tasks:
-                        print(f"\nTask {num}")
+                        print(f"Task {num}")
                         time.sleep(0.3)
                         print(f"Task Title: {tasks[num - 1]["Task Title"]}")
                         time.sleep(0.3)
@@ -413,6 +434,8 @@ while True:
                 }
 
                 tasks[sec - 1] = task_information
+                with open(file_path, "w") as file:
+                    json.dump(tasks, file, indent=3)
                 cre_tasks += 1
                 print(f"Task {sec} has been modified :)")
                 time.sleep(0.3)
@@ -590,6 +613,8 @@ while True:
                 }
 
                 tasks[sec - 1] = task_information
+                with open(file_path, "w") as file:
+                    json.dump(tasks, file, indent=3)
                 cre_tasks += 1
                 print(f"Task {sec} has been modified :)")
                 time.sleep(0.3)
@@ -615,7 +640,7 @@ while True:
                 time.sleep(0.3)
                 print(f"Task Deadline: {tasks[num - 1]["Task Deadline"]}")
                 time.sleep(0.3)
-                print(f"Task Status: {tasks[num - 1]["Task Status"]}\n")
+                print(f"Task Status: {tasks[num - 1]["Task Status"]}")
                 num += 1
 
             num = 1
@@ -652,6 +677,8 @@ while True:
                     num = 1
                     print(f"\nTask {num} has been deleted.\n")
                     tasks.pop(num - 1)
+                    with open(file_path, "w") as file:
+                        json.dump(tasks, file, indent=3)
                     if len(tasks) < 1:
                         active_tasks = False
                     else:
@@ -690,6 +717,8 @@ while True:
                         if len(tasks) >= num and isinstance(num,int):
                             print(f"\nTask {num} has been deleted.\n")
                             tasks.pop(num - 1)
+                        with open(file_path, "w") as file:
+                            json.dump(tasks, file, indent=3)
                             if len(tasks) < 1:
                                 active_tasks = False
                             else:
@@ -697,6 +726,8 @@ while True:
                     else:
                         print("\nAll Tasks have been deleted.\n")
                         tasks.clear()
+                        with open(file_path, "w") as file:
+                            json.dump(tasks, file, indent=3)
                         active_tasks = False
                 else:
                     print("\nCool decision.\n")
@@ -713,6 +744,8 @@ while True:
                 for bar in bars:
                     time.sleep(0.6)
                     print(bar, end= "")
+                with open(file_path, "w") as file:
+                    json.dump(tasks, file, indent=3)
                 break
             else:
                 print("Good choice.\n\n")
@@ -724,6 +757,8 @@ while True:
             for bar in bars:
                 time.sleep(0.1)
                 print(bar, end= "")
+            with open(file_path, "w") as file:
+                json.dump(tasks, file, indent=3)
             break
 
         else:
@@ -733,4 +768,6 @@ while True:
             for bar in bars:
                 time.sleep(0.3)
                 print(bar, end= "")
+            with open(file_path, "w") as file:
+                json.dump(tasks, file, indent=3)
             break
