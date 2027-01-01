@@ -7,7 +7,18 @@ import json
 
 path = "/home/cosark/Desktop/kingsvisualzpython/PYTHON_EXERCISES/ussd app/ mtn_sim.json"
 header = "MTN Nigeria || 5G LTE".center(45)
-bar = "===============================".center(45)
+bar = "======================="
+data_menu = [
+    "1. Daily Plans",
+    "2. Weekly Plans",
+    "3. Monthly Plans",
+    "0. Back / Cancel"
+]
+
+plans = [
+    {"Daily Plans": [{"100MB": 100}, {"1GB": 350}]},
+    {"Weekly Plans": [{"5GB": 500}, {"6GB": 1500}]},
+    {"Monthly Plans": [{"3GB": 1200}, {"10GB": 3000}]}]
 
 info = [
     {"phone numer": "0812_345_6789"},
@@ -27,7 +38,6 @@ pins = [
 try:
     with open(path, "r") as file:
         info = json.load(file)
-
 except json.JSONDecodeError, FileNotFoundError:
     info = [
     {"phone numer": "0812_345_6789"},
@@ -113,7 +123,23 @@ try:
             else:
                 print("Pin doesn't exist")
                 break
-        
+
+        elif prompt == 312:
+            print(data_menu)
+            while True:
+                option = input("Dial a prompt to continue (0 to exit): ")
+                if not option.isdecimal() and option not in [1,2,3,0]:
+                    print("Invalid Input.")
+                else:
+                    if int(option) == 1:
+                        
+                    elif int(option) == 2:
+
+                    elif int(option) == 3:
+
+                    else:
+                        print("Connection problem or Invalid MMI code")
+
         else:
             print("Invalid USSD code. Dial *310# for balance or *311*PIN# to recharge.")
 
