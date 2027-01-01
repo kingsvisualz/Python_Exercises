@@ -58,7 +58,6 @@ except json.JSONDecodeError, FileNotFoundError:
 
 header = "MTN Nigeria || 5G LTE".center(45)
 bar = "===============================".center(45)
-brea = None
 
 try:
     print(header)
@@ -101,32 +100,35 @@ try:
                 amount = 0
             else:
                 print("Pin has been used.")
-                brea = True
+                break
 
-            if brea == False:
-                for items in pins:
-                    if brea == True:
-                        continue
-                    else:
-                        for item in list(items.values()):
-                            if brea == True:
-                                continue
-                            else:
-                                if prompt in item:
-                                    amount = (list(items.keys())).pop()
-                                    items[amount].remove(prompt)
-                                    info[4]["used pins"].append(prompt)
+            rand = [pin for items in pins for item in list(items.values()) for pin in item]
+            tried = None
 
-                                    print(f"Recharge successful of ₦{amount}.")
-                                    info[1]["airtime"] += float(amount)
-                                    brea = True
-                                    break
-                        # else:
-                    #     continue
-                        # print(f"*311* {prompt} #")
-                        # print("Pin doesn't exist.")
+            if prompt in rand:
+                if tried == True:
+                    continue
+                else:
+                    for items in pins:
+                        if tried == True:
+                            continue
+                        else:
+                            for item in list(items.values()):
+                                if tried == True:
+                                    continue
+                                else:
+                                    if prompt in item:
+                                        amount = (list(items.keys())).pop()
+                                        items[amount].remove(prompt)
+                                        info[4]["used pins"].append(prompt)
 
-
+                                        print(f"Recharge successful of ₦{amount}.")
+                                        info[1]["airtime"] += float(amount)
+                                        tried = True
+                                        break
+            else:
+                print("Pin doesn't exist")
+                break
         else:
             print("Connection problem or invald MMI code.")
             break
