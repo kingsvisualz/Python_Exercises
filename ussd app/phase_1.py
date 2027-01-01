@@ -33,7 +33,7 @@ info = [
     {"airtime": 0.0},
     {"data": 0},
     {"borrowed airtime": 0.0},
-    {"used pins": []}
+    {"used pins": [15161512646981237]}
     ]
 
 pins = [
@@ -58,6 +58,7 @@ except json.JSONDecodeError, FileNotFoundError:
 
 header = "MTN Nigeria || 5G LTE".center(45)
 bar = "===============================".center(45)
+brea = None
 
 try:
     print(header)
@@ -98,23 +99,33 @@ try:
         elif len(str(prompt)) == 17:
             if prompt not in info[4]["used pins"]:
                 amount = 0
-
-                for items in pins:
-                    for item in list(items.values()):
-                        if prompt in item:
-                            val = list(items.keys())
-                            amount = val.pop()
-                            info[4]["used pins"] += pins.pop()
-
-                            print(f"Recharge successful of ₦{amount}.")
-                            info[1]["airtime"] += float(amount)
-                            break
-                        else:
-                            print(f"*311* {prompt} #")
-                            print("Pin doesn't exist.")
-
             else:
                 print("Pin has been used.")
+                brea = True
+
+            if brea == False:
+                for items in pins:
+                    if brea == True:
+                        continue
+                    else:
+                        for item in list(items.values()):
+                            if brea == True:
+                                continue
+                            else:
+                                if prompt in item:
+                                    amount = (list(items.keys())).pop()
+                                    items[amount].remove(prompt)
+                                    info[4]["used pins"].append(prompt)
+
+                                    print(f"Recharge successful of ₦{amount}.")
+                                    info[1]["airtime"] += float(amount)
+                                    brea = True
+                                    break
+                        # else:
+                    #     continue
+                        # print(f"*311* {prompt} #")
+                        # print("Pin doesn't exist.")
+
 
         else:
             print("Connection problem or invald MMI code.")
