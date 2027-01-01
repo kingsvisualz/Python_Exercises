@@ -122,16 +122,16 @@ try:
                                         items[amount].remove(prompt)
                                         info[4]["used pins"].append(prompt)
 
-                                        print(f"Recharge successful of ₦{amount}.")
+                                        print(f"Recharge of ₦{amount} was successful. New balance is {info[1]["airtime"]}")
                                         info[1]["airtime"] += float(amount)
                                         tried = True
                                         break
             else:
                 print("Pin doesn't exist")
                 break
+        
         else:
-            print("Connection problem or invald MMI code.")
-            break
+            print("Invalid USSD code. Dial *310# for balance or *311*PIN# to recharge.")
 
 except KeyboardInterrupt, SystemExit:
     print("Application wasn't shut down properly.")
