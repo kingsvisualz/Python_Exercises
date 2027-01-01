@@ -1,13 +1,12 @@
-
-# Phase 1 Goal: Core SIM State, Dialer Screen & Airtime Management (*310# & *311*PIN#)
-
-# By the end of Phase 1, your app should boot up like an MTN phone dialer, remember your airtime balance in a JSON file, let you recharge with a voucher PIN, and check your balance.
-
 import json
 
 path = "/home/cosark/Desktop/kingsvisualzpython/PYTHON_EXERCISES/ussd app/ mtn_sim.json"
 header = "MTN Nigeria || 5G LTE".center(45)
-bar = "======================="
+bar = "============================".center(45)
+end = 0
+v = 0
+x = 0
+
 data_menu = [
     "1. Daily Plans",
     "2. Weekly Plans",
@@ -16,16 +15,17 @@ data_menu = [
 ]
 
 plans = [
-    {"Daily Plans": [{"100MB": 100}, {"1GB": 350}]},
+    {"Daily Plans": [{"110MB": 100}, {"250MB": 200}, {"500MB": 350}, {"1GB": 500}, {"2.5GB": 750}, {"3.5GB": 1000}, {"20MB WhatsApp": 25}]},
     {"Weekly Plans": [{"5GB": 500}, {"6GB": 1500}]},
-    {"Monthly Plans": [{"3GB": 1200}, {"10GB": 3000}]}]
+    {"Monthly Plans": [{"3GB": 1200}, {"10GB": 3000}]}
+    ]
 
 info = [
     {"phone numer": "0812_345_6789"},
     {"airtime": 0.0},
     {"data": 0},
     {"borrowed airtime": 0.0},
-    {"used pins": [15161512646981237]}
+    {"used pins": []}
     ]
 
 pins = [
@@ -132,13 +132,83 @@ try:
                     print("Invalid Input.")
                 else:
                     if int(option) == 1:
-                        
+                        print("\nDaily Plans.")
+                        for plan in plans:
+                            for mound in plan.keys():
+                                if mound == "Daily Plans":
+                                    for amount in list(plan.values()):
+                                        for i, sub in enumerate(amount, start=1):
+                                            for v in sub.keys():
+                                                for x in sub.values():
+                                                    if i >= end:
+                                                        end = i
+                                                    print(f"{i}. {v} for ${x}")
+                                else:
+                                    continue
+
+                        choice = input("\nSelect a plan to continue: ")
+                        while int(choice) < 1 or int(choice) > end:
+                            print("Invalid input or mmi code.")
+                            choice = input("\nSelect a plan to continue: ")
+
+                        else:
+                            for plan in plans:
+                                for mound in plan.keys():
+                                    if mound == "Daily Plans":
+                                        for amount in list(plan.values()):
+                                            for i, sub in enumerate(amount, start=1):
+                                                if choice != i:
+                                                    continue
+                                                else:
+                                                    v = sub.keys()
+                                                    x = sub.values()
+
+
+                            info[1]["airtime"] -= float(x)
+
+                            if str(v).endswith("MB"):
+                                v = int(str(v).strip("MB"))
+                            elif str(v).endswith("GB"):
+                                if str(v).count(".") == 1:
+                                    v = int(str(v).strip("GB").strip(".") + "00")
+                                else:
+                                    v = int(str(v).strip(".") + "00")
+                            elif str(v).endswith("MB WhatsApp"):
+                                v = int(str(v).strip("MB WhatsApp"))
+
+                            info[2]["data"] += float(v)
+                            print(f"Successful Recharge of ${x}, Your data balance is {v} and airtime balance is {info[1]["airtime"]}")
+                            with open(path, "w") as file:
+                                json.dump(info, file, indent=3)
+                            break
+
                     elif int(option) == 2:
-
+                        print("\nWeekly Plans.")
+                        for plan in plans:
+                            for mound in plan.keys():
+                                if mound == "Weekly Plans":
+                                    for amount in list(plan.values()):
+                                        for i, sub in enumerate(amount, start=1):
+                                            for v in sub.keys():
+                                                for x in sub.values():
+                                                    print(f"{i}. {v} for ${x}")
+                                else:
+                                    continue
                     elif int(option) == 3:
-
+                        print("\nMonthly Plans.")
+                        for plan in plans:
+                            for mound in plan.keys():
+                                if mound == "Monthly Plans":
+                                    for amount in list(plan.values()):
+                                        for i, sub in enumerate(amount, start=1):
+                                            for v in sub.keys():
+                                                for x in sub.values():
+                                                    print(f"{i}. {v} for ${x}")
+                                else:
+                                    continue
                     else:
                         print("Connection problem or Invalid MMI code")
+                        break
 
         else:
             print("Invalid USSD code. Dial *310# for balance or *311*PIN# to recharge.")
