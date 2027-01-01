@@ -3,30 +3,11 @@
 
 # By the end of Phase 1, your app should boot up like an MTN phone dialer, remember your airtime balance in a JSON file, let you recharge with a voucher PIN, and check your balance.
 
-# Step 3: Implement Your First Two MTN USSD Codes
-
-# Inside your USSD handler, support these two real codes:
-# 1. *310# (Check Airtime Balance):
-# 	• Print a realistic MTN popup message showing:
-# 		• Main Account Balance (₦...)
-# 		• Data Balance (...MB)
-# 		• Borrowed Airtime owed (₦..., if greater than 0).
-# 2. *311*PIN# (Load Recharge Card):
-# 	• Check if the dialed string starts with "*311*" and ends with "#".
-# 	• Slice out the PIN between *311* and #.
-# 	• Validate the PIN:
-# 		• Must be all digits and 17 digits long (real Nigerian recharge card length!).
-# 		• Check if the PIN is already in "used_pins"—if so, print "Recharge failed: This PIN has already been used."
-# 	• Apply the top-up:
-# 		• If valid and unused, ask the user (or use a rule like the first digit) for the voucher amount (e.g., ₦100, ₦200, ₦500, ₦1000), add it to "airtime", append the PIN to "used_pins", and save to mtn_sim.json.
-# 		• Print: "Recharge of ₦... was successful. Your new balance is ₦..."
-# 3. Any Other *...# Code (For Now):
-# 	• Print "Invalid USSD code. Dial *310# for balance or *311*PIN# to recharge."
-
-
 import json
 
-path = "/home/cosark/Desktop/kingsvisualzpython/PYTHON_EXERCISES/PYTHON LEARNING/CLI apps/ussd app/ mtn_sim.json"
+path = "/home/cosark/Desktop/kingsvisualzpython/PYTHON_EXERCISES/ussd app/ mtn_sim.json"
+header = "MTN Nigeria || 5G LTE".center(45)
+bar = "===============================".center(45)
 
 info = [
     {"phone numer": "0812_345_6789"},
@@ -45,7 +26,7 @@ pins = [
 
 try:
     with open(path, "r") as file:
-        json.load(file)
+        info = json.load(file)
 
 except json.JSONDecodeError, FileNotFoundError:
     info = [
@@ -56,14 +37,12 @@ except json.JSONDecodeError, FileNotFoundError:
     {"used pins": []}
     ]
 
-header = "MTN Nigeria || 5G LTE".center(45)
-bar = "===============================".center(45)
-
 try:
     print(header)
     print(bar)
     print()
     prompt = ""
+
     while True:
 
         try:
@@ -95,6 +74,9 @@ try:
             print(f"Data Balance {info[2]["data"]}MB")
             print(f"Borrowed Airtime owed (₦{info[3]["borrowed airtime"]}).\n") if info[3]["borrowed airtime"] != 0 else print("Borrowed Airtime owed (₦0.00).\n")
 
+            with open(path, "w") as file:
+                json.dump(info, file, indent=3)
+
         elif len(str(prompt)) == 17:
             if prompt not in info[4]["used pins"]:
                 amount = 0
@@ -122,10 +104,12 @@ try:
                                         items[amount].remove(prompt)
                                         info[4]["used pins"].append(prompt)
 
-                                        print(f"Recharge of ₦{amount} was successful. New balance is {info[1]["airtime"]}")
+                                        print(f"Recharge of ₦{amount} was successful. New balance is {info[1]["airtime"] + float(amount)}")
                                         info[1]["airtime"] += float(amount)
                                         tried = True
                                         break
+                    with open(path, "w") as file:
+                        json.dump(info, file, indent=3)
             else:
                 print("Pin doesn't exist")
                 break
@@ -139,4 +123,3 @@ except KeyboardInterrupt, SystemExit:
     print("Recovering files...")
     with open(path, "w") as file:
         json.dump(info, file, indent=3)
-

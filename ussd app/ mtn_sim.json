@@ -3,7 +3,7 @@
       "phone numer": "0812_345_6789"
    },
    {
-      "airtime": 0.0
+      "airtime": 1200.0
    },
    {
       "data": 0
@@ -12,6 +12,9 @@
       "borrowed airtime": 0.0
    },
    {
-      "used pins": []
+      "used pins": [
+         23516854615356657,
+         65165416854683465
+      ]
    }
 ]
